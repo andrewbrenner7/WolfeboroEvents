@@ -7,9 +7,13 @@ Stays does not pull this script, so it cannot affect that build.
 
 Which events go in the feed (all must be true):
   1. status is "confirmed" (tentative and canceled events are left out)
-  2. it has something still to come (end date today or later; for events with an
+  2. in_feed is not false. Set "in_feed": false on an event in data/events.json
+     to keep it on the site (and in its per-event .ics file) but leave it out of
+     this subscribed feed. Use this for events that should stay listed but not
+     be pushed to people's calendars.
+  3. it has something still to come (end date today or later; for events with an
      explicit occurrences list, at least one occurrence today or later)
-  3. it is a single day, a short run (under 7 days), or has an explicit
+  4. it is a single day, a short run (under 7 days), or has an explicit
      occurrences list. Longer runs with only a "Sat and Sun, ..." style schedule
      note are left out, because one all-day block across weeks would claim days
      that are not event days. This is the same rule the site uses for its own
@@ -95,6 +99,8 @@ def eligible(ev):
     """Return (ok, reason)."""
     if ev.get("status", "confirmed") != "confirmed":
         return False, "not confirmed (%s)" % ev.get("status")
+    if ev.get("in_feed", True) is False:
+        return False, "excluded from the feed (in_feed is false)"
     if ev.get("occurrences"):
         return True, ""
     s, e = dt.date.fromisoformat(str(ev["start"])), dt.date.fromisoformat(str(ev["end"]))

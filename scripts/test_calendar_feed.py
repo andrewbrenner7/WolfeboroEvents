@@ -30,6 +30,7 @@ DATA = {"last_checked": "2026-12-02", "state": "NH", "events": [
     ev(id="long", start="2026-12-01", end="2026-12-20", recurrence="Sat and Sun only"),
     ev(id="occ", start="2026-11-28", end="2026-12-12", occurrences=["2026-11-28", "2026-12-05", "2026-12-12"], start_time="10:00"),
     ev(id="dashy", title="A \u2014 B", summary="x \u2013 y"),
+    ev(id="nifeed", in_feed=False),
 ], "annual": []}
 
 text, included, skipped = feed.build_feed(DATA, TODAY)
@@ -39,6 +40,7 @@ assert text.endswith("END:VCALENDAR\r\n") and "\n" not in text.replace("\r\n", "
 assert all(len(l.encode()) <= 75 for l in text.split("\r\n")), "lines folded to 75 octets"
 assert set(included) == {"timed", "start-only", "allday", "range", "occ", "dashy"}, included
 assert "tentative" in skipped["tentative"] and "canceled" in skipped["canceled"] and "long run" in skipped["long"]
+assert "in_feed" in skipped["nifeed"]
 assert skipped["past"] == "already over"
 for must in ("X-WR-CALNAME:Wolfeboro Events", "X-WR-TIMEZONE:America/New_York", "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
              "X-PUBLISHED-TTL:PT12H", "TZID:America/New_York", "BEGIN:VTIMEZONE"):
