@@ -29,14 +29,21 @@ parts = ['  <section class="page-head"><div class="wrap">',
          '    <p class="sub">%s</p>' % E(d["intro"]),
          '    <p class="toc">%s · <a href="#tips">Tips</a></p>' % toc,
          '  </div></section>']
+def text_block(s):
+    """A section of plain paragraphs instead of cards (used for "Getting around downtown")."""
+    src = " and ".join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(u), E(n)) for n, u in s.get("sources", []))
+    return ('<div class="od-text">%s%s</div>' % ("".join("<p>%s</p>" % E(p) for p in s["paras"]),
+            '<p class="od-src">Details from %s</p>' % src if src else ""))
+
 for s in d["sections"]:
-    parts.append('<section class="od-sec" id="%s"><div class="wrap"><h2 class="section-title">%s</h2><p class="lede">%s</p><div class="od-grid">%s</div></div></section>'
-                 % (s["id"], E(s["title"]), E(s["lede"]), "".join(card(i) for i in s["items"])))
+    inner = text_block(s) if "paras" in s else '<div class="od-grid">%s</div>' % "".join(card(i) for i in s["items"])
+    parts.append('<section class="od-sec" id="%s"><div class="wrap"><h2 class="section-title">%s</h2><p class="lede">%s</p>%s</div></section>'
+                 % (s["id"], E(s["title"]), E(s["lede"]), inner))
 parts.append('<section class="od-sec" id="tips"><div class="wrap"><h2 class="section-title">%s</h2><ul class="od-tips">%s</ul><p class="footnote" style="margin-top:1.2rem;">%s</p></div></section>'
              % (E(d["tips_title"]), "".join("<li>%s</li>" % E(t) for t in d["tips"]), d["closing"]))
 main = "\n".join(parts)
 
-items = [i for s in d["sections"] for i in s["items"]]
+items = [i for s in d["sections"] for i in s.get("items", [])]
 ld = {"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": URL + "#webpage", "name": d["title"], "description": d["description"], "url": URL, "inLanguage": "en-US", "dateModified": d["updated"]},
     {"@type": "ItemList", "name": "Outdoor things to do near Wolfeboro", "itemListElement": [
