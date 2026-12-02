@@ -357,6 +357,26 @@
     .od-text p { margin: 0 0 0.9rem; }
     .od-tips { margin: 0; padding-left: 1.2rem; max-width: 46rem; }
     .od-tips li { margin: 0 0 0.6rem; }
+    /* Photos on cards, and the highlighted nearby item near the top */
+    .od-card.has-photo { padding-top: 0; overflow: hidden; }
+    .od-photo { margin: 0 -1.4rem 1rem; line-height: 0; }
+    .od-photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--lake-soft); }
+    .od-credit { margin: 0.55rem 0 0; font-size: 0.72rem; line-height: 1.4; color: var(--muted); }
+    .od-credit a { color: inherit; }
+    .od-card p.od-credit { margin-top: 0.55rem; }
+    .od-feature-sec, .od-sec.od-feature-sec:nth-of-type(even) { background: var(--lake-soft); padding: 2.2rem 0 2.4rem; }
+    .od-feature { display: block; background: var(--white); border-radius: calc(var(--radius) + 2px); overflow: hidden; border: 1px solid rgba(31,52,41,0.08); box-shadow: var(--shadow); }
+    .od-feature.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .od-feature .od-photo { margin: 0; height: 100%; }
+    .od-feature .od-photo img { height: 100%; aspect-ratio: auto; min-height: 16rem; }
+    .od-feature-body { padding: 1.5rem 1.6rem 1.3rem; }
+    .od-feature-body p { margin: 0.65rem 0 0; }
+    .od-feature-body .od-head + .od-town { margin-top: 0.15rem; }
+    .od-feature h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--pine-deep); margin: 0; line-height: 1.15; }
+    .od-kicker { margin: 0 0 0.4rem !important; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pine); }
+    .od-link { display: inline-block; padding: 0.5rem 1rem; border: 1.5px solid var(--pine); border-radius: 999px; color: var(--pine); font-weight: 700; font-size: 0.93rem; text-decoration: none; }
+    .od-link:hover, .od-link:focus-visible { background: var(--pine); color: var(--white); }
+    @media (max-width: 760px) { .od-feature.has-photo { grid-template-columns: 1fr; } .od-feature .od-photo img { min-height: 0; height: auto; aspect-ratio: 3 / 2; } }
   </style>
   <script type="application/ld+json">{{LD}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
