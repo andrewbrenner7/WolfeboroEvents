@@ -1742,13 +1742,15 @@
    "id": "harmony-coffee",
    "name": "Harmony Coffee House",
    "categories": [
-    "cafe"
+    "cafe",
+    "breakfast"
    ],
    "phone": "603-569-4646",
    "website": "https://www.harmonycoffeehousenh.com/",
    "tags": [
     "fireplace",
-    "light bites"
+    "light bites",
+    "brunch"
    ],
    "hours": {
     "mon": [
