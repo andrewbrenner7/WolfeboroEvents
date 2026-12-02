@@ -9,8 +9,9 @@ build_calendar_feed.py. It writes:
   sw.js                     service worker, versioned by a hash of the built site
 and edits the built pages in place (idempotent, marker based):
   * head tags: manifest, theme-color, apple-touch-icon, iOS web app meta, assets/pwa.js
-  * home page: "Subscribe to the calendar" under the Coming up heading
-  * join page: the same block, plus a quiet Add to Home Screen tip
+  * Subscribe page (/join/): the "Subscribe to the calendar" card and a quiet Add to Home
+    Screen card go in after the email sign-up (placeholder comment in join/index.html).
+    The home page carries no subscribe block; the nav's Subscribe link leads here.
 
 Stays pulls the page templates and builders from this repo but not this script,
 so none of this reaches wolfeboroevents.com's neighbors.
@@ -155,9 +156,7 @@ HEAD_TAGS = (
 )
 
 PWA_CSS = """  <style id="we-pwa-css">
-    .we-sub { margin: 0 0 1.5rem; padding: 1rem 1.15rem 1.1rem; background: #fff; border: 1px solid rgba(47,74,60,0.16); border-radius: 12px; max-width: 40rem; }
-    .we-sub h2, .we-sub h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.3rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.3rem; color: var(--pine-deep, #1f3429); }
-    .we-sub p { margin: 0 0 0.7rem; color: var(--muted, #4f5d55); font-size: 0.97rem; }
+    .we-sub { margin: 0; }
     .we-sub-links { display: flex; flex-wrap: wrap; gap: 0.5rem 0.6rem; }
     .we-pill { display: inline-block; padding: 0.5rem 0.95rem; border: 1.5px solid var(--pine, #2f4a3c); border-radius: 999px; color: var(--pine, #2f4a3c); font-weight: 600; font-size: 0.93rem; text-decoration: none; background: transparent; }
     .we-pill:hover, .we-pill:focus-visible { background: var(--pine, #2f4a3c); color: #fff; }
@@ -168,14 +167,14 @@ PWA_CSS = """  <style id="we-pwa-css">
     .we-copy button { flex: none; padding: 0.5rem 0.9rem; font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--pine, #2f4a3c); background: transparent; border: 1.5px solid var(--pine, #2f4a3c); border-radius: 8px; cursor: pointer; }
     .we-copy button:hover, .we-copy button:focus-visible { background: var(--pine, #2f4a3c); color: #fff; }
     .we-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .we-extras { padding: 1.5rem 0 0; }
-    .we-extras .we-wrap { width: min(100% - 2rem, 32rem); margin-inline: auto; }
-    .we-extras .we-sub { max-width: none; }
-    .we-a2hs-box { padding: 0.2rem 0.2rem 0; color: var(--muted, #4f5d55); font-size: 0.93rem; }
-    .we-a2hs-box h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 600; margin: 0 0 0.3rem; color: var(--pine-deep, #1f3429); }
-    .we-a2hs-box p { margin: 0 0 0.45rem; }
-    .we-a2hs-box ul { margin: 0; padding-left: 1.1rem; }
-    .we-a2hs-box li { margin: 0 0 0.25rem; }
+    .we-card { max-width: 32rem; margin: 1.25rem auto 0; padding: 1.75rem 1.75rem 1.6rem; background: #fff; border: 1px solid rgba(74,124,140,0.18); border-radius: 18px; box-shadow: var(--shadow, 0 12px 40px rgba(31,52,41,0.12)); text-align: center; }
+    .we-card h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; font-weight: 600; line-height: 1.2; margin: 0 0 0.4rem; color: var(--ink, #1e2420); }
+    .we-card > p, .we-card p { margin: 0 0 0.85rem; color: var(--muted, #4f5d55); font-size: 0.95rem; }
+    .we-sub-links { justify-content: center; }
+    .we-copy-row { text-align: left; }
+    .we-copy { margin-inline: auto; }
+    .we-a2hs-box ul { margin: 0.2rem 0 0; padding-left: 1.1rem; text-align: left; font-size: 0.95rem; color: var(--muted, #4f5d55); }
+    .we-a2hs-box li { margin: 0 0 0.35rem; }
     .we-a2hs-box[hidden] { display: none; }
   </style>
 """
@@ -185,8 +184,8 @@ def subscribe_block(uid, level):
     h = "h%d" % level
     return (
         SUB_MARK + "\n"
-        '<div class="we-sub" id="calendar-subscribe">'
-        '<%(h)s>Subscribe to the calendar</%(h)s>'
+        '<section class="we-card we-sub" id="calendar-subscribe" aria-labelledby="calendar-subscribe-h">'
+        '<%(h)s id="calendar-subscribe-h">Subscribe to the calendar</%(h)s>'
         "<p>Get every Wolfeboro event in your phone&#x27;s calendar. New ones show up on their own.</p>"
         '<p class="we-sub-links">'
         '<a class="we-pill" href="%(webcal)s">Add to Apple Calendar</a>'
@@ -195,19 +194,19 @@ def subscribe_block(uid, level):
         '<p class="we-copy-row"><label for="%(uid)s">Using Outlook or another app? Copy this link into it:</label>'
         '<span class="we-copy"><input id="%(uid)s" type="text" readonly value="%(https)s" />'
         '<button type="button" class="we-copybtn" data-copy="%(uid)s" hidden>Copy</button></span></p>'
-        "</div>\n"
+        "</section>\n"
     ) % {"h": h, "webcal": FEED_WEBCAL, "google": FEED_GOOGLE, "https": FEED_HTTPS, "uid": uid}
 
 
 A2HS_BLOCK = (
     A2HS_MARK + "\n"
-    '<div class="we-a2hs-box we-a2hs" aria-labelledby="we-a2hs-h">'
-    '<h2 id="we-a2hs-h">Keep Wolfeboro Events on your home screen</h2>'
+    '<section class="we-card we-a2hs-box we-a2hs" id="home-screen" aria-labelledby="we-a2hs-h">'
+    '<h2 id="we-a2hs-h">Add it to your home screen</h2>'
     "<p>It opens like an app, and the last pages you looked at still load without a signal.</p>"
     "<ul>"
     "<li><strong>iPhone:</strong> in Safari, tap Share, then Add to Home Screen.</li>"
     "<li><strong>Android:</strong> open the browser menu, then tap Install app or Add to Home screen.</li>"
-    "</ul></div>\n"
+    "</ul></section>\n"
 )
 
 
@@ -219,26 +218,16 @@ def edit_page(rel, text):
                           '<meta name="theme-color" content="%s" />' % THEME_COLOR, text, count=1)
         if not n:
             text = text.replace("</head>", '  <meta name="theme-color" content="%s" />\n</head>' % THEME_COLOR, 1)
-        css = PWA_CSS if rel in ("index.html", "join/index.html") else ""
+        css = PWA_CSS if rel == "join/index.html" else ""
         text = text.replace("</head>", HEAD_TAGS + css + "</head>", 1)
         changed.append("head")
-    if rel == "index.html" and SUB_MARK not in text:
-        anchor = '<h2 class="section-title" id="coming-up-h">Coming up</h2>'
-        if anchor not in text:
-            print("  WARNING: coming-up heading not found on the home page; subscribe block skipped")
-        else:
-            text = text.replace(anchor, anchor + subscribe_block("we-ics-home", 3), 1)
-            changed.append("subscribe")
     if rel == "join/index.html" and SUB_MARK not in text:
-        extras = ('    <section class="we-extras" aria-label="More ways to follow Wolfeboro events"><div class="we-wrap">\n'
-                  + subscribe_block("we-ics-join", 2) + A2HS_BLOCK + "    </div></section>\n  ")
-        # Inside the .mail section: <main> is a flex row on this page, so a sibling would sit beside the signup box.
-        m = re.search(r"</section>(\s*</main>)", text)
-        if not m:
-            print("  WARNING: end of the signup section not found on the join page; extras skipped")
+        slot = "<!-- we-subscribe-sections -->"
+        if slot not in text:
+            print("  WARNING: subscribe placeholder not found on the Subscribe page; calendar and home screen cards skipped")
         else:
-            text = text[: m.start()] + extras.rstrip(" ") + "</section>" + text[m.start() + len("</section>"):]
-            changed.append("subscribe+tip")
+            text = text.replace(slot, subscribe_block("we-ics-join", 2) + A2HS_BLOCK, 1)
+            changed.append("calendar+home screen cards")
     return text, changed
 
 
