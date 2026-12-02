@@ -50,7 +50,7 @@ GROUPS = [
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}
 REGION_DEFAULTS = {
-    "wolfeboro": {"timezone": "America/New_York", "state": "NH", "guide_url": "/guide/"},
+    "wolfeboro": {"timezone": "America/New_York", "state": "NH"},
     "port-townsend": {"timezone": "America/Los_Angeles", "state": "WA", "guide_url": "/port-townsend/"},
 }
 VTZ = {
@@ -537,7 +537,6 @@ def build(cfg, today, stamp):
     for old in cal_dir.glob("*.ics"):
         old.unlink()
     town_label = cfg["town_label"]
-    guide = site["guide_url"]
     checked = dt.date.fromisoformat(str(data["last_checked"]))
 
     # ----- Plan ahead -----
@@ -744,8 +743,8 @@ def build(cfg, today, stamp):
             sec.append('<p class="ev-still"><strong>Still running:</strong> %s</p>'
                        % " · ".join('<span data-cat="%s">%s</span>' % (g, b) for _, b, g in st_items))
         empty_msg = ('<p class="ev-empty">Nothing on our list for %s yet. We add events on the first Monday of each month. '
-                     'In the meantime, see <a href="#plan-ahead">Plan ahead</a> or the <a href="%s">%s guide</a>.</p>'
-                     % (MONTHS[m - 1], E(guide), E(town_label)))
+                     'In the meantime, see <a href="#plan-ahead">Plan ahead</a> for the big annual events.</p>'
+                     % MONTHS[m - 1])
         if items:
             sec.append('<ul class="ev-list">%s</ul>' % "".join(items))
         else:

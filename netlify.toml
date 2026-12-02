@@ -10,6 +10,24 @@
   force = true
 
 [[redirects]]
+  from = "/guide/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/guide"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/wolfeboro/events/*"
   to = "/"
   status = 301
@@ -59,25 +77,25 @@
 
 [[redirects]]
   from = "/wolfeboro/guide/*"
-  to = "/guide/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/wolfeboro/guide"
-  to = "/guide/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/wolfeboro"
-  to = "/guide/"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/wolfeboro/"
-  to = "/guide/"
+  to = "/"
   status = 301
   force = true
 
