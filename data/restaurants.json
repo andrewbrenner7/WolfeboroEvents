@@ -1,6 +1,6 @@
 {
  "description": "Wolfeboro NH restaurant directory for wolfeboroevents.com. Weekly hours recheck: edit this file only, update hours_checked, hours_confidence and last_checked.",
- "last_checked": "2026-11-28",
+ "last_checked": "2026-12-02",
  "next_review": "2026-12-03",
  "timezone": "America/New_York",
  "hours_format": "hours.<day> is a list of [open, close] 24-hour pairs in local time. [] means closed that day. null means not confirmed (show 'Hours not confirmed, call ahead').",
@@ -54,6 +54,10 @@
   {
    "id": "fine-dining",
    "label": "Fine Dining"
+  },
+  {
+   "id": "groceries",
+   "label": "Groceries"
   }
  ],
  "restaurants": [
@@ -141,12 +145,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfe%27s+Tavern+at+the+Wolfeboro+Inn+90+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "90 North Main St",
@@ -219,12 +223,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Samuel+Avery%27s+Tavern+126+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "126 South Main St",
@@ -292,12 +296,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=O+Bistro+at+the+Inn+on+Main+200+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "200 North Main St",
@@ -357,8 +361,8 @@
     "sun": []
    },
    "hours_text": "Dinner Tue to Sat, 4 to 9 p.m. Closed Sun and Mon.",
-   "hours_confidence": "medium",
-   "confidence_note": "Official site and the Google listing agree, but neither says which season the hours are for. Confirm with a winter menu or post when possible.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site lists Tue to Sat 4 to 9 p.m., Sun and Mon closed (checked 2026-12-02); matches the earlier Google-based hours.",
    "check_urls": [
     "https://www.trentanh.com/",
     "https://www.trentanh.com/contact/"
@@ -372,12 +376,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Trenta+30+Middleton+Rd+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "Loads; the host sometimes returns a 502 or robot check to automated tools.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "30 Middleton Rd",
@@ -463,12 +467,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Nolan%27s+Brick+Oven+Bistro+%26+Pub+39+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "39 North Main St",
@@ -554,12 +558,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "website_type": "official",
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Garwoods+Restaurant+%26+Pub+6+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "unverified",
     "note": "garwoodsrestaurant.com shows a GoDaddy parked-domain page from our server, but search engines index real pages (contact-us, menu). Recheck by hand; Facebook is the fallback.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "6 North Main St",
@@ -608,12 +612,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfetrap+Grill+%26+Rawbar+19+Bay+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "19 Bay St",
@@ -693,12 +697,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Marker+21+33+Dockside+St+%282nd+and+3rd+floors%29+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "33 Dockside St (2nd and 3rd floors)",
@@ -726,52 +730,17 @@
     "reservations"
    ],
    "hours": {
-    "mon": [
-     [
-      "11:00",
-      "20:00"
-     ]
-    ],
-    "tue": [
-     [
-      "11:00",
-      "20:00"
-     ]
-    ],
-    "wed": [
-     [
-      "11:00",
-      "20:00"
-     ]
-    ],
-    "thu": [
-     [
-      "11:00",
-      "20:00"
-     ]
-    ],
-    "fri": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "sat": [
-     [
-      "11:00",
-      "21:00"
-     ]
-    ],
-    "sun": [
-     [
-      "11:00",
-      "20:00"
-     ]
-    ]
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null
    },
-   "hours_text": "Open daily. 11 a.m. to 8 p.m., until 9 p.m. Fri and Sat.",
-   "hours_confidence": "medium",
-   "confidence_note": "The site's hours widget shows only today (Saturday 11 to 9, matching Google). Other days come from Google and match the site's weekday reading earlier (11 to 8). Google lists the address as 33 Dockside; the official site says 27 South Main. LocalTopia, listed at 27 South Main, appears to be the same place.",
+   "hours_text": "Hours not confirmed, call ahead (603-515-1005).",
+   "hours_confidence": "low",
+   "confidence_note": "2026-12-02: own site \"Open today\" widget shows 11-8 on the home page and 11-9 on /visit-us (inconsistent, not a weekly schedule); Google/Apple list 11-8 (9 Fri/Sat); visitwolfeboro.com says season is May through October; a search snippet suggests the Facebook page (LocalTopia) says closed for the season. Could be a winter closure. Needs a call (Andrew to decide).",
    "check_urls": [
     "https://thewickedloon.com/visit-us"
    ],
@@ -780,16 +749,16 @@
    "season_note": null,
    "reopens": null,
    "chain": false,
-   "hours_note": null,
-   "sources_disagree": false,
+   "hours_note": "Previous hours (Google-based): daily 11 a.m. to 8 p.m., 9 p.m. Fri and Sat. Removed until confirmed.",
+   "sources_disagree": true,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Wicked+Loon+27+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "27 South Main St",
@@ -861,8 +830,8 @@
     ]
    },
    "hours_text": "Open daily. 8 a.m. to 8 p.m., until 9 p.m. Fri and Sat.",
-   "hours_confidence": "medium",
-   "confidence_note": "The site's hours widget shows only today (Saturday 8 to 9, matching Google, and 8 to 8 on a weekday earlier). The full week comes from Google.",
+   "hours_confidence": "low",
+   "confidence_note": "2026-12-02: own site home widget and Restaurantji (updated Nov 14, 2026) show 8 a.m. to 8 p.m. (9 Fri/Sat); /visit-us widget shows 11 a.m. to 9 p.m. and the site/Checkle say lunch and dinner from 11. Opening time (8 vs 11) is unclear; closing time is consistent. Needs a call if Andrew wants it confirmed.",
    "check_urls": [
     "https://dtgnh.com/visit-us"
    ],
@@ -872,15 +841,15 @@
    "reopens": null,
    "chain": false,
    "hours_note": null,
-   "sources_disagree": false,
+   "sources_disagree": true,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Downtown+Grill+33+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "33 South Main St",
@@ -965,12 +934,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Back+Bay+Boathouse+51+Mill+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "51 Mill St",
@@ -1054,12 +1023,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Centenario+14+Union+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "14 Union St",
@@ -1096,10 +1065,10 @@
     "sat": null,
     "sun": null
    },
-   "hours_text": "No regular walk-in hours. Weekly pre-order meal share: order by Wednesday noon, pick up Saturday. The site posts each order window (next: Nov 29 to Dec 2).",
+   "hours_text": "No regular walk-in hours. Weekly pre-order meal share: order by Wednesday noon, pick up Saturday. Call or email for this week's order window.",
    "hours_note": "Order by phone 603-569-5595 or email info@labocallc.com.",
    "hours_confidence": "medium",
-   "confidence_note": "The site's hours widget still shows 10 a.m. to 4 p.m. daily, but the home page says the restaurant is in a change of model with weekly order windows. Treat as pre-order only.",
+   "confidence_note": "Order-window dates are posted weekly (newsletter, social); the site page did not show this week's window on 2026-12-02, so no dates are listed. Model confirmed by listing updates through Nov 1.",
    "check_urls": [
     "https://labocallc.com/"
    ],
@@ -1109,12 +1078,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Boca+Restaurant+%26+Market+50+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "50 North Main St",
@@ -1190,12 +1159,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Burnt+Timber+Brewing+%26+Tavern+96+Lehner+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "96 Lehner St",
@@ -1282,12 +1251,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Morrisseys%27+Porch+%26+Irish+Pub+286+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "286 South Main St",
@@ -1335,12 +1304,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Sand+Trap+at+Kingswood+Golf+Club+24+Kingswood+Rd+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "24 Kingswood Rd",
@@ -1423,12 +1392,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Bay+Diner+5+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads; hours need a login.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "5 North Main St",
@@ -1511,12 +1480,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Katie%27s+Kitchen+35+Center+St+%28Clark%27s+Plaza%29+Wolfeboro+NH",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "35 Center St (Clark's Plaza)",
@@ -1591,12 +1560,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Lydia%27s+Cafe+33+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "33 North Main St",
@@ -1671,12 +1640,12 @@
    "chain": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=North+Main+Caf%C3%A9+15+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "15 North Main St",
@@ -1751,12 +1720,12 @@
    "hours_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Seven+Suns+Cafe+21+Railroad+Ave+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "21 Railroad Ave",
@@ -1835,12 +1804,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Harmony+Coffee+House+21+Central+Ave+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "21 Central Ave",
@@ -1910,12 +1879,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Lucas+Roasting+Company+7+King+St+%28lower+level%29+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "Loads; the host sometimes shows a browser check to automated tools.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "7 King St (lower level)",
@@ -2002,12 +1971,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bayberry+Juice+Bar+19+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "19 South Main St",
@@ -2060,12 +2029,12 @@
    "chain": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Yum+Yum+Shop+16+North+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "16 North Main St",
@@ -2142,11 +2111,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Baked+by+the+Lake+Bread+Company+83+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "none",
-    "note": "No official website or Facebook page found."
+    "note": "No official website or Facebook page found.",
+    "date": "2026-12-02"
    },
    "address": {
     "street": "83 Center St",
@@ -2216,12 +2186,12 @@
    "chain": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=From+Scratch+Baking+Co.+36+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "36 Center St",
@@ -2270,12 +2240,12 @@
    "hours_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bailey%27s+Bubble+5+Railroad+Ave+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "5 Railroad Ave",
@@ -2327,12 +2297,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfeboro+Dockside+Grille+%26+Dairy+Bar+11+Dockside+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "11 Dockside St",
@@ -2381,12 +2351,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Seacoast+Pretzel+Company+%28Wolfeboro+shop%29+6+Central+Ave+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "6 Central Ave",
@@ -2471,12 +2441,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+23+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "23 Center St",
@@ -2556,12 +2526,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Full+Belli+Deli+15+Mill+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "15 Mill St",
@@ -2640,12 +2610,12 @@
    "chain": false,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Huck%27s+Hoagies+104+Lehner+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "104 Lehner St",
@@ -2725,12 +2695,12 @@
    "confidence_note": null,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Louis+Pizza+36+Center+St+%28Wolfeboro+Shopping+Center%29+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "36 Center St (Wolfeboro Shopping Center)",
@@ -2805,12 +2775,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Anthony%27s+Old+Style+Pizzeria+35+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "35 Center St",
@@ -2881,12 +2851,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfgang%27s+Pizza+Subs+%26+More+45+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "45 Center St",
@@ -2966,12 +2936,12 @@
    "chain": false,
    "hours_note": null,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Sea+Bird+Asian+Cuisine+89+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page. Their own website address from Google did not load.",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "89 Center St",
@@ -3056,12 +3026,12 @@
    "hours_note": null,
    "sources_disagree": false,
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Saka+Japanese+Restaurant+495+Center+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "495 Center St",
@@ -3111,12 +3081,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=East+of+Suez+775+South+Main+St+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "775 South Main St",
@@ -3203,12 +3173,12 @@
    "sources_disagree": false,
    "website_type": "official",
    "facebook": null,
-   "hours_checked": "2026-11-28",
+   "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Butternuts+Good+Dishes+12+Railroad+Ave+Wolfeboro+NH",
    "website_check": {
     "status": "ok",
     "note": "",
-    "date": "2026-11-28"
+    "date": "2026-12-02"
    },
    "address": {
     "street": "12 Railroad Ave",
@@ -3220,6 +3190,102 @@
     "type": "official site",
     "url": "https://www.butternutsgooddishes.com/"
    }
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "hunters-shop-n-save",
+   "name": "Hunter's Shop 'n Save",
+   "phone": "603-569-4755",
+   "website": "https://huntersshopnsave.com/",
+   "tags": [
+    "grocery",
+    "deli",
+    "produce"
+   ],
+   "description": "Independent grocery store downtown, with a deli and bakery counter, a meat and seafood counter, and produce.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Hunter%27s+Shop+%27n+Save+60+South+Main+St+Wolfeboro+NH",
+   "address": {
+    "street": "60 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "GroceryStore"
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "harvest-market",
+   "name": "Harvest Market",
+   "phone": "603-569-8944",
+   "website": "https://myharvestmarket.com/",
+   "tags": [
+    "grocery",
+    "produce"
+   ],
+   "description": "Grocery store on Center Street with a produce department.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvest+Market+36+Center+St+Wolfeboro+NH",
+   "address": {
+    "street": "36 Center St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "GroceryStore"
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "wolfeboro-area-farmers-market",
+   "name": "Wolfeboro Area Farmers Market",
+   "phone": null,
+   "website": "https://www.wolfeborofarmersmarket.com/market-calendar",
+   "website_label": "Market calendar",
+   "tags": [
+    "farmers market",
+    "local produce",
+    "indoor winter market"
+   ],
+   "description": "Thursdays. Outdoors at The Nick on Route 28 in the warm months, then indoors at the Abenaki Ski Lodge from mid-October to mid-December. See the market calendar for this year's dates and vendors.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Area+390+Pine+Hill+Rd+Wolfeboro+NH",
+   "address": {
+    "street": "Abenaki Ski Lodge, Pine Hill Rd",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "LocalBusiness"
   }
  ]
 }

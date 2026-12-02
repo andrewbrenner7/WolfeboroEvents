@@ -35,6 +35,7 @@ var nOpen=null;
 function paint(){
   var n=nowNY();
   cards.forEach(function(c){
+    if(c.dataset.nohours){c.dataset.now='no';return}
     var s=state(c,n), b=c.querySelector('.rs-state');
     b.className='rs-badge rs-state rs-b-'+(s.k==='open'?'open':s.k==='closed'?'closed':'unknown'); b.textContent=s.t;
     c.dataset.now=s.open?'open':'no'; c.classList.toggle('is-closed',s.k==='closed');

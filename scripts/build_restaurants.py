@@ -13,7 +13,7 @@ DAYS = ["mon","tue","wed","thu","fri","sat","sun"]
 DAYN = dict(zip(DAYS, ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]))
 MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
 COLORS = {"pizza":"#9A2E1C","american-pub":"#5E4A12","seafood":"#1A567E","breakfast":"#B45309","cafe":"#6B4423",
-          "bakery":"#8A5A83","sweets":"#C2410C","asian":"#25602A","mexican-latin":"#B91C1C","deli":"#3F6A58","fine-dining":"#5B2A86"}
+          "bakery":"#8A5A83","sweets":"#C2410C","asian":"#25602A","mexican-latin":"#B91C1C","deli":"#3F6A58","fine-dining":"#5B2A86","groceries":"#4D6B2F"}
 CAT = {c["id"]: c["label"] for c in D["categories"]}
 def tfmt(t):
     h, m = map(int, t.split(":")); s = "p.m." if h >= 12 else "a.m."; h = h % 12 or 12
@@ -38,11 +38,31 @@ def site(r):
     return w
 rs = D["restaurants"]
 order = {"open": 0, "temporarily_closed": 1, "preorder_only": 2, "closed_for_season": 3}
-rs = sorted(rs, key=lambda r: (order[r["status"]], r["name"].lower()))
+# Groceries (no_hours entries) list after the restaurants.
+rs = sorted(rs, key=lambda r: (bool(r.get("no_hours")), order[r["status"]], r["name"].lower()))
 counts = {c["id"]: sum(1 for r in rs if c["id"] in r["categories"]) for c in D["categories"]}
 checked = dt.date.fromisoformat(D["last_checked"]); checked_txt = "%s %d, %d" % (MON[checked.month-1], checked.day, checked.year)
 
+def card_nohours(r):
+    """Groceries and the farmers market: no hours table, no open-now state (see "no_hours" in the JSON)."""
+    a = r["address"]; addr = "%s, %s, %s %s" % (a["street"], a["city"], a["state"], a["zip"])
+    cats = "".join('<span class="rs-cat">%s</span>' % E(CAT[c]) for c in r["categories"])
+    name = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r["name"]))) if site(r) else E(r["name"])
+    parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-nohours="1" data-hours="{}" data-search="%s" style="border-left-color:%s">'
+             % (r["id"], " ".join(r["categories"]), r["status"],
+                E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]])]
+    parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div></div>' % (name, cats))
+    parts.append('<p class="rs-note">%s</p>' % E(r["description"]))
+    parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(r["maps_url"]), E(addr)))
+    links = []
+    if r.get("phone"): links.append('<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"])))
+    if site(r): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r.get("website_label") or "Website")))
+    if links: parts.append('<p class="rs-contact">%s</p>' % "".join(links))
+    parts.append('<p class="rs-checked">Details checked %s. %s</p></li>' % (E(dshort(r["details_checked"])), "Call or see the website for hours." if r.get("phone") else "See the market calendar for dates and times."))
+    return "".join(parts)
+
 def card(r):
+    if r.get("no_hours"): return card_nohours(r)
     a = r["address"]; addr = "%s, %s, %s %s" % (a["street"], a["city"], a["state"], a["zip"])
     cats = "".join('<span class="rs-cat">%s</span>' % E(CAT[c]) for c in r["categories"])
     hours_json = json.dumps(r["hours"], separators=(",", ":"))
@@ -83,7 +103,7 @@ main = """  <section class="page-head"><div class="wrap narrow">
     <p class="eyebrow">Wolfeboro, New Hampshire</p>
     <h1>Places to eat in Wolfeboro</h1>
     <p class="sub">Hours last checked %s.</p>
-    <p class="ev-intro">Every restaurant, cafe, bakery and ice cream stop we can find in Wolfeboro, with a link to each one. Pick a type to narrow the list, or switch on Open now. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
+    <p class="ev-intro">Every restaurant, cafe, bakery and ice cream stop we can find in Wolfeboro, plus the grocery stores and the farmers market, with a link to each one. Pick a type to narrow the list, or switch on Open now. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
     <p class="toc">Spot a mistake or a place we missed? <a href="mailto:info@wolfeboroevents.com?subject=Wolfeboro%%20places%%20to%%20eat%%20correction">Email us</a> and we will fix it.</p>
   </div></section>
   <section class="rs-sec"><div class="rs-wrap">
@@ -101,7 +121,7 @@ main = """  <section class="page-head"><div class="wrap narrow">
 
 # JSON-LD
 def spec(r):
-    if r["status"] != "open" or any(v is None for v in r["hours"].values()) or r["hours_confidence"] == "low": return None
+    if r.get("no_hours") or r["status"] != "open" or any(v is None for v in r["hours"].values()) or r["hours_confidence"] == "low": return None
     out = []
     for d in DAYS:
         for a, b in r["hours"][d]:
@@ -110,16 +130,18 @@ def spec(r):
 items = []
 for i, r in enumerate(rs, 1):
     a = r["address"]
-    o = {"@type": "Restaurant", "name": r["name"], "telephone": "+1" + re.sub(r"\D", "", r["phone"]),
+    o = {"@type": r.get("ld_type", "Restaurant"), "name": r["name"],
          "address": {"@type": "PostalAddress", "streetAddress": a["street"], "addressLocality": a["city"], "addressRegion": "NH", "postalCode": a["zip"], "addressCountry": "US"},
-         "servesCuisine": [CAT[c] for c in r["categories"]]}
+         }
+    if r.get("phone"): o["telephone"] = "+1" + re.sub(r"\D", "", r["phone"])
+    if not r.get("no_hours"): o["servesCuisine"] = [CAT[c] for c in r["categories"]]
     if site(r): o["url"] = site(r)
     s = spec(r)
     if s: o["openingHoursSpecification"] = s
     items.append({"@type": "ListItem", "position": i, "item": o})
 ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "CollectionPage", "@id": "https://wolfeboroevents.com/restaurants/#webpage", "name": "Places to Eat in Wolfeboro, NH", "url": "https://wolfeboroevents.com/restaurants/", "dateModified": D["last_checked"]},
-  {"@type": "ItemList", "name": "Wolfeboro NH restaurants, cafes and bakeries", "numberOfItems": len(rs), "itemListElement": items}]}
+  {"@type": "ItemList", "name": "Wolfeboro NH restaurants, cafes, bakeries and grocery stores", "numberOfItems": len(rs), "itemListElement": items}]}
 TITLE = "Wolfeboro NH Restaurants and Places to Eat | Wolfeboro Events"
 DESC = "Every restaurant, cafe, bakery and ice cream stop in Wolfeboro, NH. Filter by pizza, seafood, breakfast and more, see who is open now, with hours checked weekly."
 
