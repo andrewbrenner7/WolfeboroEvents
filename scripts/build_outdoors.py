@@ -60,10 +60,18 @@ def photo_html(p, sizes):
 CARD_SIZES = "(max-width: 700px) calc(100vw - 3rem), 360px"
 FEATURE_SIZES = "(max-width: 760px) calc(100vw - 2rem), 520px"
 
+def require_name(i, where):
+    name = (i.get("name") or "").strip()
+    if not name:
+        raise SystemExit("outdoors item is missing a title (%s)" % where)
+    return name
+
+
 def card(i):
+    name = require_name(i, "card")
     pic, credit = photo_html(i.get("photo"), CARD_SIZES)
     out = ['<article class="od-card%s">' % (" has-photo" if pic else ""), pic,
-           '<div class="od-head"><h3>%s</h3><span class="od-drive">%s</span></div>' % (E(i["name"]), E(i["drive"]))]
+           '<div class="od-head"><h3>%s</h3><span class="od-drive">%s</span></div>' % (E(name), E(i["drive"]))]
     if i.get("town"): out.append('<p class="od-town">%s</p>' % E(i["town"]))
     if i.get("stats"): out.append('<p class="od-stats">%s</p>' % E(i["stats"]))
     out.append('<p>%s</p>' % E(i["body"]))
@@ -76,6 +84,7 @@ def card(i):
 
 def feature_block(f):
     """The highlighted item near the top of the page (a nearby ski area)."""
+    require_name(f, "feature")
     pic, credit = photo_html(f.get("photo"), FEATURE_SIZES)
     body = ['<div class="od-feature-body">',
             '<p class="od-kicker">%s</p>' % E(f["section_title"]),
@@ -83,9 +92,10 @@ def feature_block(f):
             '<p class="od-town">%s</p>' % E(f["town"]),
             '<p>%s</p>' % E(f["body"]),
             '<p class="od-tip"><strong>Good to know:</strong> %s</p>' % E(f["tip"]),
-            '<p><a class="od-link" href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(f["link"][1]), E(f["link"][0])),
-            '<p class="od-src">%s</p>' % E(f["drive_note"]),
-            credit, '</div>']
+            '<p><a class="od-link" href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(f["link"][1]), E(f["link"][0]))]
+    if f.get("drive_note"):
+        body.append('<p class="od-src">%s</p>' % E(f["drive_note"]))
+    body += [credit, '</div>']
     return ('<section class="od-sec od-feature-sec" id="%s" aria-labelledby="%s-h"><div class="wrap">'
             '<h2 class="section-title" id="%s-h">%s</h2>'
             '<article class="od-feature%s">%s%s</article></div></section>'
