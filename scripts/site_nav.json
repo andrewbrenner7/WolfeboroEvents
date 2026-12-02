@@ -13,10 +13,6 @@
       "href": "/"
     },
     {
-      "label": "Town Guide",
-      "href": "/guide/"
-    },
-    {
       "label": "Places to Eat",
       "href": "/restaurants/"
     },
@@ -31,7 +27,6 @@
   ],
   "pages": {
     "index.html": "/",
-    "guide/index.html": "/guide/",
     "join/index.html": "/join/",
     "outdoors/index.html": "/outdoors/",
     "restaurants/index.html": "/restaurants/"

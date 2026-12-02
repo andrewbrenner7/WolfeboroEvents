@@ -54,6 +54,10 @@
   {
    "id": "fine-dining",
    "label": "Fine Dining"
+  },
+  {
+   "id": "groceries",
+   "label": "Groceries"
   }
  ],
  "restaurants": [
@@ -3186,6 +3190,102 @@
     "type": "official site",
     "url": "https://www.butternutsgooddishes.com/"
    }
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "hunters-shop-n-save",
+   "name": "Hunter's Shop 'n Save",
+   "phone": "603-569-4755",
+   "website": "https://huntersshopnsave.com/",
+   "tags": [
+    "grocery",
+    "deli",
+    "produce"
+   ],
+   "description": "Independent grocery store downtown, with a deli and bakery counter, a meat and seafood counter, and produce.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Hunter%27s+Shop+%27n+Save+60+South+Main+St+Wolfeboro+NH",
+   "address": {
+    "street": "60 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "GroceryStore"
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "harvest-market",
+   "name": "Harvest Market",
+   "phone": "603-569-8944",
+   "website": "https://myharvestmarket.com/",
+   "tags": [
+    "grocery",
+    "produce"
+   ],
+   "description": "Grocery store on Center Street with a produce department.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvest+Market+36+Center+St+Wolfeboro+NH",
+   "address": {
+    "street": "36 Center St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "GroceryStore"
+  },
+  {
+   "categories": [
+    "groceries"
+   ],
+   "status": "open",
+   "no_hours": true,
+   "details_checked": "2026-12-02",
+   "website_type": "official",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-02"
+   },
+   "id": "wolfeboro-area-farmers-market",
+   "name": "Wolfeboro Area Farmers Market",
+   "phone": null,
+   "website": "https://www.wolfeborofarmersmarket.com/market-calendar",
+   "website_label": "Market calendar",
+   "tags": [
+    "farmers market",
+    "local produce",
+    "indoor winter market"
+   ],
+   "description": "Thursdays. Outdoors at The Nick on Route 28 in the warm months, then indoors at the Abenaki Ski Lodge from mid-October to mid-December. See the market calendar for this year's dates and vendors.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Area+390+Pine+Hill+Rd+Wolfeboro+NH",
+   "address": {
+    "street": "Abenaki Ski Lodge, Pine Hill Rd",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "ld_type": "LocalBusiness"
   }
  ]
 }

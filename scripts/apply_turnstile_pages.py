@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fill the Turnstile site key on the events and guide pages (run after the events build).
+"""Fill the Turnstile site key on the events and join pages (run after the events build).
 If TURNSTILE_SITE_KEY is not set, drop the widget so the form still works."""
 import os, re, pathlib
 
@@ -11,7 +11,7 @@ def apply_turnstile(text):
     text = re.sub(r'[ \t]*<div class="cf-turnstile"[^>]*></div>\n?', "", text)
     return text
 
-for path in ["index.html", "guide/index.html", "join/index.html", "outdoors/index.html", "restaurants/index.html"]:
+for path in ["index.html", "join/index.html", "outdoors/index.html", "restaurants/index.html"]:
     p = pathlib.Path(path)
     if p.exists():
         p.write_text(apply_turnstile(p.read_text(encoding="utf-8")), encoding="utf-8")
