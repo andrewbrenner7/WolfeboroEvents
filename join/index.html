@@ -11,11 +11,11 @@
     gtag('js', new Date());
     gtag('config', 'G-45168SST43', { linker: { domains: ['wolfeboroevents.com'] } });
   </script>
-  <title>Join the List · Wolfeboro Events</title>
-  <meta name="description" content="Get the Wolfeboro events email: what&#x27;s coming up around Wolfeboro and the Lakes Region, from summer concerts to winter weekends." />
+  <title>Subscribe · Wolfeboro Events</title>
+  <meta name="description" content="Keep up with Wolfeboro events your way: the events email, a calendar that updates itself, or the site on your phone's home screen." />
   <link rel="canonical" href="https://wolfeboroevents.com/join/" />
-  <meta property="og:title" content="Join the List · Wolfeboro Events" />
-  <meta property="og:description" content="Get the Wolfeboro events email: what&#x27;s coming up around Wolfeboro and the Lakes Region." />
+  <meta property="og:title" content="Subscribe · Wolfeboro Events" />
+  <meta property="og:description" content="Three easy ways to keep up with what's happening in Wolfeboro and the Lakes Region: email, your phone's calendar, or your home screen." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://wolfeboroevents.com/join/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,6 +90,11 @@
       display: flex;
       align-items: center;
     }
+
+    /* Page heading */
+    .sub-head { width: min(100%, 32rem); margin: 0 auto 1.4rem; text-align: center; }
+    .sub-head h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.1rem, 5vw, 2.7rem); line-height: 1.1; font-weight: 600; margin: 0 0 0.45rem; color: var(--pine-deep); }
+    .sub-head p { margin: 0; color: var(--muted); }
 
     /* Mailing list */
     .mail {
@@ -197,8 +202,12 @@
   <main>
     <section class="mail" id="mailing-list">
       <div class="wrap">
+        <div class="sub-head">
+          <h1>Subscribe</h1>
+          <p>Three easy ways to keep up with what&#x27;s happening around Wolfeboro. Use one, or all three.</p>
+        </div>
         <div class="mail-box">
-          <h1>Get the Wolfeboro events email</h1>
+          <h2>Get the events email</h2>
           <p>We round up what&#x27;s coming up around Wolfeboro and the Lakes Region, from summer concerts to winter weekends.</p>
           <div id="native-signup">
             <form id="signup-form" class="signup-form" novalidate>
@@ -219,13 +228,14 @@
             </form>
           </div>
         </div>
+        <!-- we-subscribe-sections -->
       </div>
     </section>
   </main>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script src="/assets/signup.js" defer></script>
   <footer>
-    <p>Put together by locals who like knowing what&#x27;s happening in Wolfeboro. <a href="/#coming-up">See what&#x27;s coming up</a> or <a href="/join/">join the list</a>.</p>
+    <p>Put together by locals who like knowing what&#x27;s happening in Wolfeboro. <a href="/#coming-up">See what&#x27;s coming up</a> or <a href="/join/">subscribe</a>.</p>
     <p>Questions or local tips? <a href="mailto:info@wolfeboroevents.com?subject=Wolfeboro%20Events%20question">Email us</a></p>
     <span>&copy; 2026 Wolfeboro Events · Wolfeboro, NH</span>
   </footer>
