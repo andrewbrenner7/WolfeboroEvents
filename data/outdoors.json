@@ -2,10 +2,10 @@
   "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes.",
   "updated": "2026-12-02",
   "title": "Outdoor Things to Do Near Wolfeboro, NH: Hikes, Lakes and Trails",
-  "description": "Favorite hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+  "description": "Hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
   "eyebrow": "Wolfeboro, New Hampshire · Within about an hour",
   "h1": "Outdoor things to do near Wolfeboro",
-  "intro": "Wolfeboro sits right where the lakes meet the mountains, so a morning swim and an afternoon hike fit easily in the same day. Below are the hikes, beaches and trails we keep going back to, with rough drive times from downtown Wolfeboro.",
+  "intro": "Wolfeboro sits right where the lakes meet the mountains, so a morning swim and an afternoon hike fit easily in the same day. Below are hikes, beaches and trails within about an hour, with rough drive times from downtown Wolfeboro.",
   "sections": [
     {
       "id": "hikes",
@@ -54,7 +54,7 @@
           "drive": "About 40 minutes",
           "stats": "2.5 miles each way · About 1,360 ft of climbing · Plan on 3 to 4 hours · Summit 2,582 ft",
           "body": "A good half day hike with big views. The trail climbs steadily from Shannon Pond, then opens onto granite ledges that look down over Winnipesaukee and the Belknaps, with the southern White Mountains from up top. The same 5,000 plus acre conservation area has around 30 miles of trails, including the Brook Walk past seven waterfalls, the biggest a 40 foot plunge called the Falls of Song.",
-          "tip": "Trails are open year round during daylight hours. Bald Knob, in the same area, is another family favorite with views of Winnipesaukee.",
+          "tip": "Trails are open year round during daylight hours. Bald Knob, in the same area, is another short hike with views of Winnipesaukee.",
           "source": [
             "Lakes Region Conservation Trust",
             "https://lrct.org/property/castle-in-the-clouds"
@@ -149,7 +149,7 @@
           "name": "Mast Landing",
           "drive": "A few minutes by car",
           "body": "A public boat ramp and dock on Crescent Lake, off Center Street (Route 28). The Smith River joins Crescent Lake to Lake Wentworth, and this is the only public boat access to both lakes.",
-          "tip": "Getting from Crescent Lake to Wentworth means passing under the Whitten Neck Road bridge, a low bridge with little more than a boat's width between its piers. The Cotton Valley Rail Trail can be reached from the lot.",
+          "tip": "Getting from Crescent Lake to Wentworth means passing under the Whitten Neck Road bridge, a low bridge with little more than a boat's width between its piers. You can get on the Cotton Valley Rail Trail right from the lot.",
           "source": [
             "Wentworth Watershed Association",
             "https://wentworthwatershed.org/land-owned-by-the-association/crescent-lake/"
@@ -275,18 +275,8 @@
     {
       "id": "rainy-day",
       "title": "Rainy day",
-      "lede": "A few indoor options for when the weather turns.",
+      "lede": "A few indoor options for when the weather turns. The Wright Museum is open May through October.",
       "items": [
-        {
-          "name": "Wright Museum of World War II",
-          "drive": "A few minutes by car",
-          "body": "A World War II museum at 77 Center Street. It's a self-guided visit, so plan on an hour and a half to two hours. At least one tank is usually on view. You can also walk there from downtown on the Bridge Falls Path.",
-          "tip": "The museum is open May through October and closed to the public the rest of the year. Check its website before you go.",
-          "source": [
-            "Wright Museum",
-            "https://wrightmuseum.org/visit/"
-          ]
-        },
         {
           "name": "Wolfeboro Public Library",
           "drive": "A few minutes by car",
@@ -300,11 +290,21 @@
         {
           "name": "Pop Whalen Ice & Arts Center",
           "drive": "About 10 minutes",
-          "body": "The town's indoor rink, at 390 Pine Hill Road, the same road as Abenaki Ski Area. Besides league hockey, it has public skating sessions.",
+          "body": "The town's indoor rink, at 390 Pine Hill Road, the same road as Abenaki Ski Area. Along with league hockey, it has public skating sessions.",
           "tip": "Public skating times are posted on the town website and change with the season, so check before you go.",
           "source": [
             "Town of Wolfeboro",
             "https://www.wolfeboronh.us/246/Pop-Whalen-Ice-Arts-Center"
+          ]
+        },
+        {
+          "name": "Wright Museum of World War II",
+          "drive": "A few minutes by car",
+          "body": "A World War II museum at 77 Center Street. Visits are self-guided, so plan on an hour and a half to two hours. At least one tank is usually on view. You can also walk there from downtown on the Bridge Falls Path.",
+          "tip": "The museum is open May through October and closed to the public the rest of the year. Check its website before you go.",
+          "source": [
+            "Wright Museum",
+            "https://wrightmuseum.org/visit/"
           ]
         }
       ]
@@ -314,9 +314,9 @@
       "title": "Getting around downtown",
       "lede": "Downtown is small enough to cover on foot.",
       "paras": [
-        "Main Street, Cate Park, the town docks and the railroad depot are all within a few minutes' walk of each other. The Bridge Falls Path starts at the depot.",
-        "Parking in the town lots is free. The Dockside, Railroad Avenue and Glendon Street lots are all close to Main Street. In summer, many on-street spaces downtown have a posted time limit, so read the signs, and use a lot if you plan to stay longer.",
-        "The town beaches, Pop Whalen Ice & Arts Center and Abenaki Ski Area are each a few minutes' drive from downtown."
+        "Main Street, Cate Park, the town docks and the railroad depot are all a few minutes' walk from each other, and the Bridge Falls Path starts at the depot.",
+        "Parking in the town lots is free, and the Dockside, Railroad Avenue and Glendon Street lots are all close to Main Street. In summer, many on-street spaces downtown have a posted time limit, so read the signs and use a lot if you plan to stay longer.",
+        "The town beaches, Pop Whalen Ice & Arts Center and Abenaki Ski Area are each a short drive from downtown."
       ],
       "sources": [
         [

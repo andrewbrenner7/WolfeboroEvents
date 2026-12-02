@@ -103,7 +103,7 @@ main = """  <section class="page-head"><div class="wrap narrow">
     <p class="eyebrow">Wolfeboro, New Hampshire</p>
     <h1>Places to eat in Wolfeboro</h1>
     <p class="sub">Hours last checked %s.</p>
-    <p class="ev-intro">Every restaurant, cafe, bakery and ice cream stop we can find in Wolfeboro, plus the grocery stores and the farmers market, with a link to each one. Pick a type to narrow the list, or switch on Open now. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
+    <p class="ev-intro">Restaurants, cafes, bakeries and ice cream stops around Wolfeboro, plus the grocery stores and the farmers market, each with a link. Pick a type to narrow the list, or switch on Open now. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
     <p class="toc">Spot a mistake or a place we missed? <a href="mailto:info@wolfeboroevents.com?subject=Wolfeboro%%20places%%20to%%20eat%%20correction">Email us</a> and we will fix it.</p>
   </div></section>
   <section class="rs-sec"><div class="rs-wrap">
