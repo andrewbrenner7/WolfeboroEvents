@@ -1,4 +1,4 @@
-/* Optional events-email signup on guide, events, and join pages.
+/* Optional events-email signup on events and join pages.
    Same checks as the home page form: honeypot, timing, Turnstile. */
 (function () {
   var UTM_TTL_MS = 30 * 24 * 60 * 60 * 1000;
