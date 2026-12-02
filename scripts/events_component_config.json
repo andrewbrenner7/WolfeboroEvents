@@ -11,7 +11,6 @@
     "domain": "wolfeboroevents.netlify.app",
     "base_path": "/",
     "town_label": "Wolfeboro",
-    "guide_url": "/guide/",
     "timezone": "America/New_York",
     "state": "NH",
     "_comment": "Standalone Wolfeboro Events site config."
