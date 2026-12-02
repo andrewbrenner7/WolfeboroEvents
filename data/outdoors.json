@@ -1,7 +1,7 @@
 {
   "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes. Items may carry a photo (id matches data/outdoors-photos/<id>.b64, made with scripts/prepare_outdoor_photo.py; attribution fields are shown under the image). The optional feature block is the highlighted item near the top.",
   "updated": "2026-12-02",
-  "title": "Outdoor Things to Do Near Wolfeboro, NH: Hikes, Lakes and Trails",
+  "title": "Outdoor Things to Do Near Wolfeboro, NH | Hikes, Lakes and Trails",
   "description": "Hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
   "eyebrow": "Wolfeboro, New Hampshire · Within about an hour",
   "h1": "Outdoor things to do near Wolfeboro",
@@ -135,9 +135,9 @@
         {
           "name": "West Rattlesnake",
           "town": "Holderness",
-          "drive": "A little over an hour",
+          "drive": "About an hour",
           "stats": "Old Bridle Path, about 0.9 miles each way · Roughly 400 ft of climbing · Easy",
-          "body": "A short climb right above Squam Lake. It's an easy climb to rocky ledges that look out over the islands. It's easy to pair with lunch in Holderness or Center Harbor afterward.",
+          "body": "A short, easy climb to rocky ledges right above Squam Lake, looking out over the islands. It pairs well with lunch in Holderness or Center Harbor afterward.",
           "tip": "The small lot on Route 113 fills quickly, so get there early.",
           "source": [
             "AllTrails",
@@ -354,7 +354,7 @@
           "name": "Wright Museum of World War II",
           "drive": "A few minutes by car",
           "body": "A World War II museum at 77 Center Street, open May through October. Visits are self-guided, so plan on an hour and a half to two hours. At least one tank is usually on view. You can also walk there from downtown on the Bridge Falls Path.",
-          "tip": "The museum is open May through October and closed to the public the rest of the year. Check its website before you go.",
+          "tip": "Closed to the public November through April. Check its website before you go.",
           "source": [
             "Wright Museum",
             "https://wrightmuseum.org/visit/"
@@ -403,7 +403,7 @@
   "closing": "Pair a morning hike with something on the calendar. <a href=\"/\">See what's happening in Wolfeboro</a>.",
   "feature": {
     "id": "gunstock",
-    "section_title": "A nearby ski area",
+    "section_title": "Ski Gunstock",
     "name": "Gunstock Mountain Resort",
     "town": "Gilford",
     "drive": "About 40 minutes",
@@ -413,7 +413,6 @@
       "Visit gunstock.com",
       "https://www.gunstock.com/"
     ],
-    "drive_note": "Drive time is a map estimate from downtown Wolfeboro (about 22 miles).",
     "photo": {
       "id": "gunstock",
       "alt": "An aerial view of Gunstock Mountain Resort with snowy ski trails fanning down the mountain.",
