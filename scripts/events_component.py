@@ -301,6 +301,64 @@ def cal_eligible(ev):
     return (e - s).days < 7  # spans of more than 7 days get "See the schedule" instead
 
 
+BANNER_CSS = "    .home-banner + .page-head { padding: 1.6rem 0 1.8rem; }\n    /* Seasonal home banner. Swap the photo through data/home-banner.json and assets/home/. */\n    .home-banner { position: relative; padding: 0; background: #0b0d10; }\n    .home-banner-media picture, .home-banner-media img { display: block; width: 100%; height: auto; }\n    .home-banner-copy {\n      position: absolute; top: 0; right: 0;\n      width: min(36rem, 46%);\n      padding: 1.6rem 4vw 3.2rem 2.2rem;\n      text-align: right;\n      color: #f6f1e8;\n      background: linear-gradient(210deg, rgba(8,10,14,0.55) 0%, rgba(8,10,14,0.22) 58%, rgba(8,10,14,0) 100%);\n    }\n    .home-banner-copy .eyebrow { color: #f6f1e8; opacity: 0.9; }\n    .home-banner-copy h1 {\n      font-family: 'Cormorant Garamond', Georgia, serif;\n      font-weight: 600;\n      font-size: clamp(1.85rem, 3.2vw, 2.7rem);\n      line-height: 1.12;\n      margin: 0 0 0.55rem;\n      color: #f6f1e8;\n      text-shadow: 0 1px 2px rgba(0,0,0,0.45);\n    }\n    .home-banner-copy .sub { margin: 0; color: rgba(246,241,232,0.9); font-size: 0.95rem; text-shadow: 0 1px 2px rgba(0,0,0,0.4); text-wrap: balance; }\n    .home-banner-cap {\n      position: absolute; right: 4vw; bottom: 0.7rem; left: auto;\n      margin: 0;\n      color: rgba(246,241,232,0.88);\n      font-size: 0.78rem;\n      letter-spacing: 0.01em;\n      text-shadow: 0 1px 2px rgba(0,0,0,0.65);\n      width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;\n    }\n    @media (max-width: 720px) {\n      .home-banner { background: var(--cream); display: flex; flex-direction: column; }\n      .home-banner-media { order: 1; }\n      .home-banner-cap {\n        order: 2; position: static;\n        padding: 0.5rem 1rem 0;\n        color: var(--muted);\n        text-shadow: none;\n        font-size: 0.82rem;\n      }\n      .home-banner-copy {\n        order: 3; position: static; width: auto;\n        padding: 1.15rem 1rem 0.2rem;\n        text-align: left;\n        color: var(--ink);\n        background: none;\n      }\n      .home-banner-copy .eyebrow { color: var(--pine); opacity: 1; }\n      .home-banner-copy h1 { color: var(--ink); text-shadow: none; font-size: clamp(2rem, 7vw, 2.6rem); }\n      .home-banner-copy .sub { color: var(--muted); text-shadow: none; }\n    }\n"
+
+def home_banner():
+    """Photo banner for the Events home page only.
+
+    Stays and other consumers fetch this script and the template, but not
+    data/home-banner.json. If that file is missing, keep the original heading
+    and omit the banner CSS and markup.
+    """
+    lead = (
+        '<p class="eyebrow">Wolfeboro, New Hampshire · Lakes Region</p>\n'
+        '    <h1>What&#x27;s happening in Wolfeboro</h1>\n'
+        '    <p class="sub">{{UPDATED}}</p>\n    '
+    )
+    path = ROOT / "data" / "home-banner.json"
+    if not path.is_file():
+        return "", "", "", lead
+    data = json.loads(path.read_text(encoding="utf-8"))
+    stem = data["stem"]
+    directory = data.get("dir", "assets/home").strip("/")
+    widths = data["widths"]
+    caption = data["caption"].strip()
+    alt = data["alt"].strip()
+    low = " ".join((caption, alt, stem, directory)).lower()
+    if "photo by" in low or "credit" in low:
+        raise DataError("home banner caption, alt and filenames should not include a photo credit")
+    def srcset(ext):
+        return ", ".join("/%s/%s-%d.%s %dw" % (directory, stem, w, ext, w) for w in widths)
+    default = 1600 if 1600 in widths else widths[-1]
+    w, h = int(data["width"]), int(data["height"])
+    webp, jpg = srcset("webp"), srcset("jpg")
+    default_webp = "/%s/%s-%d.webp" % (directory, stem, default)
+    default_jpg = "/%s/%s-%d.jpg" % (directory, stem, default)
+    for ext in ("webp", "jpg"):
+        for width in widths:
+            fp = ROOT / directory / ("%s-%d.%s" % (stem, width, ext))
+            if not fp.is_file():
+                raise DataError("missing home banner image %s" % fp.relative_to(ROOT))
+    preload = ('<link rel="preload" as="image" type="image/webp" href="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high" />'
+               % (E(default_webp), E(webp))) + "\n"
+    banner_css = "<style>\n" + BANNER_CSS + "  </style>\n"
+    banner = (
+        '<section class="home-banner" aria-label="%s">'
+        '<div class="home-banner-media"><picture>'
+        '<source type="image/webp" srcset="%s" sizes="100vw" />'
+        '<img src="%s" srcset="%s" sizes="100vw" width="%d" height="%d" alt="%s" fetchpriority="high" decoding="async" />'
+        '</picture></div>'
+        '<p class="home-banner-cap">%s</p>'
+        '<div class="home-banner-copy">'
+        '<p class="eyebrow">Wolfeboro, New Hampshire · Lakes Region</p>'
+        '<h1>What&#x27;s happening in Wolfeboro</h1>'
+        '<p class="sub">{{UPDATED}}</p>'
+        '</div></section>\n'
+    ) % (E(caption), E(webp), E(default_jpg), E(jpg), w, h, E(alt, quote=True), E(caption))
+    return preload, banner_css, banner, ""
+
+
+
 def build_ics(ev, cfg, site, today, stamp):
     tzn = site["timezone"]
     tz = tzinfo(tzn)
@@ -771,7 +829,12 @@ def build(cfg, today, stamp):
     tpl = (ROOT / cfg["template"]).read_text(encoding="utf-8")
     updated = "Updated %s %d. Dates checked with organizers on %s." % (MONTHS[checked.month - 1], checked.year, mon_d(checked))
     jsonld = json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
-    out = (tpl.replace("{{UPDATED}}", E(updated))
+    preload, banner_css, banner, lead = home_banner()
+    out = (tpl.replace("{{BANNER_PRELOAD}}", preload)
+              .replace("{{BANNER_CSS}}", banner_css)
+              .replace("{{HOME_BANNER}}", banner)
+              .replace("{{PAGE_HEAD_LEAD}}", lead)
+              .replace("{{UPDATED}}", E(updated))
               .replace("{{EVENTS_COMPONENT}}", component)
               .replace("{{JSONLD}}", jsonld))
     if "{{" in out:
