@@ -1,3 +1,17 @@
 # Static .ics files from the shared events component
 /cal/*
   Content-Type: text/calendar; charset=utf-8
+
+# Calendar feed people subscribe to (also fetched by Google and Apple on their own schedule)
+/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+
+# Installable app files
+/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+
+# The service worker must always be re-checked so a new deploy reaches phones quickly
+/sw.js
+  Content-Type: application/javascript; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /

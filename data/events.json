@@ -376,6 +376,7 @@
    "url": "https://www.gunstock.com/discover/?id=360&p=6&v=list",
    "source_url": "https://www.gunstock.com/discover/events-calendar/",
    "status": "confirmed",
+   "in_feed": false,
    "verified_on": "2026-12-02",
    "organizer": "Gunstock Mountain Resort",
    "note": "Opening day delayed as of 2026-12-02 (Gunstock events calendar); no new date posted. Re-check weekly."
