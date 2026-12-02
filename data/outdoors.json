@@ -1,5 +1,5 @@
 {
-  "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes.",
+  "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes. Items may carry a photo (id matches data/outdoors-photos/<id>.b64, made with scripts/prepare_outdoor_photo.py; attribution fields are shown under the image). The optional feature block is the highlighted item near the top.",
   "updated": "2026-12-02",
   "title": "Outdoor Things to Do Near Wolfeboro, NH: Hikes, Lakes and Trails",
   "description": "Hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
@@ -22,7 +22,16 @@
           "source": [
             "Abenaki Tower",
             "https://abenakitower.org/visit-the-tower/"
-          ]
+          ],
+          "photo": {
+            "id": "abenaki-tower",
+            "alt": "The wooden Abenaki Tower rising above the trees in Tuftonboro.",
+            "title": "Abenaki Tower",
+            "author": "Fletcher",
+            "page": "https://commons.wikimedia.org/wiki/File:Abenaki_Tower.jpg",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0"
+          }
         },
         {
           "name": "Copple Crown Mountain",
@@ -46,7 +55,16 @@
           "source": [
             "Forest Society",
             "https://www.forestsociety.org/property/mount-major-reservation"
-          ]
+          ],
+          "photo": {
+            "id": "mount-major",
+            "alt": "Lake Winnipesaukee and its islands, seen from the rocky ledges on Mount Major.",
+            "title": "Mount Major Trail, Alton, New Hampshire",
+            "author": "intenteffect",
+            "page": "https://commons.wikimedia.org/wiki/File:Mount_Major_Trail,_Alton,_New_Hampshire.jpg",
+            "license": "CC BY-SA 2.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+          }
         },
         {
           "name": "Mount Roberts at Castle in the Clouds",
@@ -82,7 +100,16 @@
           "source": [
             "White Mountain National Forest",
             "https://www.fs.usda.gov/r09/whitemountain/recreation/piper-trailhead"
-          ]
+          ],
+          "photo": {
+            "id": "mount-chocorua",
+            "alt": "Mount Chocorua rising over green fields and forest.",
+            "title": "Mount Chocorua",
+            "author": "MountainClimber2",
+            "page": "https://commons.wikimedia.org/wiki/File:Mount_Chocorua.jpg",
+            "license": "public domain",
+            "license_url": ""
+          }
         },
         {
           "name": "Belknap Mountain Fire Tower",
@@ -94,7 +121,16 @@
           "source": [
             "Belknap Range Trail Tenders",
             "https://belknaprangetrails.org/wp-content/uploads/2014/02/Blue-Green-Red-Trails-FINAL.pdf"
-          ]
+          ],
+          "photo": {
+            "id": "belknap-tower",
+            "alt": "The fire tower on Belknap Mountain against a blue sky.",
+            "title": "Belknap Mountain fire tower",
+            "author": "NewtonCourt",
+            "page": "https://commons.wikimedia.org/wiki/File:Belknap_Mountain_P1020227.jpg",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
         },
         {
           "name": "West Rattlesnake",
@@ -106,7 +142,16 @@
           "source": [
             "AllTrails",
             "https://www.alltrails.com/trail/us/new-hampshire/old-bridle-path--3"
-          ]
+          ],
+          "photo": {
+            "id": "west-rattlesnake",
+            "alt": "Squam Lake and its wooded islands, seen from the summit of West Rattlesnake Mountain.",
+            "title": "Panorama of Squam Lake",
+            "author": "Chris Rycroft",
+            "page": "https://commons.wikimedia.org/wiki/File:Panorama_of_Squam_Lake.jpg",
+            "license": "CC BY 2.0",
+            "license_url": "https://creativecommons.org/licenses/by/2.0"
+          }
         }
       ]
     },
@@ -183,7 +228,16 @@
           "source": [
             "Mount Washington Cruises",
             "https://cruisenh.com/pages/our-ports"
-          ]
+          ],
+          "photo": {
+            "id": "mount-washington",
+            "alt": "The Mount Washington cruise ship on Lake Winnipesaukee with wooded hills behind it.",
+            "title": "MS Mount Washington Near Rattlesnake Island",
+            "author": "Fletcher",
+            "page": "https://commons.wikimedia.org/wiki/File:MS_Mount_Washington_Near_Rattlesnake_Island.jpg",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0"
+          }
         }
       ]
     },
@@ -211,7 +265,16 @@
           "source": [
             "Cotton Valley Rail Trail",
             "https://cottonvalleyrailtrail.org/trail-overview/"
-          ]
+          ],
+          "photo": {
+            "id": "cotton-valley",
+            "alt": "The Cotton Valley Rail Trail running straight through green woods in Wolfeboro.",
+            "title": "Cotton Valley Rail Trail S 5, Wolfeboro NH",
+            "author": "John Phelan",
+            "page": "https://commons.wikimedia.org/wiki/File:Cotton_Valley_Rail_Trail_S_5,_Wolfeboro_NH.jpg",
+            "license": "CC BY 4.0",
+            "license_url": "https://creativecommons.org/licenses/by/4.0"
+          }
         },
         {
           "name": "Sewall Woods",
@@ -238,16 +301,6 @@
           "source": [
             "Town of Wolfeboro",
             "https://www.wolfeboronh.us/251/Hours-Tickets-Passes"
-          ]
-        },
-        {
-          "name": "Gunstock Mountain Resort",
-          "drive": "About 40 minutes",
-          "body": "The big mountain in the Belknaps: 44 trails plus glades, a 1,340 foot vertical, night skiing, tubing and groomed cross country trails. In summer there's a mountain coaster and ziplines.",
-          "tip": "Night skiing runs on 25 trails, so you can get a few runs in after work or dinner.",
-          "source": [
-            "Gunstock",
-            "https://www.gunstock.com/about-us/resort-stats/"
           ]
         },
         {
@@ -305,7 +358,16 @@
           "source": [
             "Wright Museum",
             "https://wrightmuseum.org/visit/"
-          ]
+          ],
+          "photo": {
+            "id": "wright-museum",
+            "alt": "The brick front of the Wright Museum of World War II in Wolfeboro, with a military vehicle in the archway.",
+            "title": "Wright Museum of World War II History",
+            "author": "Osipjag",
+            "page": "https://commons.wikimedia.org/wiki/File:Wright_Museum_of_World_War_II_History.jpg",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
         }
       ]
     },
@@ -338,5 +400,28 @@
     "Granite ledges get slick when wet or icy. Bring traction for winter hikes and an extra layer for windy summits.",
     "Hours, fees and schedules change. Check the linked source before you go."
   ],
-  "closing": "Pair a morning hike with something on the calendar. <a href=\"/\">See what's happening in Wolfeboro</a>."
+  "closing": "Pair a morning hike with something on the calendar. <a href=\"/\">See what's happening in Wolfeboro</a>.",
+  "feature": {
+    "id": "gunstock",
+    "section_title": "A nearby ski area",
+    "name": "Gunstock Mountain Resort",
+    "town": "Gilford",
+    "drive": "About 40 minutes",
+    "body": "If you want a bigger mountain than Wolfeboro's own little ski hill, Gunstock is in the Belknap Range in Gilford. It has 44 trails plus glades, a 1,340 foot vertical, night skiing, tubing and groomed cross country trails. In summer there's a mountain coaster and ziplines.",
+    "tip": "Night skiing runs on 25 trails, so you can get a few runs in after work or dinner. Check Gunstock's site for hours and conditions before you drive over.",
+    "link": [
+      "Visit gunstock.com",
+      "https://www.gunstock.com/"
+    ],
+    "drive_note": "Drive time is a map estimate from downtown Wolfeboro (about 22 miles).",
+    "photo": {
+      "id": "gunstock",
+      "alt": "An aerial view of Gunstock Mountain Resort with snowy ski trails fanning down the mountain.",
+      "title": "Gunstock 0152As",
+      "author": "Jenk603",
+      "page": "https://commons.wikimedia.org/wiki/File:Gunstock_0152As.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  }
 }
