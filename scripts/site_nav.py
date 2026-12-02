@@ -12,7 +12,7 @@ import html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 cfg = json.loads((ROOT / "scripts" / "site_nav.json").read_text(encoding="utf-8"))
-# "houses" holds the first menu link (currently "This week", pointing to /#coming-up).
+# "houses" holds the first menu link (currently "Home", pointing to /).
 items = cfg["houses"] + cfg["links"]
 SITE = "https://wolfeboroevents.com"
 SITE_NAME = "Wolfeboro Events"

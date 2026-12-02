@@ -1,16 +1,16 @@
 {
   "_comment": "Shared top nav across wolfeboroevents.com. Run python3 scripts/site_nav.py after events_component.py.",
-  "_comment_houses": "First menu slot. Events-only site: points to this week's events.",
+  "_comment_houses": "First menu slot. Home goes to the top of the home page.",
   "houses": [
     {
-      "label": "This week",
-      "href": "/#coming-up"
+      "label": "Home",
+      "href": "/"
     }
   ],
   "links": [
     {
       "label": "Events",
-      "href": "/"
+      "href": "/#coming-up"
     },
     {
       "label": "Places to Eat",
