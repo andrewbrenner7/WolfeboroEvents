@@ -1,8 +1,8 @@
 {
  "region": "wolfeboro",
  "page_url": "https://wolfeboroevents.com/",
- "last_checked": "2026-11-25",
- "next_review": "2026-12-02",
+ "last_checked": "2026-12-02",
+ "next_review": "2026-12-09",
  "events": [
   {
    "id": "wolfeboro-indoor-farmers-market-2026",
@@ -309,7 +309,7 @@
    "title": "Wolfeboro Festival of Trees",
    "start": "2026-12-05",
    "end": "2026-12-13",
-   "recurrence": "Thu Dec 3, Preview Gala and silent auction, 6 to 8 p.m.; Sat Dec 5 and 12, 10 a.m. to 4 p.m.; Sun Dec 6 and 13, noon to 3 p.m.; Wed Dec 9, Pizza in the Pines, 6 to 8 p.m.",
+   "recurrence": "Thu Dec 3, Preview Gala and silent auction, 6 to 8 p.m.; Sat Dec 5 and 12, 10 a.m. to 4 p.m.; Sun Dec 6 and 13, noon to 3 p.m.; Wed Dec 9, Pizza in the Pines, 5:30 to 8:30 p.m.",
    "venue": "Wright Museum, 77 Center St",
    "venue_url": "https://wrightmuseum.org/visit/",
    "town": "Wolfeboro",
@@ -319,7 +319,7 @@
    "url": "https://www.wolfeborofestivaloftrees.com/aboutus",
    "source_url": "https://www.wolfeborofestivaloftrees.com/aboutus",
    "status": "confirmed",
-   "verified_on": "2026-11-02"
+   "verified_on": "2026-12-02"
   },
   {
    "id": "eileen-ivers-2026-12-12",
@@ -342,23 +342,6 @@
    "organizer": "Wolfeboro Friends of Music"
   },
   {
-   "id": "gunstock-opening-2026",
-   "title": "Gunstock Mountain Resort opening day (tentative)",
-   "start": "2026-12-04",
-   "end": "2026-12-04",
-   "venue": "Gunstock Mountain Resort, 719 Cherry Valley Rd",
-   "venue_url": "https://www.gunstock.com/",
-   "town": "Gilford",
-   "category": "winter",
-   "tier": 1,
-   "summary": "The Lakes Region's big mountain, about 40 minutes from downtown Wolfeboro, targets Friday, December 4 to open its 90th season, weather permitting.",
-   "url": "https://www.gunstock.com/discover/?v=list&p=1&id=360",
-   "source_url": "https://www.gunstock.com/discover/events-calendar/",
-   "status": "tentative",
-   "verified_on": "2026-10-26",
-   "organizer": "Gunstock Mountain Resort"
-  },
-  {
    "id": "gunstock-night-skiing-opening-2026",
    "title": "Gunstock night skiing opening day (tentative)",
    "start": "2026-12-18",
@@ -370,11 +353,11 @@
    "town": "Gilford",
    "category": "winter",
    "tier": 1,
-   "summary": "The target first night of the season under the lights, with 25 lit trails. Night skiing then runs Tuesday to Saturday from 3 p.m.",
+   "summary": "Gunstock still lists Friday, December 18 as the target first night under the lights, with 25 lit trails. Night skiing then runs Tuesday to Saturday from 3 p.m. Season opening has been delayed, so this date may move.",
    "url": "https://www.gunstock.com/discover/?v=list&p=1&id=830",
    "source_url": "https://www.gunstock.com/discover/events-calendar/",
    "status": "tentative",
-   "verified_on": "2026-10-26",
+   "verified_on": "2026-12-02",
    "organizer": "Gunstock Mountain Resort"
   },
   {
@@ -394,7 +377,7 @@
    "url": "https://www.gunstock.com/discover/?v=list&p=1&id=831",
    "source_url": "https://www.gunstock.com/discover/events-calendar/",
    "status": "confirmed",
-   "verified_on": "2026-10-26",
+   "verified_on": "2026-12-02",
    "organizer": "Gunstock Mountain Resort"
   },
   {
@@ -492,11 +475,11 @@
    "town": "Wolfeboro",
    "category": "theater",
    "tier": 3,
-   "summary": "A stage version of the TV special. Tickets go on sale in late October.",
+   "summary": "A stage version of the TV special.",
    "url": "https://www.village-players.com/a-charlie-brown-christmas/",
    "source_url": "https://www.village-players.com/a-charlie-brown-christmas/",
    "status": "confirmed",
-   "verified_on": "2026-10-13"
+   "verified_on": "2026-12-02"
   },
   {
    "id": "village-players-movie-toy-story-2026-12-19",
@@ -744,15 +727,15 @@
    "title": "Last Night Wolfeboro (New Year's Eve)",
    "start": "2026-12-31",
    "end": "2026-12-31",
-   "time": "10 a.m. to 6:30 p.m. (program to be posted)",
+   "time": "10 a.m. to 6:30 p.m.",
    "town": "Wolfeboro",
    "category": "holiday",
    "tier": 2,
-   "summary": "Free New Year's Eve events across town. The Chamber lists the day; the Town has not yet posted the 2026 schedule.",
+   "summary": "Free New Year's Eve events across town, including concerts, magic, a live animal show, games, and a fireworks finale.",
    "url": "https://www.wolfeboronh.us/672/Last-Night-Wolfeboro",
    "source_url": "https://www.wolfeborochamber.com/events/last-night-wolfeboro-2-mpb8a-pcplz-z4b7m-wmcd8",
-   "status": "tentative",
-   "verified_on": "2026-11-18",
+   "status": "confirmed",
+   "verified_on": "2026-12-02",
    "organizer": "Town of Wolfeboro"
   },
   {
@@ -777,19 +760,19 @@
   {
    "id": "gunstock-sweets-on-snow-2026",
    "title": "Sweets on Snow at Gunstock (free cider donuts)",
-   "start": "2026-12-05",
+   "start": "2026-12-12",
    "end": "2026-12-27",
-   "recurrence": "Saturday and Sunday mornings Dec 5 to 6, 12 to 13, 19 to 20 and 26 to 27, while supplies last",
+   "recurrence": "Saturday and Sunday mornings Dec 12 to 13, 19 to 20 and 26 to 27, while supplies last",
    "venue": "Gunstock Mountain Resort, 719 Cherry Valley Rd",
    "venue_url": "https://www.gunstock.com/",
    "town": "Gilford",
    "category": "winter",
    "tier": 1,
-   "summary": "Skiers and riders get complimentary apple cider donuts from Beans & Greens Farm in Gilford on weekend mornings.",
-   "url": "https://www.gunstock.com/discover/?p=1&v=list&id=858",
+   "summary": "Skiers and riders get complimentary apple cider donuts from Beans & Greens Farm in Gilford on weekend mornings, while supplies last. Gunstock took the Dec 5 to 6 weekend off the calendar after delaying opening day.",
+   "url": "https://www.gunstock.com/discover/?p=1&v=list&id=859",
    "source_url": "https://www.gunstock.com/discover/events-calendar/",
    "status": "confirmed",
-   "verified_on": "2026-11-25",
+   "verified_on": "2026-12-02",
    "organizer": "Gunstock Mountain Resort"
   }
  ],
