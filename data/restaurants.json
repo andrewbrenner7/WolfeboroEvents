@@ -16,6 +16,10 @@
    "label": "Pizza"
   },
   {
+   "id": "burgers",
+   "label": "Burgers"
+  },
+  {
    "id": "american-pub",
    "label": "American & Pub"
   },
@@ -66,7 +70,8 @@
    "name": "Wolfe's Tavern at the Wolfeboro Inn",
    "categories": [
     "american-pub",
-    "breakfast"
+    "breakfast",
+    "burgers"
    ],
    "phone": "603-569-3016",
    "website": "https://www.wolfeboroinn.com/wolfes-tavern",
@@ -245,7 +250,8 @@
    "id": "o-bistro",
    "name": "O Bistro at the Inn on Main",
    "categories": [
-    "fine-dining"
+    "fine-dining",
+    "burgers"
    ],
    "phone": "603-515-1003",
    "website": "https://obistronh.com/",
@@ -399,7 +405,8 @@
    "name": "Nolan's Brick Oven Bistro & Pub",
    "categories": [
     "pizza",
-    "american-pub"
+    "american-pub",
+    "burgers"
    ],
    "phone": "603-515-1028",
    "website": "https://www.nolansbistro.com/",
@@ -580,7 +587,8 @@
    "id": "wolfetrap",
    "name": "Wolfetrap Grill & Rawbar",
    "categories": [
-    "seafood"
+    "seafood",
+    "burgers"
    ],
    "phone": "603-569-1047",
    "website": "https://wolfetrap.com/",
@@ -634,7 +642,8 @@
    "id": "marker-21",
    "name": "Marker 21",
    "categories": [
-    "american-pub"
+    "american-pub",
+    "burgers"
    ],
    "phone": "603-569-8668",
    "website": "https://www.marker21nh.com/",
@@ -720,7 +729,8 @@
    "name": "The Wicked Loon",
    "categories": [
     "seafood",
-    "american-pub"
+    "american-pub",
+    "burgers"
    ],
    "phone": "603-515-1005",
    "website": "https://thewickedloon.com/",
@@ -776,7 +786,8 @@
    "name": "Downtown Grill",
    "categories": [
     "american-pub",
-    "breakfast"
+    "breakfast",
+    "burgers"
    ],
    "phone": "603-569-4504",
    "website": "https://dtgnh.com/",
@@ -866,7 +877,8 @@
    "id": "back-bay-boathouse",
    "name": "Back Bay Boathouse",
    "categories": [
-    "american-pub"
+    "american-pub",
+    "burgers"
    ],
    "phone": "603-515-1002",
    "website": "https://backbayboathouse.com/",
@@ -1100,7 +1112,8 @@
    "id": "burnt-timber",
    "name": "Burnt Timber Brewing & Tavern",
    "categories": [
-    "american-pub"
+    "american-pub",
+    "burgers"
    ],
    "phone": "603-515-1079",
    "website": "https://www.burnttimbertavern.com/",
@@ -1183,7 +1196,8 @@
    "categories": [
     "seafood",
     "american-pub",
-    "sweets"
+    "sweets",
+    "burgers"
    ],
    "phone": "603-569-3662",
    "website": "https://morrisseysfrontporch.com/",
@@ -2266,7 +2280,8 @@
    "categories": [
     "american-pub",
     "seafood",
-    "sweets"
+    "sweets",
+    "burgers"
    ],
    "phone": "603-569-3456",
    "website": "https://wolfeborodockside.com/",
@@ -2550,7 +2565,8 @@
    "id": "hucks-hoagies",
    "name": "Huck's Hoagies",
    "categories": [
-    "deli"
+    "deli",
+    "burgers"
    ],
    "phone": "603-569-6122",
    "website": "https://huckshoagies.kwickmenu.com/",
@@ -2634,7 +2650,8 @@
    "id": "louis-pizza",
    "name": "Louis Pizza",
    "categories": [
-    "pizza"
+    "pizza",
+    "burgers"
    ],
    "phone": "603-569-5245",
    "website": "https://www.louis-pizza.com/",
@@ -2719,7 +2736,8 @@
    "id": "anthonys-pizzeria",
    "name": "Anthony's Old Style Pizzeria",
    "categories": [
-    "pizza"
+    "pizza",
+    "burgers"
    ],
    "phone": "603-569-3904",
    "website": "https://www.anthonysoldstylepizzeria.com/",
@@ -2800,7 +2818,8 @@
    "name": "Wolfgang's Pizza Subs & More",
    "categories": [
     "pizza",
-    "deli"
+    "deli",
+    "burgers"
    ],
    "phone": "603-515-3456",
    "website": "https://www.facebook.com/Wolfgangs-Pizza-Subs-More-163069793716673/",
