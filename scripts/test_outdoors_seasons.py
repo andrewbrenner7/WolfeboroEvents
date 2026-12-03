@@ -1,10 +1,9 @@
-"""Checks for the seasonal ordering of /outdoors/ (scripts/build_outdoors.py and data/outdoors.json).
+"""Checks for the seasonal editions of /outdoors/ (scripts/build_outdoors.py and data/outdoors.json).
 Run: python3 scripts/test_outdoors_seasons.py
 
-1. Season selection at the boundary dates (Feb 28 and 29, Mar 1, May 31, Jun 1, Aug 31, Sep 1, Nov 30, Dec 1).
-2. Every card in data/outdoors.json appears exactly once on the page for each season, in the right section order.
-3. A build of the real page for a date in each season (done in a temp copy, so the repo is not touched)."""
-import datetime
+1. The edition comes from data/outdoors.json, or from OUTDOORS_SEASON when that is set.
+2. Each edition (winter, spring, summer, fall) places every card at most once, with the required highlights present.
+3. A build of the real page for each edition (done in a temp copy, so the repo is not touched)."""
 import json
 import os
 import pathlib
@@ -13,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import html as htmlmod
 
 here = pathlib.Path(__file__).resolve().parent
 root = here.parent
@@ -22,9 +22,10 @@ root = here.parent
 src = (here / "build_outdoors.py").read_text(encoding="utf-8")
 block = src.split("# --- seasons", 1)[1].split("# --- end seasons ---", 1)[0]
 block = block.split("\n", 1)[1]
-ns = {"datetime": datetime, "os": os}
-exec("import datetime, os\n" + block, ns)
-season_for, season_order, place_items, today_et = ns["season_for"], ns["season_order"], ns["place_items"], ns["today_et"]
+ns = {}
+exec("import os\n" + block, ns)
+edition_of, layout, later_groups = ns["edition_of"], ns["layout"], ns["later_groups"]
+CYCLE = ns["CYCLE"]
 
 d = json.loads((root / "data" / "outdoors.json").read_text(encoding="utf-8"))
 fails = []
@@ -36,75 +37,97 @@ def check(cond, msg):
         print("FAIL:", msg)
 
 
-# 1. Boundary dates
-D = datetime.date
-boundaries = [
-    (D(2027, 2, 28), "winter"), (D(2028, 2, 29), "winter"), (D(2027, 3, 1), "spring"), (D(2028, 3, 1), "spring"),
-    (D(2027, 5, 31), "spring"), (D(2027, 6, 1), "summer"), (D(2027, 8, 31), "summer"), (D(2027, 9, 1), "fall"),
-    (D(2027, 11, 30), "fall"), (D(2027, 12, 1), "winter"), (D(2026, 12, 1), "winter"), (D(2027, 1, 1), "winter"),
-]
-for day, want in boundaries:
-    got = season_for(day)
-    check(got == want, "season_for(%s) = %s, want %s" % (day, got, want))
+# 1. Edition setting and override
+os.environ.pop("OUTDOORS_SEASON", None)
+check(d.get("season") == "winter", "data/outdoors.json season should be winter, got %r" % d.get("season"))
+check(edition_of(d) == "winter", "edition_of without override should follow data['season']")
+os.environ["OUTDOORS_SEASON"] = "fall"
+check(edition_of(d) == "fall", "OUTDOORS_SEASON override not used")
+os.environ["OUTDOORS_SEASON"] = "nope"
+try:
+    edition_of(d)
+    check(False, "bad OUTDOORS_SEASON should raise SystemExit")
+except SystemExit:
+    pass
+os.environ.pop("OUTDOORS_SEASON", None)
 
-# The day before and after each boundary must differ across a season change and match inside one
-check(season_for(D(2027, 2, 28)) != season_for(D(2027, 3, 1)), "Feb 28 and Mar 1 should be different seasons")
-check(season_for(D(2027, 5, 31)) != season_for(D(2027, 6, 1)), "May 31 and Jun 1 should be different seasons")
-check(season_for(D(2027, 8, 31)) != season_for(D(2027, 9, 1)), "Aug 31 and Sep 1 should be different seasons")
-check(season_for(D(2027, 11, 30)) != season_for(D(2027, 12, 1)), "Nov 30 and Dec 1 should be different seasons")
-
-# The build date override, and a real date without it
-os.environ["OUTDOORS_TODAY"] = "2027-03-01"
-check(today_et() == D(2027, 3, 1), "OUTDOORS_TODAY override not used")
-del os.environ["OUTDOORS_TODAY"]
-check(isinstance(today_et(), datetime.date), "today_et() without override should return a date")
-
-# Section order: current season, year-round, then the other seasons in calendar order starting with the next
-want_order = {
-    "winter": ["winter", "year-round", "spring", "summer", "fall"],
-    "spring": ["spring", "year-round", "summer", "fall", "winter"],
-    "summer": ["summer", "year-round", "fall", "winter", "spring"],
-    "fall": ["fall", "year-round", "winter", "spring", "summer"],
-}
-for cur, want in want_order.items():
-    check(season_order(cur) == want, "season_order(%s) = %s, want %s" % (cur, season_order(cur), want))
-
-# 2. Every card exactly once, for each boundary date
-rotating = [i for s in d["sections"] if s.get("rotate") is not False for i in s["items"]]
-pinned = [i for s in d["sections"] if s.get("rotate") is False for i in s.get("items", [])]
-all_names = [i["name"] for i in rotating]
-check(len(all_names) == len(set(all_names)), "duplicate card names in outdoors.json")
 valid = {"winter", "spring", "summer", "fall", "year-round"}
-for i in rotating + pinned + [d["feature"]]:
+cards = [i for s in d["sections"] for i in s.get("items", [])]
+names = [i["name"] for i in cards]
+check(len(names) == len(set(names)), "duplicate card names in outdoors.json")
+for i in cards + [d["feature"]]:
     t = i.get("seasons")
     check(isinstance(t, list) and t and set(t) <= valid, "%s: bad seasons %r" % (i["name"], t))
     check(not (isinstance(t, list) and "year-round" in t and len(t) > 1), "%s: year-round must stand alone" % i["name"])
+    hl = i.get("highlights") or []
+    check(set(hl) <= {"winter", "spring", "summer", "fall"}, "%s: bad highlights %r" % (i["name"], hl))
 check(d["feature"]["seasons"] == ["winter"], "feature must be winter only")
-for k in valid:
-    check(k in d["season_sections"], "season_sections is missing %s" % k)
+for k in CYCLE:
+    check(k in d["editions"], "editions is missing %s" % k)
+    ed = d["editions"][k]
+    for field in ("intro", "highlights_title", "highlights_lede", "anytime_title", "anytime_lede", "later_title", "later_lede", "highlights"):
+        check(field in ed, "editions.%s missing %s" % (k, field))
+    for text in (ed["intro"], ed.get("description") or "", ed["highlights_title"], ed["highlights_lede"],
+                 ed["anytime_title"], ed["anytime_lede"], ed["later_title"], ed["later_lede"]):
+        check("\u2013" not in text and "\u2014" not in text, "em or en dash in editions.%s" % k)
 
-for day, _ in boundaries:
-    cur = season_for(day)
-    band, groups = place_items(d["sections"], d["feature"], cur)
-    shown = [i["name"] for _, its in groups for i in its] + ([band["name"]] if band else [])
-    want = all_names + [d["feature"]["name"]]
-    check(sorted(shown) == sorted(want), "%s: cards shown %d, want %d, or a card is duplicated or missing" % (day, len(shown), len(want)))
-    check(len(shown) == len(set(shown)), "%s: a card appears twice" % day)
-    check(groups[0][0] == cur, "%s: first section is %s, want %s" % (day, groups[0][0], cur))
-    keys = [k for k, _ in groups]
-    check(keys == [k for k in want_order[cur] if k in keys], "%s: sections %s are out of order" % (day, keys))
-    check((band is not None) == (cur == "winter"), "%s: Gunstock band should show only in winter" % day)
-    if cur != "winter":
-        wi = dict(groups).get("winter", [])
-        check(any(i["name"] == d["feature"]["name"] for i in wi), "%s: Gunstock should be a card in the winter section" % day)
-    # each card sits in the earliest section that fits it
-    order = season_order(cur)
-    for k, its in groups:
-        for i in its:
-            first = next(x for x in order if x in i["seasons"])
-            check(first == k, "%s: %s is in %s but fits %s first" % (day, i["name"], k, first))
+# Beaches are summer only (Andrew, Dec 3)
+for name in ("Brewster Beach", "Carry Beach", "Albee Beach"):
+    item = next(i for i in cards if i["name"] == name)
+    check(item["seasons"] == ["summer"], "%s should be summer only, got %s" % (name, item["seasons"]))
 
-# 3. Real builds in a temp copy: the page order, each card once, no dashes, --season flag
+# 2. Each edition: required cards, each card at most once, and every card placed
+required = {
+    "winter": [
+        "Alton Bay ice runway",
+        "Abenaki Ski Area",
+        "Cross country skiing at Sewall Woods",
+        "Ice fishing and winter hikes",
+        "Pop Whalen Ice & Arts Center",
+        "Abenaki Tower",
+        "Mount Major",
+        "Mount Roberts at Castle in the Clouds",
+    ],
+    "spring": [
+        "Copple Crown Mountain",
+        "Red Hill Fire Tower",
+        "Mount Chocorua by the Piper Trail",
+        "Belknap Mountain Fire Tower",
+        "West Rattlesnake",
+        "Cotton Valley Rail Trail",
+        "Mast Landing",
+    ],
+    "summer": ["Brewster Beach", "Carry Beach", "Albee Beach", "Wentworth State Park",
+               "Kayaks and paddleboards", "A cruise on the Mount Washington"],
+    "fall": ["Red Hill Fire Tower", "Belknap Mountain Fire Tower", "Cotton Valley Rail Trail",
+             "Copple Crown Mountain", "Mount Chocorua by the Piper Trail", "West Rattlesnake",
+             "Wright Museum of World War II"],
+}
+all_names = names + [d["feature"]["name"]]
+
+for cur in CYCLE:
+    band, highlights, anytime, rainy, later = layout(d, cur)
+    hl_names = [i["name"] for i in highlights]
+    any_names = [i["name"] for i in anytime]
+    rain_names = [i["name"] for i in rainy]
+    later_names = [i["name"] for _, its in later for i in its]
+    shown = ([band["name"]] if band else []) + hl_names + any_names + rain_names + later_names
+    check(sorted(shown) == sorted(all_names), "%s: placed %d cards, want %d, or a card is missing or extra" % (cur, len(shown), len(all_names)))
+    check(len(shown) == len(set(shown)), "%s: a card appears twice" % cur)
+    check((band is not None) == (cur == "winter"), "%s: Gunstock band should show only in winter" % cur)
+    for name in required[cur]:
+        check(name in hl_names, "%s: required highlight %s is missing" % (cur, name))
+    check(hl_names == d["editions"][cur]["highlights"], "%s: highlight order %s" % (cur, hl_names))
+    if cur == "winter":
+        check(hl_names[0] == "Alton Bay ice runway", "winter highlights should start with the Alton Bay ice runway")
+        for name in ("Brewster Beach", "Carry Beach", "Albee Beach"):
+            check(name in later_names, "winter: %s should be in Later in the year" % name)
+            check(name not in hl_names + any_names + rain_names, "winter: %s should not be a full card" % name)
+        check("Bridge Falls Path" in any_names and "Sewall Woods" in any_names, "winter: year-round trails should be in Good any time")
+        check("Wolfeboro Public Library" in rain_names, "winter: library should stay in rainy day")
+        check("Wright Museum of World War II" in later_names, "winter: Wright Museum is closed, so it belongs in Later in the year")
+
+# 3. Real builds in a temp copy
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="outdoors-seasons-"))
 try:
     (tmp / "scripts").mkdir()
@@ -114,28 +137,49 @@ try:
     shutil.copy(root / "data" / "outdoors.json", tmp / "data")
     if (root / "data" / "outdoors-photos").is_dir():
         shutil.copytree(root / "data" / "outdoors-photos", tmp / "data" / "outdoors-photos")
-    titles = {"winter": "This winter", "spring": "This spring", "summer": "This summer", "fall": "This fall"}
-    for day in ("2027-03-01", "2027-06-01", "2027-09-01", "2027-12-01"):
-        cur = season_for(D.fromisoformat(day))
-        env = dict(os.environ, OUTDOORS_TODAY=day)
+    titles = {
+        "winter": ["Ski Gunstock", "Winter highlights", "Good any time", "Rainy day", "Getting around downtown", "A few tips before you head out", "Later in the year"],
+        "spring": ["Spring highlights", "Good any time", "Rainy day", "Getting around downtown", "A few tips before you head out", "Later in the year"],
+        "summer": ["Summer highlights", "Good any time", "Rainy day", "Getting around downtown", "A few tips before you head out", "Later in the year"],
+        "fall": ["Fall highlights", "Good any time", "Rainy day", "Getting around downtown", "A few tips before you head out", "Later in the year"],
+    }
+    for cur in CYCLE:
+        env = dict(os.environ, OUTDOORS_SEASON=cur)
+        env.pop("OUTDOORS_TODAY", None)
         r = subprocess.run([sys.executable, str(tmp / "scripts" / "build_outdoors.py"), "--season"], env=env, capture_output=True, text=True)
-        check(r.stdout.strip() == cur, "--season on %s printed %r, want %s" % (day, r.stdout.strip(), cur))
+        check(r.returncode == 0 and r.stdout.strip() == cur, "--season for %s printed %r (err %r)" % (cur, r.stdout.strip(), r.stderr[-200:]))
         r = subprocess.run([sys.executable, str(tmp / "scripts" / "build_outdoors.py")], env=env, capture_output=True, text=True)
-        check(r.returncode == 0, "build failed for %s: %s" % (day, r.stderr[-300:]))
+        check(r.returncode == 0, "build failed for %s: %s" % (cur, (r.stderr or r.stdout)[-400:]))
         page = (tmp / "outdoors" / "index.html").read_text(encoding="utf-8")
-        h2 = re.findall(r'<h2 class="section-title">([^<]+)</h2>', page)
-        check(h2[0] == titles[cur], "%s: first heading %r, want %r" % (day, h2[0], titles[cur]))
-        check(h2[1] == "Any time of year", "%s: second heading %r" % (day, h2[1]))
-        check(h2[-3:] == ["Rainy day", "Getting around downtown", "A few tips before you head out"], "%s: pinned sections %r" % (day, h2[-3:]))
-        names = re.findall(r"<h3>([^<]+)</h3>", page)
-        import html as _h
-        names = [_h.unescape(n) for n in names]
-        want = all_names + [i["name"] for i in pinned] + [d["feature"]["name"]]
-        check(sorted(names) == sorted(want), "%s: h3 cards on page differ from data (%d vs %d)" % (day, len(names), len(want)))
-        check(len(names) == len(set(names)), "%s: a card appears twice on the page" % day)
-        check(("od-feature has-photo" in page or 'class="od-feature"' in page) == (cur == "winter"), "%s: feature band visibility" % day)
-        check("\u2013" not in page and "\u2014" not in page, "%s: em or en dash in page" % day)
-        check("__TURNSTILE_SITE_KEY__" in page or "cf-turnstile" not in page, "%s: turnstile placeholder" % day)
+        # headings: h2 plus the later <summary>
+        h2 = re.findall(r'<h2 class="section-title"[^>]*>([^<]+)</h2>', page)
+        summary = re.findall(r"<summary>([^<]+)</summary>", page)
+        got_titles = h2 + summary
+        check(got_titles == titles[cur], "%s: headings %r, want %r" % (cur, got_titles, titles[cur]))
+        h3 = [htmlmod.unescape(n) for n in re.findall(r"<h3>([^<]+)</h3>", page)]
+        check(len(h3) == len(set(h3)), "%s: a card heading appears twice" % cur)
+        for name in required[cur]:
+            check(name in h3, "%s: page is missing highlight %s" % (cur, name))
+        if cur == "winter":
+            check(h3[0] == "Gunstock Mountain Resort", "winter: Gunstock should be the first heading")
+            check(h3[1] == "Alton Bay ice runway", "winter: Alton Bay should be the first Winter highlights card")
+            check("od-feature" in page, "winter: Gunstock band missing")
+            check("alton-bay-ice-runway-960.jpg" in page, "winter: Alton Bay photo missing")
+            check("Doodybutch" in page and "CC BY-SA 4.0" in page, "winter: Alton Bay credit missing")
+            for name in ("Brewster Beach", "Carry Beach"):
+                check(name not in h3, "winter: %s should not be a full card" % name)
+                check(name in page, "winter: %s should appear in Later in the year" % name)
+        else:
+            check("od-sec od-feature-sec" not in page, "%s: Gunstock band should be omitted" % cur)
+            check("Gunstock Mountain Resort" not in h3, "%s: Gunstock should not be a full card" % cur)
+            check("Gunstock Mountain Resort" in page, "%s: Gunstock should appear in Later in the year" % cur)
+        check("\u2013" not in page and "\u2014" not in page, "%s: em or en dash in page" % cur)
+        check("__TURNSTILE_SITE_KEY__" in page or "cf-turnstile" not in page, "%s: turnstile placeholder" % cur)
+        # every card name appears (as a heading or in the later list), and only once as h3
+        later_text = re.search(r'<details class="od-later">(.*?)</details>', page, re.S)
+        later_html = later_text.group(1) if later_text else ""
+        for name in all_names:
+            check(name in page, "%s: %s never appears" % (cur, name))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 

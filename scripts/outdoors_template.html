@@ -364,7 +364,11 @@
     .od-credit { margin: 0.55rem 0 0; font-size: 0.72rem; line-height: 1.4; color: var(--muted); }
     .od-credit a { color: inherit; }
     .od-card p.od-credit { margin-top: 0.55rem; }
-    .od-sec .od-feature { margin: 0 0 1.8rem; }
+    .od-feature-sec, .od-sec.od-feature-sec:nth-of-type(even) { background: var(--lake-soft); padding: 2.2rem 0 2.4rem; }
+    .od-later summary { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 600; color: var(--pine-deep); cursor: pointer; line-height: 1.2; }
+    .od-later summary:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+    .od-later .lede { margin-top: 0.9rem; }
+    .od-later p { max-width: 42rem; }
     .od-feature { display: block; background: var(--white); border-radius: calc(var(--radius) + 2px); overflow: hidden; border: 1px solid rgba(31,52,41,0.08); box-shadow: var(--shadow); }
     .od-feature.has-photo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .od-feature .od-photo { margin: 0; height: 100%; }
