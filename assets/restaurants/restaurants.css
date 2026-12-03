@@ -30,7 +30,7 @@
 .rs-b-unknown{background:#f5eed8;color:#5e4a12}
 .rs-b-season{background:#e3eff8;color:#1a567e}
 .rs-today{font-weight:600;margin:.2rem 0}
-.rs-addr,.rs-contact{margin:.15rem 0;font-size:.95rem}
+.rs-addr,.rs-contact,.rs-reviews{margin:.15rem 0;font-size:.95rem}
 .rs-contact a{margin-right:1rem;display:inline-block}
 .rs-note{font-size:.9rem;color:var(--muted);margin:.35rem 0}
 .rs details{margin:.45rem 0 0}

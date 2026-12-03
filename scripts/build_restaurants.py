@@ -5,6 +5,7 @@ data/restaurants.json is the source of truth: weekly hours updates are JSON-only
 (update hours, hours_checked, hours_confidence and the top-level last_checked).
 Run before site_nav.py and apply_turnstile_pages.py (see netlify.toml)."""
 import html, json, pathlib, re, datetime as dt
+import review_links
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data" / "restaurants.json").read_text(encoding="utf-8"))
@@ -37,6 +38,7 @@ def site(r):
     assert not any(b in w for b in BANNED), "banned domain for %s" % r["id"]
     return w
 rs = D["restaurants"]
+review_links.validate(rs)
 order = {"open": 0, "temporarily_closed": 1, "preorder_only": 2, "closed_for_season": 3}
 # Groceries (no_hours entries) list after the restaurants.
 rs = sorted(rs, key=lambda r: (bool(r.get("no_hours")), order[r["status"]], r["name"].lower()))
@@ -58,6 +60,7 @@ def card_nohours(r):
     if r.get("phone"): links.append('<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"])))
     if site(r): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r.get("website_label") or "Website")))
     if links: parts.append('<p class="rs-contact">%s</p>' % "".join(links))
+    parts.append(review_links.line_html(r))
     parts.append('<p class="rs-checked">Details checked %s. %s</p></li>' % (E(dshort(r["details_checked"])), "Call or see the website for hours." if r.get("phone") else "See the market calendar for dates and times."))
     return "".join(parts)
 
@@ -83,6 +86,7 @@ def card(r):
         lbl = {"official":"Website","facebook":"Facebook page","ordering":"Menu and ordering"}.get(r["website_type"], "Website")
         links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), lbl))
     parts.append('<p class="rs-contact">%s</p>' % "".join(links))
+    parts.append(review_links.line_html(r))
     low = r["hours_confidence"] == "low" or any(v is None for v in r["hours"].values())
     summ = "Hours for the week" if not low else "Hours (call ahead to confirm)"
     body = '<table><tbody>%s</tbody></table>' % rows(r)
