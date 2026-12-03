@@ -12,7 +12,7 @@ E = html.escape
 DAYS = ["mon","tue","wed","thu","fri","sat","sun"]
 DAYN = dict(zip(DAYS, ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]))
 MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-COLORS = {"pizza":"#9A2E1C","american-pub":"#5E4A12","seafood":"#1A567E","breakfast":"#B45309","cafe":"#6B4423",
+COLORS = {"pizza":"#9A2E1C","burgers":"#7A3E1D","american-pub":"#5E4A12","seafood":"#1A567E","breakfast":"#B45309","cafe":"#6B4423",
           "bakery":"#8A5A83","sweets":"#C2410C","asian":"#25602A","mexican-latin":"#B91C1C","deli":"#3F6A58","fine-dining":"#5B2A86","groceries":"#4D6B2F"}
 CAT = {c["id"]: c["label"] for c in D["categories"]}
 def tfmt(t):
@@ -143,7 +143,7 @@ ld = {"@context": "https://schema.org", "@graph": [
   {"@type": "CollectionPage", "@id": "https://wolfeboroevents.com/restaurants/#webpage", "name": "Places to Eat in Wolfeboro, NH", "url": "https://wolfeboroevents.com/restaurants/", "dateModified": D["last_checked"]},
   {"@type": "ItemList", "name": "Wolfeboro NH restaurants, cafes, bakeries and grocery stores", "numberOfItems": len(rs), "itemListElement": items}]}
 TITLE = "Wolfeboro NH Restaurants and Places to Eat | Wolfeboro Events"
-DESC = "Every restaurant, cafe, bakery and ice cream stop in Wolfeboro, NH. Filter by pizza, seafood, breakfast and more, see who is open now, with hours checked weekly."
+DESC = "Every restaurant, cafe, bakery and ice cream stop in Wolfeboro, NH. Filter by pizza, burgers, seafood, breakfast and more, see who is open now, with hours checked weekly."
 
 tpl = (ROOT / "scripts" / "restaurants_template.html").read_text(encoding="utf-8")
 page = (tpl.replace("{{TITLE_H}}", E(TITLE)).replace("{{DESC_H}}", E(DESC))
