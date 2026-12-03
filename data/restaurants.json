@@ -168,8 +168,9 @@
     "url": "https://www.wolfeboroinn.com/wolfes-tavern"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Wolfe%27s+Tavern+at+the+Wolfeboro+Inn+90+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d544381-Reviews-Wolfe_s_Tavern-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Wolfe's+Tavern/@43.5849469,-71.2191499,17z/data=!4m6!3m5!1s0x4cb3258b6516377f:0xed175f0fc3e6623d!8m2!3d43.5849469!4d-71.216575!16s%2Fg%2F1tdpfsvw",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d544381-Reviews-Wolfe_s_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/wolfes-tavern-wolfeboro"
    }
   },
   {
@@ -250,8 +251,9 @@
     "url": "https://www.pickeringhousewolfeboro.com/samuel-averys-tavern"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Samuel+Avery%27s+Tavern+126+South+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d34388169-Reviews-Samuel_Avery_s_Tavern-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Samuel+Avery's+Tavern/@43.5846422,-71.2111434,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325b2cf7253c3:0xe144340f9ea96214!8m2!3d43.5846422!4d-71.2085685!16s%2Fg%2F11z3yhhmkt",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d34388169-Reviews-Samuel_Avery_s_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/samuel-avery-s-tavern-wolfeboro"
    }
   },
   {
@@ -328,8 +330,9 @@
     "url": "https://obistronh.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=O+Bistro+at+the+Inn+on+Main+200+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3323835-Reviews-O_Bistro-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/O+Bistro+at+The+Inn+On+Main/@43.5890511,-71.2272136,17z/data=!4m6!3m5!1s0x4cb3258ec2540893:0x7c140c467aaf535f!8m2!3d43.5890511!4d-71.2246387!16s%2Fg%2F11c0r2rxzn",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3323835-Reviews-O_Bistro-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/o-bistro-wolfeboro"
    }
   },
   {
@@ -412,8 +415,9 @@
     "url": "https://www.trentanh.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Trenta+30+Middleton+Rd+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d25329511-Reviews-Trenta-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Trenta/@43.5605547,-71.1763051,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3295026c0aa21:0x22f03875cd2c6301!8m2!3d43.5605547!4d-71.1737302!16s%2Fg%2F11k57k902s",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d25329511-Reviews-Trenta-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/trenta-wolfeboro"
    }
   },
   {
@@ -508,7 +512,7 @@
     "url": "https://www.nolansbistro.com/location/nolans-bistro/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Nolan%27s+Brick+Oven+Bistro+%26+Pub+39+North+Main+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Nolans+Brick+Oven+Bistro/@43.5846431,-71.2174171,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f4c660280f:0xc6789abe2954abb4!8m2!3d43.5846431!4d-71.2148422!16s%2Fg%2F11b7grzstc",
     "yelp": "https://www.yelp.com/biz/nolans-brick-oven-bistro-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5551830-Reviews-Nolan_s_Brick_Oven_Bistro-Wolfeboro_New_Hampshire.html"
    }
@@ -604,7 +608,7 @@
     "url": "https://www.restaurantji.com/nh/wolfeboro/garwoods-restaurant-/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Garwoods+Restaurant+%26+Pub+6+North+Main+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Garwoods+Restaurant/@43.5842735,-71.213799,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb328aa2c60473f:0x1c47d2c0210f4ebb!8m2!3d43.5842735!4d-71.213799!16s%2Fg%2F1w4f7q2p",
     "yelp": "https://www.yelp.com/biz/garwoods-restaurant-and-pub-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d667593-Reviews-Garwoods_Restaurant-Wolfeboro_New_Hampshire.html"
    }
@@ -664,7 +668,7 @@
     "url": "https://wolfetrap.com/hours-and-location"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Wolfetrap+Grill+%26+Rawbar+19+Bay+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Wolfetrap+Grill+%26+Rawbar/@43.588619,-71.2161677,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f2e0cc2f57:0xf9d5b20672b06a74!8m2!3d43.588619!4d-71.2135928!16s%2Fg%2F1tgg9kql",
     "yelp": "https://www.yelp.com/biz/wolfetrap-grill-and-rawbar-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119738-Reviews-Wolfetrap_Grill_Rawbar-Wolfeboro_New_Hampshire.html"
    }
@@ -755,8 +759,9 @@
     "url": "https://www.marker21nh.com/info"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Marker+21+33+Dockside+St+%282nd+and+3rd+floors%29+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24134663-Reviews-Marker_21-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Marker+21/@43.5843326,-71.2149516,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32545af3c686b:0xfa6e4ae7e58a4658!8m2!3d43.5843326!4d-71.2123767!16s%2Fg%2F11p09mcmf7",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24134663-Reviews-Marker_21-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/marker-21-wolfeboro"
    }
   },
   {
@@ -816,8 +821,9 @@
     "url": "https://thewickedloon.com/visit-us"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=The+Wicked+Loon+27+South+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26264859-Reviews-The_Wicked_Loon-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/The+Wicked+Loon/@43.5842142,-71.2149785,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325fd508f2d8d:0x243a2782788c71cc!8m2!3d43.5842142!4d-71.2124036!16s%2Fg%2F11rzfxf6r3",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26264859-Reviews-The_Wicked_Loon-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/the-wicked-loon-wolfeboro-2"
    }
   },
   {
@@ -912,8 +918,9 @@
     "url": "https://dtgnh.com/visit-us"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Downtown+Grill+33+South+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d30547554-Reviews-Downtown_Grill-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Downtown+Grill/@43.5844123,-71.2147776,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f69ced427b:0xd021bee7d100dae0!8m2!3d43.5844123!4d-71.2122027!16s%2Fg%2F1tnsrjhd",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d30547554-Reviews-Downtown_Grill-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/downtown-grill-wolfeboro"
    }
   },
   {
@@ -1007,8 +1014,9 @@
     "url": "https://backbayboathouse.com/contact-us"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Back+Bay+Boathouse+51+Mill+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1854115-Reviews-Back_Bay_Boathouse-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Back+Bay+Boathouse/@43.5865097,-71.2167625,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32511fda4842f:0xdaf40462a110ecbc!8m2!3d43.5865097!4d-71.2141876!16s%2Fg%2F11q433n387",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1854115-Reviews-Back_Bay_Boathouse-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/back-bay-boathouse-wolfeboro"
    }
   },
   {
@@ -1100,8 +1108,9 @@
     "url": "https://www.elcentenarionh.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=El+Centenario+14+Union+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119737-Reviews-El_Centenario-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/El+Centenario/@43.5849226,-71.2133392,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f6c03b7cfb:0xaf46f9e707f02664!8m2!3d43.5849226!4d-71.2107643!16s%2Fg%2F1vm_xgw_",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119737-Reviews-El_Centenario-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/el-centenario-wolfeboro"
    }
   },
   {
@@ -1159,8 +1168,9 @@
     "url": "https://labocallc.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=La+Boca+Restaurant+%26+Market+50+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12708142-Reviews-La_Boca_Restaurant_Market-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/La+Boca+Restaurant+%26+Market+Wolfeboro/@43.5842948,-71.2180606,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f35a2b7e11:0x8b9cdab6cbb1d041!8m2!3d43.5842948!4d-71.2154857!16s%2Fg%2F11b7gs8fj3",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12708142-Reviews-La_Boca_Restaurant_Market-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/la-boca-restaurant-and-market-wolfeboro"
    }
   },
   {
@@ -1245,8 +1255,9 @@
     "url": "https://www.burnttimbertavern.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Burnt+Timber+Brewing+%26+Tavern+96+Lehner+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d15138577-Reviews-Burnt_Timber_Brewing_Tavern-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Burnt+Timber+Brewing+%26+Tavern/@43.5861991,-71.2105668,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f12760a279:0x1d54ebd62fc5a92d!8m2!3d43.5861991!4d-71.2079919!16s%2Fg%2F11h9y804w_",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d15138577-Reviews-Burnt_Timber_Brewing_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/burnt-timber-brewing-and-tavern-wolfeboro"
    }
   },
   {
@@ -1342,7 +1353,7 @@
     "url": "https://morrisseysfrontporch.com/hours.html"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Morrisseys%27+Porch+%26+Irish+Pub+286+South+Main+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Morrisseys'+Porch+%26+Pub/@43.5861991,-71.2105668,17z/data=!4m6!3m5!1s0x4cb32f5552ddfbd1:0x64e0027e35794825!8m2!3d43.5792972!4d-71.1979875!16s%2Fg%2F1thr6s69",
     "yelp": "https://www.yelp.com/biz/morrisseys-front-porch-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119739-Reviews-Morrisseys_Front_Porch-Wolfeboro_New_Hampshire.html"
    }
@@ -1400,7 +1411,8 @@
     "url": "https://kingswoodgolfclub.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=The+Sand+Trap+at+Kingswood+Golf+Club+24+Kingswood+Rd+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/The+Sand+Trap+at+Kingswood+Golf+Club/@43.575076,-71.1977039,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3291ce283262d:0x990e075c76a1ee31!8m2!3d43.575076!4d-71.195129!16s%2Fg%2F11x1ctvm0b",
+    "yelp": "https://www.yelp.com/biz/the-sand-trap-wolfeboro"
    }
   },
   {
@@ -1491,8 +1503,9 @@
     "url": "https://exa.ai/library/places?ids=h243l4bt4m6%2C30gyq7bvr75%2Cp3nvkgzm872%2C90ycvh6y2sj%2C5xt01lldg1p%2Cqpzx8pbwqlk%2C0t0q59yrdg1%2Cyjvpgsj6xfz%2Cbhp6jx098br%2Cv7f8d4hr57n"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=The+Bay+Diner+5+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26963651-Reviews-The_Bay_Diner-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/The+Bay+Diner/@43.5844873,-71.2161963,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325e0722f1b49:0xdc1efc33fffe760b!8m2!3d43.5844873!4d-71.2136214!16s%2Fg%2F11t4102rvs",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26963651-Reviews-The_Bay_Diner-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/the-bay-diner-wolfeboro"
    }
   },
   {
@@ -1583,8 +1596,9 @@
     "url": "https://exa.ai/library/place/0t0q59yrdg1"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Katie%27s+Kitchen+35+Center+St+%28Clark%27s+Plaza%29+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5020533-Reviews-Katie_s_Kitchen-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Katie's+Kitchen/@43.5868977,-71.2081389,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32f56c3906581:0xbc4e008e933df520!8m2!3d43.5868977!4d-71.205564!16s%2Fg%2F1tltlzlc",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5020533-Reviews-Katie_s_Kitchen-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/katies-kitchen-wolfeboro"
    }
   },
   {
@@ -1667,8 +1681,9 @@
     "url": "https://exa.ai/library/place/30gyq7bvr75"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Lydia%27s+Cafe+33+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3960992-Reviews-Lydia_s_Cafe-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Lydia's+Cafe/@43.5845645,-71.2172917,17z/data=!3m2!4b1!5s0x4cb325f44e6173c3:0x252ee8243b01e7a9!4m6!3m5!1s0x4cb325f4c6badf0f:0x8ca373fa278f1a33!8m2!3d43.5845645!4d-71.2147168!16s%2Fg%2F1vhkk4h8",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3960992-Reviews-Lydia_s_Cafe-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/lydias-cafe-of-wolfeboro-wolfeboro"
    }
   },
   {
@@ -1751,8 +1766,9 @@
     "url": "https://www.northmaincafe.com/hours"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=North+Main+Caf%C3%A9+15+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d17728410-Reviews-North_Main_Cafe-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/North+Main+Caf%C3%A9/@43.5845645,-71.2172917,17z/data=!4m6!3m5!1s0x4cb325f7e9473e1b:0xdf96a2a952c6561c!8m2!3d43.5844866!4d-71.2140654!16s%2Fg%2F11h3mddtl4",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d17728410-Reviews-North_Main_Cafe-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/north-main-cafe-wolfeboro-2"
    }
   },
   {
@@ -1835,8 +1851,9 @@
     "url": "https://sevensunscafe.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Seven+Suns+Cafe+21+Railroad+Ave+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4132768-Reviews-Seven_Suns-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Seven+Suns+Cafe/@43.5844866,-71.2166403,17z/data=!4m6!3m5!1s0x4cb325f410d295b5:0x31c057318e28362a!8m2!3d43.5852277!4d-71.2127983!16s%2Fg%2F1pp2v3ndr",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4132768-Reviews-Seven_Suns-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/seven-suns-coffee-and-tea-wolfeboro"
    }
   },
   {
@@ -1925,7 +1942,8 @@
     "url": "https://www.harmonycoffeehousenh.com/contact-us"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Harmony+Coffee+House+21+Central+Ave+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Harmony+Coffee+House/@43.5852422,-71.2149165,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3250ecadcf84f:0x3a74cd57c0b309a8!8m2!3d43.5852422!4d-71.2123416!16s%2Fg%2F11rcms_njx",
+    "yelp": "https://www.yelp.com/biz/harmony-coffee-house-wolfeboro"
    }
   },
   {
@@ -2003,8 +2021,9 @@
     "url": "https://www.lucasroasting.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Lucas+Roasting+Company+7+King+St+%28lower+level%29+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24039237-Reviews-Lucas_Roasting_Company-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Lucas+Roasting+Company,+LLC/@43.5892136,-71.218002,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f326d330c7:0x528d0c42a2cd3212!8m2!3d43.5892136!4d-71.2154271!16s%2Fg%2F1td1wb2s",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24039237-Reviews-Lucas_Roasting_Company-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/lucas-roasting-company-wolfeboro"
    }
   },
   {
@@ -2099,7 +2118,8 @@
     "url": "https://bayberryjuicebar.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Bayberry+Juice+Bar+19+South+Main+St+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Bayberry+Juice+Bar/@43.5843895,-71.2152533,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3254e31207d0b:0xbee450ab90095e16!8m2!3d43.5843895!4d-71.2126784!16s%2Fg%2F11h_zg9hyc",
+    "yelp": "https://www.yelp.com/biz/bayberry-juice-bar-wolfeboro"
    }
   },
   {
@@ -2160,8 +2180,9 @@
     "url": "https://www.yumyumshop.com/pages/contact"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Yum+Yum+Shop+16+North+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d572493-Reviews-Yum_Yum_Shop-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Yum+Yum+Shop/@43.5843895,-71.2152533,17z/data=!4m6!3m5!1s0x4cb325c68332507f:0x96f25829e8509fff!8m2!3d43.5841426!4d-71.2140276!16s%2Fg%2F11g0vxym6w",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d572493-Reviews-Yum_Yum_Shop-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/yum-yum-shop-wolfeboro"
    }
   },
   {
@@ -2246,7 +2267,7 @@
     "url": "https://exa.ai/library/place/yjvpgsj6xfz"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Baked+by+the+Lake+Bread+Company+83+Center+St+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Baked+by+the+Lake+Bread+Company/@43.589657,-71.2078522,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32500739f0205:0x4fccd0569876d54a!8m2!3d43.589657!4d-71.2052773!16s%2Fg%2F11n40fxz32"
    }
   },
   {
@@ -2324,8 +2345,9 @@
     "url": "https://www.fromscratchbakingcompany.com/about"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=From+Scratch+Baking+Co.+36+Center+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12913205-Reviews-From_Scratch_Baking_Co-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/From+Scratch+Baking+Co./@43.589657,-71.2078522,17z/data=!4m6!3m5!1s0x4cb325f0e6e9846d:0xe6b226c1ade76721!8m2!3d43.5870409!4d-71.2068421!16s%2Fg%2F11cm82gr22",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12913205-Reviews-From_Scratch_Baking_Co-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/from-scratch-baking-co-wolfeboro"
    }
   },
   {
@@ -2382,8 +2404,9 @@
     "url": "https://baileysbubble.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Bailey%27s+Bubble+5+Railroad+Ave+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119952-Reviews-Bailey_s_Bubble-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Bailey's+Bubble/@43.584753,-71.215341,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32e2ed845e695:0xf33fc7a738ddbfa9!8m2!3d43.584753!4d-71.2127661!16s%2Fg%2F1thq9g4t",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119952-Reviews-Bailey_s_Bubble-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/baileys-bubble-wolfeboro"
    }
   },
   {
@@ -2444,8 +2467,9 @@
     "url": "https://wolfeborodockside.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Wolfeboro+Dockside+Grille+%26+Dairy+Bar+11+Dockside+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4298038-Reviews-Wolfeboro_Dockside_Grille-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Wolfeboro+Dockside+Grille+%26+Dairy+Bar/@43.584753,-71.215341,17z/data=!4m6!3m5!1s0x89e29a455281ce0d:0xb22d6f47f3df56b6!8m2!3d43.583891!4d-71.2130599!16s%2Fg%2F1tg5w1lc",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4298038-Reviews-Wolfeboro_Dockside_Grille-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/wolfeboro-dockside-grille-and-dairy-bar-wolfeboro"
    }
   },
   {
@@ -2502,7 +2526,8 @@
     "url": "https://www.seacoastpretzelcompany.com/wolfeboro-shop"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Seacoast+Pretzel+Company+%28Wolfeboro+shop%29+6+Central+Ave+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Seacoast+Pretzel+Company/@43.5850072,-71.2152212,17z/data=!3m1!4b1!4m6!3m5!1s0x89e299d0633cd833:0x3ebefc6bb885d085!8m2!3d43.5850072!4d-71.2126463!16s%2Fg%2F11rg2_y_h4",
+    "yelp": "https://www.yelp.com/biz/seacoast-pretzel-company-wolfeboro"
    }
   },
   {
@@ -2595,8 +2620,9 @@
     "url": "https://www.dunkindonuts.com/locations/us/nh/wolfeboro/23-center-st/store-307849/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+23+Center+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4133465-Reviews-Dunkin-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Dunkin'/@43.5850072,-71.2152212,17z/data=!4m6!3m5!1s0x4cb325f0f81b99d1:0x7c716312e4e06d82!8m2!3d43.5856455!4d-71.2060602!16s%2Fg%2F1wbrxcqf",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4133465-Reviews-Dunkin-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/dunkin-wolfeboro"
    }
   },
   {
@@ -2684,8 +2710,9 @@
     "url": "https://www.thefullbellideli.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=The+Full+Belli+Deli+15+Mill+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d7772720-Reviews-Full_Belli_Deli-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Full+Belli+Deli/@43.5856455,-71.2086351,17z/data=!4m6!3m5!1s0x4cb325f484b1365b:0x3e2fbf09a5b29343!8m2!3d43.5851804!4d-71.2150848!16s%2Fg%2F1tjs4jst",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d7772720-Reviews-Full_Belli_Deli-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/full-belli-deli-wolfeboro-2"
    }
   },
   {
@@ -2773,7 +2800,7 @@
     "url": "https://huckshoagies.kwickmenu.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Huck%27s+Hoagies+104+Lehner+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Huck's+Hoagies/@43.5862549,-71.2102557,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f0c53e5c9f:0xdf2ab83954ed0bfe!8m2!3d43.5862549!4d-71.2076808!16s%2Fg%2F1tdmk24h",
     "yelp": "https://www.yelp.com/biz/hucks-hoagies-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4887371-Reviews-Huck_s_Hoagies-Wolfeboro_New_Hampshire.html"
    }
@@ -2864,7 +2891,7 @@
     "url": "https://www.louis-pizza.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Louis+Pizza+36+Center+St+%28Wolfeboro+Shopping+Center%29+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Louis+Pizza/@43.5870482,-71.209536,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f0f81b99d1:0x500c217ae52e5f44!8m2!3d43.5870482!4d-71.2069611!16s%2Fg%2F1tmxw5s2",
     "yelp": "https://www.yelp.com/biz/louis-pizza-wolfeboro",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5098692-Reviews-Louis_Pizza-Wolfeboro_New_Hampshire.html"
    }
@@ -2950,8 +2977,9 @@
     "url": "https://www.anthonysoldstylepizzeria.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Anthony%27s+Old+Style+Pizzeria+35+Center+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1504529-Reviews-Anthony_s_Old_Style_Pizzeria-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Anthony's+Old+Style+Pizzeria/@43.5868952,-71.2082391,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f0f81b99d1:0xacdcfd6a6b6ebf74!8m2!3d43.5868952!4d-71.2056642!16s%2Fg%2F1td69grb",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1504529-Reviews-Anthony_s_Old_Style_Pizzeria-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/anthonys-old-style-pizzeria-wolfeboro"
    }
   },
   {
@@ -3031,8 +3059,9 @@
     "url": "https://visitwolfeboro.com/dining/wolfgangs.html"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Wolfgang%27s+Pizza+Subs+%26+More+45+Center+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3958203-Reviews-Wolfgang_s_Pizza_and_Restaurant-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Wolfgang's+Pizza+Subs+%26+More/@43.5868952,-71.2082391,17z/data=!4m6!3m5!1s0x4cb325f0f81b99d1:0x142cf3c82ff66239!8m2!3d43.5871048!4d-71.2060394!16s%2Fg%2F1td5l91v",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3958203-Reviews-Wolfgang_s_Pizza_and_Restaurant-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/wolfgangs-pizza-subs-and-more-wolfeboro-falls"
    }
   },
   {
@@ -3120,7 +3149,7 @@
     "url": "https://exa.ai/library/places?ids=92ndkcd7f50%2Ctwnsdqs2nyq%2Crkztyq76qrs%2Cnwczz01q6lb%2C2bcd3mnx1xl%2C00dnfn3v41f%2Cz8b56vhk8t4%2Cyjvpgsj6xfz%2Cq54jzcmhtfj%2Cw4bbgggr5q3"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Sea+Bird+Asian+Cuisine+89+Center+St+Wolfeboro+NH",
+    "google": "https://www.google.com/maps/place/Seabird/@43.5871048,-71.2086143,17z/data=!4m6!3m5!1s0x4cb325f031594e47:0x3ccb35080e7eb036!8m2!3d43.5902389!4d-71.205225!16s%2Fg%2F1tj4gnb6",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4182920-Reviews-Seabird-Wolfeboro_New_Hampshire.html"
    }
   },
@@ -3214,8 +3243,9 @@
     "url": "https://www.eaters365.com/sakawolfeboro"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Saka+Japanese+Restaurant+495+Center+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d23649984-Reviews-Osaka_Japanese_Restaurant-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/Saka+Japanese+restaurant/@43.6092547,-71.1832808,17z/data=!4m6!3m5!1s0x4cb32539f81ec489:0x5005af87247ebce1!8m2!3d43.6092547!4d-71.1807059!16s%2Fg%2F11r9wq6n06",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d23649984-Reviews-Osaka_Japanese_Restaurant-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/saka-wolfeboro-2"
    }
   },
   {
@@ -3273,8 +3303,9 @@
     "url": "https://eastofsuez.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=East+of+Suez+775+South+Main+St+Wolfeboro+NH",
-    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1125176-Reviews-East_of_Suez-Wolfeboro_New_Hampshire.html"
+    "google": "https://www.google.com/maps/place/East+of+Suez+Restaurant/@43.555531,-71.1868139,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32896bceacef7:0x96a17ae96346db4c!8m2!3d43.555531!4d-71.184239!16s%2Fg%2F1wg5xm05",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1125176-Reviews-East_of_Suez-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/east-of-suez-wolfeboro"
    }
   },
   {
@@ -3369,7 +3400,8 @@
     "url": "https://www.butternutsgooddishes.com/"
    },
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Butternuts+Good+Dishes+12+Railroad+Ave+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Butternuts+Good+Dishes/@43.5849568,-71.2156386,17z/data=!3m1!4b1!4m6!3m5!1s0x89e1f633a87908db:0xe4de87c09e1d2a5b!8m2!3d43.5849568!4d-71.2130637!16s%2Fg%2F1tf618x7",
+    "yelp": "https://www.yelp.com/biz/butternuts-good-dishes-wolfeboro"
    }
   },
   {
@@ -3404,7 +3436,8 @@
    },
    "ld_type": "GroceryStore",
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Hunter%27s+Shop+%27n+Save+60+South+Main+St+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Hunter's+Shop+'n+Save/@43.5851628,-71.2136969,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f6bb37e539:0xf3a068768155541f!8m2!3d43.5851628!4d-71.211122!16s%2Fg%2F11bywl1l4k",
+    "yelp": "https://www.yelp.com/biz/hunters-shopn-save-wolfeboro"
    }
   },
   {
@@ -3438,7 +3471,8 @@
    },
    "ld_type": "GroceryStore",
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Harvest+Market+36+Center+St+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Harvest+Market/@43.5851628,-71.2136969,17z/data=!4m6!3m5!1s0x4cb325f0f81400f9:0xc164fd2f139ec8a3!8m2!3d43.5864044!4d-71.206947!16s%2Fg%2F1tglylbh",
+    "yelp": "https://www.yelp.com/biz/harvest-market-wolfeboro"
    }
   },
   {
@@ -3474,7 +3508,7 @@
    },
    "ld_type": "LocalBusiness",
    "reviews": {
-    "google": "https://www.google.com/maps/search/?api=1&query=Wolfeboro+Area+Farmers+Market+Wolfeboro+NH"
+    "google": "https://www.google.com/maps/place/Wolfeboro+Area+Farmers+Market/@43.6083934,-71.188547,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f8b09ca219:0x3ec3e08cdcd02ee3!8m2!3d43.6083934!4d-71.1859721!16s%2Fg%2F11c4604jnr"
    }
   }
  ]
