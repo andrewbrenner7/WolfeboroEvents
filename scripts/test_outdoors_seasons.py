@@ -127,6 +127,29 @@ for cur in CYCLE:
         check("Wolfeboro Public Library" in rain_names, "winter: library should stay in rainy day")
         check("Wright Museum of World War II" in later_names, "winter: Wright Museum is closed, so it belongs in Later in the year")
 
+# Museums: no winter line; they appear in rainy day when in season, otherwise Later in the year
+for cur in CYCLE:
+    band, highlights, anytime, rainy, later = layout(d, cur)
+    rain_names = [i["name"] for i in rainy]
+    later_names = [i["name"] for _, its in later for i in its]
+    hl_names = [i["name"] for i in highlights]
+    visible = ([band["name"]] if band else []) + hl_names + [i["name"] for i in anytime] + rain_names
+    if cur == "winter":
+        for name in ("Wright Museum of World War II", "Clark Museum", "New Hampshire Boat Museum"):
+            check(name in later_names, "winter: %s should be in Later in the year" % name)
+            check(name not in visible, "winter: %s should not be a full card" % name)
+    if cur == "summer":
+        for name in ("Wright Museum of World War II", "Clark Museum", "New Hampshire Boat Museum"):
+            check(name in rain_names, "summer: %s should be in rainy day" % name)
+    if cur == "spring":
+        check("New Hampshire Boat Museum" in rain_names, "spring: Boat Museum should be in rainy day")
+        check("Wright Museum of World War II" in rain_names, "spring: Wright Museum should be in rainy day")
+        check("Clark Museum" in later_names, "spring: Clark Museum opens in July, so it belongs in Later in the year")
+    if cur == "fall":
+        check("New Hampshire Boat Museum" in rain_names, "fall: Boat Museum should be in rainy day")
+        check("Wright Museum of World War II" in hl_names, "fall: Wright Museum stays a fall highlight")
+        check("Clark Museum" in later_names, "fall: Clark Museum closes at Labor Day, so it belongs in Later in the year")
+
 # 3. Real builds in a temp copy
 tmp = pathlib.Path(tempfile.mkdtemp(prefix="outdoors-seasons-"))
 try:

@@ -655,6 +655,38 @@
             "license": "CC BY-SA 4.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
           }
+        },
+        {
+          "name": "Clark Museum",
+          "seasons": [
+            "summer"
+          ],
+          "place": "rainy-day",
+          "town": "Wolfeboro",
+          "drive": "A few minutes by car",
+          "body": "The Clark Museum, at 233 South Main Street, is run by the Wolfeboro Historical Society. It covers Wolfeboro's local history, including the Clark House, a short walk from downtown.",
+          "tip": "Open July 1 to Labor Day, Wednesday to Friday 10 am to 4 pm and Saturday 10 am to 2 pm. Check the Historical Society's website before you go.",
+          "source": [
+            "Wolfeboro Historical Society",
+            "https://www.wolfeborohistoricalsociety.org/"
+          ]
+        },
+        {
+          "name": "New Hampshire Boat Museum",
+          "seasons": [
+            "spring",
+            "summer",
+            "fall"
+          ],
+          "place": "rainy-day",
+          "town": "Moultonborough",
+          "drive": "About 20 minutes",
+          "body": "The museum's main exhibit campus is in Moultonborough, about 20 minutes from downtown Wolfeboro, at 130 Whittier Highway (Route 25). For 2026 it is open May 23 to October 11. The Wolfeboro site at 399 Center Street is for select programs by appointment.",
+          "tip": "Hours change through the season, so check the museum's website before you go.",
+          "source": [
+            "New Hampshire Boat Museum",
+            "https://www.nhbm.org/admission/"
+          ]
         }
       ],
       "rotate": false
