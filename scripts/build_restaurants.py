@@ -36,7 +36,50 @@ def site(r):
     if not w or (r.get("website_check") or {}).get("status") == "unverified": return None
     assert not any(b in w for b in BANNED), "banned domain for %s" % r["id"]
     return w
+# --- review links (kept in this file so the Stays build, which fetches only build_restaurants.py, keeps working) ---
+# Data: per place, "reviews": {"google": url, "yelp": url, "tripadvisor": url}. A platform is listed only when the place has a URL
+# for it; a URL goes into the data only after the listing was confirmed (right Wolfeboro NH place, at least one review). Nothing is
+# greyed out: a missing platform is absent, and a card with no platform shows no Reviews line. No ratings, counts, embeds or API calls.
+# To switch Tripadvisor off everywhere, set SHOW_TRIPADVISOR = False (one line, then rebuild).
+from urllib.parse import urlparse
+SHOW_TRIPADVISOR = True
+
+PLATFORMS = (("google", "Google"), ("yelp", "Yelp"), ("tripadvisor", "Tripadvisor"))
+
+def _ok(key, url):
+    u = urlparse(url)
+    if u.scheme != "https" or not u.netloc: return False
+    h = u.netloc.lower(); p = u.path
+    if key == "google":
+        return ((h in ("www.google.com", "google.com") and p.startswith("/maps"))
+                or (h == "maps.google.com") or (h == "goo.gl" and p.startswith("/maps")))
+    if key == "yelp":
+        return h in ("www.yelp.com", "yelp.com") and p.startswith("/biz/")
+    if key == "tripadvisor":
+        return h in ("www.tripadvisor.com", "tripadvisor.com") and "/Restaurant_Review-" in p
+    return False
+
+def validate(places):
+    """Fail the build on an unknown platform key, a non-https URL, or a URL off the expected domain."""
+    known = {k for k, _ in PLATFORMS}
+    for r in places:
+        for k, url in (r.get("reviews") or {}).items():
+            assert k in known, "unknown review platform %r for %s" % (k, r["id"])
+            assert isinstance(url, str) and url.startswith("https://"), "review URL for %s/%s must be https" % (r["id"], k)
+            assert _ok(k, url), "review URL for %s/%s is not on the expected domain: %s" % (r["id"], k, url)
+
+def line_html(r):
+    """The <p class="rs-reviews"> line for one place, or "" when no platform qualifies."""
+    rv = r.get("reviews") or {}
+    links = []
+    for k, label in PLATFORMS:
+        if k == "tripadvisor" and not SHOW_TRIPADVISOR: continue
+        if rv.get(k): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(rv[k]), label))
+    if not links: return ""
+    return '<p class="rs-reviews">Reviews: %s</p>' % " &middot; ".join(links)
+# --- end review links ---
 rs = D["restaurants"]
+validate(rs)
 order = {"open": 0, "temporarily_closed": 1, "preorder_only": 2, "closed_for_season": 3}
 # Groceries (no_hours entries) list after the restaurants.
 rs = sorted(rs, key=lambda r: (bool(r.get("no_hours")), order[r["status"]], r["name"].lower()))
@@ -58,6 +101,7 @@ def card_nohours(r):
     if r.get("phone"): links.append('<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"])))
     if site(r): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r.get("website_label") or "Website")))
     if links: parts.append('<p class="rs-contact">%s</p>' % "".join(links))
+    parts.append(line_html(r))
     parts.append('<p class="rs-checked">Details checked %s. %s</p></li>' % (E(dshort(r["details_checked"])), "Call or see the website for hours." if r.get("phone") else "See the market calendar for dates and times."))
     return "".join(parts)
 
@@ -83,6 +127,7 @@ def card(r):
         lbl = {"official":"Website","facebook":"Facebook page","ordering":"Menu and ordering"}.get(r["website_type"], "Website")
         links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), lbl))
     parts.append('<p class="rs-contact">%s</p>' % "".join(links))
+    parts.append(line_html(r))
     low = r["hours_confidence"] == "low" or any(v is None for v in r["hours"].values())
     summ = "Hours for the week" if not low else "Hours (call ahead to confirm)"
     body = '<table><tbody>%s</tbody></table>' % rows(r)
