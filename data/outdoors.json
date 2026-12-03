@@ -1,6 +1,6 @@
 {
   "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes. Items may carry a photo (id matches data/outdoors-photos/<id>.b64, made with scripts/prepare_outdoor_photo.py; attribution fields are shown under the image). The optional feature block is the highlighted item near the top.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "title": "Outdoor Things to Do Near Wolfeboro, NH | Hikes, Lakes and Trails",
   "description": "Hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
   "eyebrow": "Wolfeboro, New Hampshire · Within about an hour",
@@ -293,6 +293,26 @@
       "title": "Winter outside",
       "lede": "Winter's a good time to be outside here too. Here's where to go once the snow comes.",
       "items": [
+        {
+          "name": "Alton Bay ice runway",
+          "town": "Alton",
+          "drive": "About 20 minutes",
+          "body": "If the ice gets thick enough, the state plows a runway on the frozen bay in Alton, about 20 minutes away. It's the only FAA-registered ice runway in the lower 48. Watching is free. Stay off the runway, use the roped-off areas, and check the Facebook page or 603-271-7398 before you go.",
+          "tip": "Parking at the bay is tight, especially on a busy weekend. Stay off the runway, taxiway and aircraft parking. Ice can be thin near the shoreline and docks. Status is posted on the Alton Bay Seaplane Base and Ice Runway Facebook page.",
+          "source": [
+            "Alton Bay Ice Runway on Facebook",
+            "https://www.facebook.com/AltonBaySeaplaneBaseandIceRunway"
+          ],
+          "photo": {
+            "id": "alton-bay-ice-runway",
+            "alt": "An aerial view of the plowed ice runway on frozen Alton Bay, with parked planes and the shore nearby.",
+            "title": "Alton Bay Airport (B18) in winter",
+            "author": "Doodybutch",
+            "page": "https://commons.wikimedia.org/wiki/File:Alton_Bay_Airport_(B18)_in_winter.jpg",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
         {
           "name": "Abenaki Ski Area",
           "drive": "About 10 minutes",
