@@ -1,4 +1,4 @@
-"""Checks for scripts/review_links.py and the Reviews line on /restaurants/. Run: python3 scripts/test_review_links.py
+"""Checks for the review links code in scripts/build_restaurants.py and the Reviews line on /restaurants/. Run: python3 scripts/test_review_links.py
 Unit checks use made-up data; the data check reads data/restaurants.json."""
 import json
 import pathlib
@@ -6,8 +6,24 @@ import re
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(here))
-import review_links as rl  # noqa: E402
+import html
+import types
+
+# The review links code sits between two marker comments in build_restaurants.py (so the Stays build, which fetches only that
+# file, keeps working). Load just that block; importing the whole script would rebuild the page.
+src = (here / "build_restaurants.py").read_text(encoding="utf-8")
+block = src.split("# --- review links", 1)[1].split("# --- end review links ---", 1)[0]
+block = block.split("\n", 1)[1]
+ns = {"E": html.escape}
+exec(block, ns)
+rl = types.SimpleNamespace(**{k: ns[k] for k in ("validate", "line_html")})
+
+
+
+class _Flag:  # lets the test flip SHOW_TRIPADVISOR inside the loaded block
+    @staticmethod
+    def set(v): ns["SHOW_TRIPADVISOR"] = v
+
 
 G = "https://www.google.com/maps/search/?api=1&query=Thing+Wolfeboro+NH"
 Y = "https://www.yelp.com/biz/thing-wolfeboro"
@@ -27,11 +43,11 @@ assert rl.line_html(place(google=G)).count("<a ") == 1 and "Yelp" not in rl.line
 assert rl.line_html(place()) == "" and rl.line_html({"id": "x"}) == ""
 
 # Tripadvisor switch
-rl.SHOW_TRIPADVISOR = False
+_Flag.set(False)
 off = rl.line_html(place(google=G, tripadvisor=T))
 assert "Tripadvisor" not in off and "Google" in off
 assert rl.line_html(place(tripadvisor=T)) == ""
-rl.SHOW_TRIPADVISOR = True
+_Flag.set(True)
 
 # validation
 rl.validate([place(google=G, yelp=Y, tripadvisor=T)])
