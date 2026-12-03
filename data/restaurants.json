@@ -525,7 +525,7 @@
     "seafood"
    ],
    "phone": "603-569-7788",
-   "website": "https://garwoodsrestaurant.com/",
+   "website": null,
    "tags": [
     "waterfront",
     "takeout"
@@ -576,10 +576,9 @@
    },
    "hours_text": "Open daily, 11 a.m. to 8 p.m.",
    "hours_confidence": "medium",
-   "confidence_note": "Hours come from Google-based listings only. The restaurant's own site did not load properly from our server (it showed a parked-domain page), so confirm the site and hours by phone or Facebook.",
+   "confidence_note": "Hours come from Google-based listings only. The old website domain is parked, so confirm hours by phone or Facebook.",
    "facebook": "https://www.facebook.com/103125269776578",
    "check_urls": [
-    "https://garwoodsrestaurant.com/contact-us/",
     "https://www.facebook.com/103125269776578"
    ],
    "status": "open",
@@ -589,13 +588,13 @@
    "chain": false,
    "hours_note": null,
    "sources_disagree": false,
-   "website_type": "official",
+   "website_type": "none",
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Garwoods+Restaurant+%26+Pub+6+North+Main+St+Wolfeboro+NH",
    "website_check": {
-    "status": "unverified",
-    "note": "garwoodsrestaurant.com shows a GoDaddy parked-domain page from our server, but search engines index real pages (contact-us, menu). Recheck by hand; Facebook is the fallback.",
-    "date": "2026-12-02"
+    "status": "none",
+    "note": "garwoodsrestaurant.com is a parked GoDaddy page, so the website link was removed. A Facebook page from search results could not be confirmed without a login.",
+    "date": "2026-12-03"
    },
    "address": {
     "street": "6 North Main St",
@@ -3150,6 +3149,7 @@
    },
    "reviews": {
     "google": "https://www.google.com/maps/place/Seabird/@43.5871048,-71.2086143,17z/data=!4m6!3m5!1s0x4cb325f031594e47:0x3ccb35080e7eb036!8m2!3d43.5902389!4d-71.205225!16s%2Fg%2F1tj4gnb6",
+    "yelp": "https://www.yelp.com/biz/sea-bird-wolfeboro-falls",
     "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4182920-Reviews-Seabird-Wolfeboro_New_Hampshire.html"
    }
   },
@@ -3481,7 +3481,7 @@
    ],
    "status": "open",
    "no_hours": true,
-   "details_checked": "2026-12-02",
+   "details_checked": "2026-12-03",
    "website_type": "official",
    "website_check": {
     "status": "ok",
@@ -3498,10 +3498,10 @@
     "local produce",
     "indoor winter market"
    ],
-   "description": "Thursdays. Outdoors at The Nick on Route 28 in the warm months, then indoors at the Abenaki Ski Lodge from mid-October to mid-December. See the market calendar for this year's dates and vendors.",
-   "maps_url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Area+390+Pine+Hill+Rd+Wolfeboro+NH",
+   "description": "Thursdays. Outdoors May 14 to October 8, 2026, 11:30 a.m. to 2:30 p.m., at The Nick Recreation Park, 10 Trotting Track Rd (Route 28). Indoors October 15 to December 17, 2026, 2 to 4:30 p.m., at Abenaki Ski Lodge, 390 Pine Hill Rd (Route 109A), with a break for Thanksgiving. See the market calendar for vendors.",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Lodge+390+Pine+Hill+Rd+Wolfeboro+NH",
    "address": {
-    "street": "Abenaki Ski Lodge, Pine Hill Rd",
+    "street": "Abenaki Ski Lodge, 390 Pine Hill Rd",
     "city": "Wolfeboro",
     "state": "NH",
     "zip": "03894"
