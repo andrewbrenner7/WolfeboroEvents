@@ -1,11 +1,101 @@
 {
-  "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes. Items may carry a photo (id matches data/outdoors-photos/<id>.b64, made with scripts/prepare_outdoor_photo.py; attribution fields are shown under the image). The optional feature block is the highlighted item near the top. Each card (and the feature) has a seasons list: winter (Dec to Feb), spring (Mar to May), summer (Jun to Aug), fall (Sep to Nov), or year-round on its own. scripts/build_outdoors.py reads the build date in America/New_York, shows the current season first, then year-round, then the other seasons in calendar order, and shows each card once under the earliest of those sections that fits it. Sections with rotate false (rainy day, downtown) stay in place after the seasonal sections. season_sections holds the headings and ledes. The feature band shows only in winter and becomes a plain card in the winter section in other seasons.",
-  "updated": "2026-12-02",
+  "_comment": "Outdoor things to do within about an hour of downtown Wolfeboro. Source of truth for /outdoors/ on wolfeboroevents.com (built by scripts/build_outdoors.py) and reused by wolfeborostays.com. Drive times are rough estimates from downtown Wolfeboro, rounded up. No em or en dashes. Items may carry a photo (id matches data/outdoors-photos/<id>.b64, made with scripts/prepare_outdoor_photo.py; attribution fields are shown under the image). The optional feature block is the highlighted item near the top, shown in the winter edition only. Each card has a seasons list: winter, spring, summer, fall, or year-round on its own. Optional highlights lists the editions where the card is in that season's highlights group. Optional place (rainy-day) is the default section when the card is in season and not a highlight. season is the hand-set edition (winter, spring, summer or fall). We rebuild the page when the edition changes. Override with OUTDOORS_SEASON for tests. editions holds the intro, headings, ledes and highlight order for each edition.",
+  "updated": "2026-12-03",
+  "season": "winter",
   "title": "Outdoor Things to Do Near Wolfeboro, NH | Hikes, Lakes and Trails",
-  "description": "Hikes, beaches, paddling, trails and winter fun within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+  "description": "Ski areas, winter trails and frozen-lake outings within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
   "eyebrow": "Wolfeboro, New Hampshire · Within about an hour",
   "h1": "Outdoor things to do near Wolfeboro",
-  "intro": "Wolfeboro sits right where the lakes meet the mountains, so a morning swim and an afternoon hike fit easily in the same day. Below are hikes, beaches and trails within about an hour, with rough drive times from downtown Wolfeboro.",
+  "intro": "Wolfeboro sits where the lakes meet the mountains, and winter is a good time to be outside here. Below are ski areas, winter trails and frozen-lake outings within about an hour, plus a few spots that work any time of year, with rough drive times from downtown Wolfeboro.",
+  "editions": {
+    "winter": {
+      "intro": "Wolfeboro sits where the lakes meet the mountains, and winter is a good time to be outside here. Below are ski areas, winter trails and frozen-lake outings within about an hour, plus a few spots that work any time of year, with rough drive times from downtown Wolfeboro.",
+      "description": "Ski areas, winter trails and frozen-lake outings within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+      "highlights_title": "Winter highlights",
+      "highlights_lede": "Here's where to go once the snow comes.",
+      "anytime_title": "Good any time",
+      "anytime_lede": "These spots work in every season.",
+      "later_title": "Later in the year",
+      "later_lede": "A few more ideas for spring, summer and fall.",
+      "highlights": [
+        "Alton Bay ice runway",
+        "Abenaki Ski Area",
+        "Cross country skiing at Sewall Woods",
+        "Ice fishing and winter hikes",
+        "Pop Whalen Ice & Arts Center",
+        "Abenaki Tower",
+        "Mount Major",
+        "Mount Roberts at Castle in the Clouds"
+      ]
+    },
+    "spring": {
+      "intro": "Wolfeboro sits where the lakes meet the mountains, and spring is when the trails open back up. Below are hikes and paths within about an hour, plus a few spots that work any time of year, with rough drive times from downtown Wolfeboro.",
+      "description": "Hikes and trails for spring within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+      "highlights_title": "Spring highlights",
+      "highlights_lede": "Here's where to go as the trails open back up.",
+      "anytime_title": "Good any time",
+      "anytime_lede": "These spots work in every season.",
+      "later_title": "Later in the year",
+      "later_lede": "A few more ideas for summer, fall and winter.",
+      "highlights": [
+        "Copple Crown Mountain",
+        "Red Hill Fire Tower",
+        "Mount Chocorua by the Piper Trail",
+        "Belknap Mountain Fire Tower",
+        "West Rattlesnake",
+        "Cotton Valley Rail Trail",
+        "Mast Landing"
+      ]
+    },
+    "summer": {
+      "intro": "Wolfeboro sits where the lakes meet the mountains, so a morning swim and an afternoon hike fit easily in the same day. Below are beaches, paddles and trails within about an hour, plus a few spots that work any time of year, with rough drive times from downtown Wolfeboro.",
+      "description": "Beaches, paddling and trails within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+      "highlights_title": "Summer highlights",
+      "highlights_lede": "Here's where to go for a swim, a paddle or a hike.",
+      "anytime_title": "Good any time",
+      "anytime_lede": "These spots work in every season.",
+      "later_title": "Later in the year",
+      "later_lede": "A few more ideas for fall, winter and spring.",
+      "highlights": [
+        "Brewster Beach",
+        "Carry Beach",
+        "Albee Beach",
+        "Wentworth State Park",
+        "Kayaks and paddleboards",
+        "A cruise on the Mount Washington",
+        "Mast Landing",
+        "Copple Crown Mountain",
+        "Cotton Valley Rail Trail",
+        "West Rattlesnake",
+        "Red Hill Fire Tower",
+        "Belknap Mountain Fire Tower",
+        "Mount Chocorua by the Piper Trail"
+      ]
+    },
+    "fall": {
+      "intro": "Wolfeboro sits where the lakes meet the mountains, and fall is a good time for a hike with a view. Below are fire towers, foliage walks and trails within about an hour, plus a few spots that work any time of year, with rough drive times from downtown Wolfeboro.",
+      "description": "Fire towers, foliage walks and trails within about an hour of Wolfeboro, NH, with drive times from downtown and tips on parking.",
+      "highlights_title": "Fall highlights",
+      "highlights_lede": "Here's where to go for a hike with a view.",
+      "anytime_title": "Good any time",
+      "anytime_lede": "These spots work in every season.",
+      "later_title": "Later in the year",
+      "later_lede": "A few more ideas for winter, spring and summer.",
+      "highlights": [
+        "Red Hill Fire Tower",
+        "Belknap Mountain Fire Tower",
+        "Abenaki Tower",
+        "Cotton Valley Rail Trail",
+        "Copple Crown Mountain",
+        "Mount Chocorua by the Piper Trail",
+        "West Rattlesnake",
+        "Mount Major",
+        "Mount Roberts at Castle in the Clouds",
+        "Wright Museum of World War II",
+        "Mast Landing"
+      ]
+    }
+  },
   "sections": [
     {
       "id": "hikes",
@@ -16,6 +106,10 @@
           "name": "Abenaki Tower",
           "seasons": [
             "year-round"
+          ],
+          "highlights": [
+            "winter",
+            "fall"
           ],
           "town": "Tuftonboro",
           "drive": "About 20 minutes",
@@ -43,6 +137,11 @@
             "summer",
             "fall"
           ],
+          "highlights": [
+            "spring",
+            "summer",
+            "fall"
+          ],
           "town": "Brookfield",
           "drive": "About 30 minutes",
           "stats": "2.8 miles to the summit (about 5.6 round trip) · Moderate · Summit 1,868 ft",
@@ -57,6 +156,10 @@
           "name": "Mount Major",
           "seasons": [
             "year-round"
+          ],
+          "highlights": [
+            "winter",
+            "fall"
           ],
           "town": "Alton",
           "drive": "About 30 minutes",
@@ -82,6 +185,10 @@
           "seasons": [
             "year-round"
           ],
+          "highlights": [
+            "winter",
+            "fall"
+          ],
           "town": "Moultonborough",
           "drive": "About 40 minutes",
           "stats": "2.5 miles each way · About 1,360 ft of climbing · Plan on 3 to 4 hours · Summit 2,582 ft",
@@ -99,6 +206,11 @@
             "summer",
             "fall"
           ],
+          "highlights": [
+            "spring",
+            "summer",
+            "fall"
+          ],
           "town": "Moultonborough",
           "drive": "About 45 to 50 minutes",
           "stats": "1.7 miles to the summit · About 1,290 ft of climbing · Moderate · Free",
@@ -112,6 +224,11 @@
         {
           "name": "Mount Chocorua by the Piper Trail",
           "seasons": [
+            "spring",
+            "summer",
+            "fall"
+          ],
+          "highlights": [
             "spring",
             "summer",
             "fall"
@@ -142,6 +259,11 @@
             "summer",
             "fall"
           ],
+          "highlights": [
+            "spring",
+            "summer",
+            "fall"
+          ],
           "town": "Gilford",
           "drive": "About an hour",
           "stats": "0.8 to 0.9 miles from the upper Carriage Road lot · About 700 ft of climbing · Summit 2,382 ft",
@@ -164,6 +286,11 @@
         {
           "name": "West Rattlesnake",
           "seasons": [
+            "spring",
+            "summer",
+            "fall"
+          ],
+          "highlights": [
             "spring",
             "summer",
             "fall"
@@ -197,7 +324,9 @@
         {
           "name": "Brewster Beach",
           "seasons": [
-            "winter",
+            "summer"
+          ],
+          "highlights": [
             "summer"
           ],
           "drive": "About 5 minutes",
@@ -211,7 +340,9 @@
         {
           "name": "Carry Beach",
           "seasons": [
-            "winter",
+            "summer"
+          ],
+          "highlights": [
             "summer"
           ],
           "drive": "A few minutes by car",
@@ -225,9 +356,10 @@
         {
           "name": "Albee Beach",
           "seasons": [
-            "spring",
-            "summer",
-            "fall"
+            "summer"
+          ],
+          "highlights": [
+            "summer"
           ],
           "drive": "A few minutes by car",
           "body": "A town beach on Lake Wentworth, on Route 28 North across from The Nick. It has picnic tables and two charcoal grills in summer, and the Cotton Valley Rail Trail runs past it, so you can bike to downtown and back. The town's Community Sailing Program is based here too.",
@@ -240,6 +372,11 @@
         {
           "name": "Mast Landing",
           "seasons": [
+            "spring",
+            "summer",
+            "fall"
+          ],
+          "highlights": [
             "spring",
             "summer",
             "fall"
@@ -257,6 +394,9 @@
           "seasons": [
             "summer"
           ],
+          "highlights": [
+            "summer"
+          ],
           "drive": "About 10 minutes",
           "body": "A small, easygoing state park on the shore of Lake Wentworth, the quieter lake just east of town. Good for swimming, picnics and fishing, with picnic tables and flush toilets.",
           "tip": "In season it's $4 for adults and $2 for kids 6 to 11, and kids 5 and under get in free. Parking is limited on nice weekends, so you can reserve ahead on the NH State Parks site.",
@@ -270,6 +410,9 @@
           "seasons": [
             "summer"
           ],
+          "highlights": [
+            "summer"
+          ],
           "drive": "Downtown",
           "body": "Wolfeboro Bay is a nice paddle on a calm morning, and Lake Wentworth is a quieter option. Dive Winnipesaukee on North Main Street rents kayaks, canoes and paddleboards by the hour, day or week, with paddles and life jackets included.",
           "tip": "In summer, call ahead at 603-569-8080 to make sure boats are available.",
@@ -281,6 +424,9 @@
         {
           "name": "A cruise on the Mount Washington",
           "seasons": [
+            "summer"
+          ],
+          "highlights": [
             "summer"
           ],
           "drive": "Downtown docks",
@@ -328,6 +474,11 @@
             "summer",
             "fall"
           ],
+          "highlights": [
+            "spring",
+            "summer",
+            "fall"
+          ],
           "drive": "Starts downtown",
           "body": "Twelve miles of hard packed trail on the old railroad bed from downtown Wolfeboro through Brookfield to Sanbornville. It runs along two lakes, over old trestles, past wetlands and fields, and it's mostly easy going with some hills. Walk a mile out and back after breakfast or bike the whole thing.",
           "tip": "Dogs need to be leashed. Bikes yield to walkers, and everyone yields to the rail cars.",
@@ -366,8 +517,37 @@
       "lede": "Winter's a good time to be outside here too. Here's where to go once the snow comes.",
       "items": [
         {
+          "name": "Alton Bay ice runway",
+          "seasons": [
+            "winter"
+          ],
+          "highlights": [
+            "winter"
+          ],
+          "town": "Alton",
+          "drive": "About 20 minutes",
+          "body": "If the ice gets thick enough, the state plows a runway on the frozen bay in Alton, about 20 minutes away. It's the only FAA-registered ice runway in the lower 48. Watching is free. Stay off the runway, use the roped-off areas, and check the Facebook page or 603-271-7398 before you go.",
+          "tip": "Parking at the bay is tight, especially on a busy weekend. Stay off the runway, taxiway and aircraft parking. Ice can be thin near the shoreline and docks. Status is posted on the Alton Bay Seaplane Base and Ice Runway Facebook page.",
+          "source": [
+            "Alton Bay Ice Runway on Facebook",
+            "https://www.facebook.com/AltonBaySeaplaneBaseandIceRunway"
+          ],
+          "photo": {
+            "id": "alton-bay-ice-runway",
+            "alt": "An aerial view of the plowed ice runway on frozen Alton Bay, with parked planes and the shore nearby.",
+            "title": "Alton Bay Airport (B18) in winter",
+            "author": "Doodybutch",
+            "page": "https://commons.wikimedia.org/wiki/File:Alton_Bay_Airport_(B18)_in_winter.jpg",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+          }
+        },
+        {
           "name": "Abenaki Ski Area",
           "seasons": [
+            "winter"
+          ],
+          "highlights": [
             "winter"
           ],
           "drive": "About 10 minutes",
@@ -383,6 +563,9 @@
           "seasons": [
             "winter"
           ],
+          "highlights": [
+            "winter"
+          ],
           "drive": "About 5 minutes",
           "body": "The Wolfeboro Cross Country Ski Association grooms trails right in town, so you can be on skis ten minutes after your coffee. Ungroomed trails are open for snowshoeing.",
           "tip": "A trail pass is required for the groomed trails. Check the association's website for passes and grooming reports.",
@@ -394,6 +577,9 @@
         {
           "name": "Ice fishing and winter hikes",
           "seasons": [
+            "winter"
+          ],
+          "highlights": [
             "winter"
           ],
           "drive": "Close by",
@@ -416,6 +602,7 @@
           "seasons": [
             "year-round"
           ],
+          "place": "rainy-day",
           "drive": "A few minutes by car",
           "body": "The town library, at 259 South Main Street, with a calendar of programs and events.",
           "tip": "Check the library's website for hours and upcoming programs.",
@@ -429,6 +616,10 @@
           "seasons": [
             "year-round"
           ],
+          "highlights": [
+            "winter"
+          ],
+          "place": "rainy-day",
           "drive": "About 10 minutes",
           "body": "The town's indoor rink, at 390 Pine Hill Road, the same road as Abenaki Ski Area. Along with league hockey, it has public skating sessions.",
           "tip": "Public skating times are posted on the town website and change with the season, so check before you go.",
@@ -444,6 +635,10 @@
             "summer",
             "fall"
           ],
+          "highlights": [
+            "fall"
+          ],
+          "place": "rainy-day",
           "drive": "A few minutes by car",
           "body": "A World War II museum at 77 Center Street, open May through October. Visits are self-guided, so plan on an hour and a half to two hours. At least one tank is usually on view. You can also walk there from downtown on the Bridge Falls Path.",
           "tip": "Closed to the public November through April. Check its website before you go.",
@@ -486,32 +681,6 @@
       "rotate": false
     }
   ],
-  "season_sections": {
-    "winter": {
-      "now_title": "This winter",
-      "title": "Winter outside",
-      "lede": "Winter's a good time to be outside here too. Here's where to go once the snow comes."
-    },
-    "spring": {
-      "now_title": "This spring",
-      "title": "Spring outside",
-      "lede": "Ideas for March, April and May."
-    },
-    "summer": {
-      "now_title": "This summer",
-      "title": "Summer outside",
-      "lede": "Ideas for June, July and August: swimming, paddling and long days on the trails."
-    },
-    "fall": {
-      "now_title": "This fall",
-      "title": "Fall outside",
-      "lede": "Ideas for September, October and November."
-    },
-    "year-round": {
-      "title": "Any time of year",
-      "lede": "These spots work in every season."
-    }
-  },
   "tips_title": "A few tips before you head out",
   "tips": [
     "Popular trailheads like Mount Major and West Rattlesnake fill up early on summer and fall weekends. Go early or go on a weekday.",
