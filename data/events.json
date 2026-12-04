@@ -771,7 +771,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "major": true,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "gwrsd-deliberative-session-2027-01-30",
@@ -829,7 +831,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-14",
@@ -849,7 +853,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "planning-board-hearing-wolfeboro-2026-12-15",
@@ -869,7 +875,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "select-board-wolfeboro-2026-12-16",
@@ -890,7 +898,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-17",
@@ -910,7 +920,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-28",
@@ -930,7 +942,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "gwrsd-school-board-2027-01-04",
@@ -950,7 +964,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Governor Wentworth Regional School District",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "985",
+   "watch_stream": "9003"
   },
   {
    "id": "planning-board-wolfeboro-2027-01-05",
@@ -971,7 +987,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "select-board-wolfeboro-2027-01-06",
@@ -992,7 +1010,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   },
   {
    "id": "select-board-wolfeboro-2027-01-20",
@@ -1013,7 +1033,9 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002"
   }
  ],
  "annual": [
