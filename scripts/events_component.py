@@ -15,6 +15,9 @@ Optional data fields (all have fallbacks): top level timezone, state, guide_url;
 per event start_time, end_time (HH:MM), occurrences (list of YYYY-MM-DD or
 {date, start_time, end_time}), rrule, exdates, organizer, related_links;
 per annual item next_start, next_end, next_text, title_note.
+Civic items (category "civic"): "major": true shows the card in the default view and
+in the calendar feed; without it the card is a routine meeting that stays hidden until the
+Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link.
 Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
@@ -47,6 +50,7 @@ GROUPS = [
     ("family", "Family and holidays", ("family", "holiday")),
     ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race")),
     ("town", "Town and seasons", ("community", "school", "seasonal")),
+    ("civic", "Town and civic", ("civic",)),
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}
 REGION_DEFAULTS = {
@@ -639,6 +643,7 @@ def build(cfg, today, stamp):
     ld = []
     last_month = month_key(today)
     groups_used = set()
+    civic_now = 0   # civic cards (major and routine) in the current month
     visible = 0
     for ev in data.get("events", []):
         s, e = dt.date.fromisoformat(str(ev["start"])), dt.date.fromisoformat(str(ev["end"]))
@@ -676,6 +681,7 @@ def build(cfg, today, stamp):
             gurl = google_link(ev, site, today)
         last_month = max(last_month, month_key(last), *(p[0] for p in placements))
         tier = ev.get("tier", 3)
+        routine = ev["category"] == "civic" and not ev.get("major")
         for ym, show_s, show_e, mo in placements:
             # time line
             st = ptime(ev.get("start_time"), ev["id"], "x")
@@ -738,12 +744,19 @@ def build(cfg, today, stamp):
             if status != "canceled" and not eligible:
                 summ = "Schedule and details"
             disc = '<details class="ev-add"><summary>%s<span class="ev-sr">: %s</span></summary>%s</details>' % (summ, E(title), "".join(inner))
-            cls = "ev k-%s%s" % (g, " ev-canceled" if status == "canceled" else "")
-            row = ('<li class="%s" data-cat="%s" data-end="%s">%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
-                   '<p class="ev-meta">%s</p><p class="ev-sum">%s</p><div class="ev-tags">%s</div>%s</div></li>'
-                   % (cls, g, (mo[-1][0] if mo else show_e).isoformat(), dblock, E(ev["url"]), E(title), meta,
-                      md(ev["summary"]), "".join(tags), disc))
-            rows.setdefault(ym, []).append(((show_s, tier, title), row))
+            cls = "ev k-%s%s%s" % (g, " ev-canceled" if status == "canceled" else "", " ev-f-off" if routine else "")
+            watch = ""
+            if ev.get("watch_url"):
+                wl = ev.get("watch_label") or "Watch on WACM"
+                watch = ('<p class="ev-watch"><a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a></p>'
+                         % (E(ev["watch_url"]), E(wl), E(title)))
+            row = ('<li class="%s" data-cat="%s" data-end="%s"%s>%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
+                   '<p class="ev-meta">%s</p><p class="ev-sum">%s</p><div class="ev-tags">%s</div>%s%s</div></li>'
+                   % (cls, g, (mo[-1][0] if mo else show_e).isoformat(), " data-routine" if routine else "", dblock,
+                      E(ev["url"]), E(title), meta, md(ev["summary"]), "".join(tags), watch, disc))
+            rows.setdefault(ym, []).append(((show_s, tier, title), row, routine))
+            if g == "civic" and status != "canceled" and ym == month_key(today):
+                civic_now += 1
         # still running (no occurrences, spans later months)
         if not ev.get("occurrences") and status != "canceled":
             ym = next_month(placements[0][0])
@@ -755,7 +768,7 @@ def build(cfg, today, stamp):
                 ym = next_month(ym)
         # JSON-LD
         entries = [(o[0], o[0], o[1], o[2]) for o in occ][:12] if ev.get("occurrences") else [(s, e, ptime(ev.get("start_time"), ev["id"], "x"), ptime(ev.get("end_time"), ev["id"], "x"))]
-        for a, b, st, et in entries:
+        for a, b, st, et in ([] if routine else entries):
             item = {"@context": "https://schema.org", "@type": "Event", "name": title,
                     "description": plain(ev["summary"]),
                     "startDate": iso_local(a, st, tz) if st else a.isoformat(),
@@ -789,8 +802,9 @@ def build(cfg, today, stamp):
         def sort_key(k):
             show_s, tier, title = k
             return (max(show_s, today), 1 if show_s < today else 0, tier, title)
-        items = [r for _, r in sorted(month_rows, key=lambda x: sort_key(x[0]))]
-        n = len(items)
+        ordered = sorted(month_rows, key=lambda x: sort_key(x[0]))
+        items = [r for _, r, _rt in ordered]
+        n = sum(1 for _, _r, rt in ordered if not rt)   # routine civic cards are hidden by default
         label = ABBR[m - 1] + (" %d" % y if prev_year is not None and y != prev_year else "")
         prev_year = y
         chips.append('<li><a class="ev-chip ev-mchip%s" href="#%s" data-m="%s">%s<span class="ev-n">%d</span>'
@@ -803,10 +817,10 @@ def build(cfg, today, stamp):
         empty_msg = ('<p class="ev-empty">Nothing on our list for %s yet. We add events on the first Monday of each month. '
                      'In the meantime, see <a href="#plan-ahead">Plan ahead</a> for the big annual events.</p>'
                      % MONTHS[m - 1])
+        if not n:
+            sec.append(empty_msg)
         if items:
             sec.append('<ul class="ev-list">%s</ul>' % "".join(items))
-        else:
-            sec.append(empty_msg)
         sec.append('<p class="ev-nomatch" hidden></p></section>')
         secs.append("".join(sec))
 
@@ -815,11 +829,19 @@ def build(cfg, today, stamp):
         if k in groups_used:
             filt.append('<button type="button" class="ev-chip ev-fchip k-%s" aria-pressed="false" data-f="%s">'
                         '<span class="ev-dot" aria-hidden="true"></span>%s</button>' % (k, k, label))
+    civic_line = ""
+    if "civic" in groups_used:
+        lbl = ("Town meetings this month (%d)" % civic_now) if civic_now else "Town meetings and elections"
+        civic_line = ('<p class="ev-civic-line" id="ev-civic-line" hidden><button type="button" class="ev-linkbtn" data-f-go="civic">%s'
+                      '<span class="ev-sr">: show Town and civic events</span></button></p>'
+                      '<noscript><p class="ev-civic-line">Town meetings and elections are on the '
+                      '<a href="%s">Town of Wolfeboro calendar</a>.</p></noscript>'
+                      % (E(lbl), E(cfg.get("civic_calendar_url", "https://www.wolfeboronh.us/Calendar.aspx"))))
     if visible:
         body = ('<nav class="ev-bar" aria-label="Jump to month"><ul class="ev-row">%s</ul></nav>'
                 '<div class="ev-filters ev-row" role="group" aria-label="Show events by type" hidden>%s</div>'
-                '<p class="ev-sr" aria-live="polite" id="ev-count"></p>%s'
-                % ("".join(chips), "".join(filt), "".join(secs)))
+                '%s<p class="ev-sr" aria-live="polite" id="ev-count"></p>%s'
+                % ("".join(chips), "".join(filt), civic_line, "".join(secs)))
     else:
         body = "<p class=\"ev-empty\">We&#x27;re between seasons. New events go up on the first Monday of each month.</p>"
     coming_html = ('<section class="ev-sec ev-cu" id="coming-up" aria-labelledby="coming-up-h"><div class="ev-wrap">'
