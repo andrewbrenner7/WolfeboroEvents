@@ -655,6 +655,21 @@
             "license": "CC BY-SA 4.0",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
           }
+        },
+        {
+          "name": "Clark Museum",
+          "seasons": [
+            "summer"
+          ],
+          "place": "rainy-day",
+          "town": "Wolfeboro",
+          "drive": "A few minutes by car",
+          "body": "The Clark Museum, at 233 South Main Street, is run by the Wolfeboro Historical Society. It covers Wolfeboro's local history, including the Clark House, a short walk from downtown.",
+          "tip": "Open July 1 to Labor Day, Wednesday to Friday 10 am to 4 pm and Saturday 10 am to 2 pm. Check the Historical Society's website before you go.",
+          "source": [
+            "Wolfeboro Historical Society",
+            "https://www.wolfeborohistoricalsociety.org/"
+          ]
         }
       ],
       "rotate": false
