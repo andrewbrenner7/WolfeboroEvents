@@ -7,7 +7,9 @@ Stays does not pull this script, so it cannot affect that build.
 
 Which events go in the feed (all must be true):
   1. status is "confirmed" (tentative and canceled events are left out)
-  2. in_feed is not false. Set "in_feed": false on an event in data/events.json
+  2. in_feed is not false, and a "civic" event is flagged "major": true. Routine
+     civic meetings (Select Board, Planning Board and so on) never go in the feed.
+     Set "in_feed": false on an event in data/events.json
      to keep it on the site (and in its per-event .ics file) but leave it out of
      this subscribed feed. Use this for events that should stay listed but not
      be pushed to people's calendars.
@@ -101,6 +103,8 @@ def eligible(ev):
         return False, "not confirmed (%s)" % ev.get("status")
     if ev.get("in_feed", True) is False:
         return False, "excluded from the feed (in_feed is false)"
+    if ev.get("category") == "civic" and not ev.get("major"):
+        return False, "routine civic meeting (only major civic items are in the feed)"
     if ev.get("occurrences"):
         return True, ""
     s, e = dt.date.fromisoformat(str(ev["start"])), dt.date.fromisoformat(str(ev["end"]))
