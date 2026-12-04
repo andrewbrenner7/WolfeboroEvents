@@ -17,7 +17,8 @@ per event start_time, end_time (HH:MM), occurrences (list of YYYY-MM-DD or
 per annual item next_start, next_end, next_text, title_note.
 Civic items (category "civic"): "major": true shows the card in the default view and
 in the calendar feed; without it the card is a routine meeting that stays hidden until the
-Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link.
+Town and civic filter is on. Optional watch_url adds a watch link; with watch_channel (and watch_stream) it reads
+"Live on Breezeline N (streaming M). Recordings on WACM", with only WACM linked.
 Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
@@ -746,9 +747,16 @@ def build(cfg, today, stamp):
             disc = '<details class="ev-add"><summary>%s<span class="ev-sr">: %s</span></summary>%s</details>' % (summ, E(title), "".join(inner))
             cls = "ev k-%s%s%s" % (g, " ev-canceled" if status == "canceled" else "", " ev-f-off" if routine else "")
             watch = ""
-            if ev.get("watch_url"):
+            if ev.get("watch_url") and ev.get("watch_channel"):
+                live = "Live on Breezeline %s" % E(str(ev["watch_channel"]))
+                if ev.get("watch_stream"):
+                    live += " (streaming %s)" % E(str(ev["watch_stream"]))
+                watch = ('<p class="ev-watch">%s. Recordings on <a href="%s">WACM'
+                         '<span class="ev-sr"> (Wolfeboro Area Community Media), recordings of %s</span></a></p>'
+                         % (live, E(ev["watch_url"]), E(title)))
+            elif ev.get("watch_url"):
                 wl = ev.get("watch_label") or "Watch on WACM"
-                watch = ('<p class="ev-watch"><a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a></p>'
+                watch = ('<p class="ev-watch ev-watch-btn"><a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a></p>'
                          % (E(ev["watch_url"]), E(wl), E(title)))
             row = ('<li class="%s" data-cat="%s" data-end="%s"%s>%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
                    '<p class="ev-meta">%s</p><p class="ev-sum">%s</p><div class="ev-tags">%s</div>%s%s</div></li>'

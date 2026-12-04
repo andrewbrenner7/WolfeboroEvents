@@ -61,8 +61,9 @@ html{scroll-behavior:auto;scroll-padding-top:calc(var(--ev-top) + var(--ev-bar) 
 .ev-civic-line{margin:10px 0 0;font-size:.95rem}
 .ev-linkbtn{min-height:44px;display:inline-flex;align-items:center;padding:0;background:none;border:0;font:inherit;font-weight:600;color:var(--ev-link);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .ev-linkbtn:focus-visible{outline:3px solid var(--ev-focus);outline-offset:2px;border-radius:4px}
-.ev-watch{margin:8px 0 0}
-.ev-watch a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--ev-line);border-radius:8px;text-decoration:none;font-weight:600;background:#fff}
+.ev-watch{margin:8px 0 0;font-size:.95rem;color:var(--ev-muted)}
+.ev-watch a{display:inline-block;padding:10px 4px;margin:-10px -4px;font-weight:600}
+.ev-watch-btn a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;margin:0;border:1px solid var(--ev-line);border-radius:8px;text-decoration:none;background:#fff}
 .k-arts{--cat:#5B2A86;--catbg:#F1EAFB}
 .k-market{--cat:#25602A;--catbg:#E6F2E7}
 .k-family{--cat:#9A2E1C;--catbg:#FCE8E4}

@@ -38,7 +38,20 @@ assert "<noscript><p class=\"ev-civic-line\">" in page, "no-JS fallback line"
 # Watch on WACM links: only where the data says so, always the same URL
 watch = [e for e in civic if e.get("watch_url")]
 assert watch and all(e["watch_url"] == "https://wacm-nh.org/" for e in watch)
-assert page.count(">Watch on WACM<") == len(watch), "Watch on WACM link count"
+assert ">Watch on WACM<" not in page, "old Watch on WACM label is gone"
+assert "youtube.com" not in "".join(l for ls in cards.values() for l in ls if 'data-cat="civic"' in l), "no YouTube links on civic cards"
+for e in watch:
+    assert e.get("watch_channel"), "channel missing: %s" % e["id"]
+    want = ("985", "9003") if e["id"].startswith("gwrsd-school-board") else ("984", "9002")
+    assert (e["watch_channel"], e["watch_stream"]) == want, "wrong channel: %s" % e["id"]
+    for li in cards[e["url"]]:
+        if e["title"] not in li:
+            continue
+        line = "Live on Breezeline %s (streaming %s). Recordings on " % want
+        assert line in li, "watch line: %s" % e["id"]
+        m = re.search(r'<p class="ev-watch">(.*?)</p>', li, re.S).group(1)
+        assert m.count("<a ") == 1 and '<a href="https://wacm-nh.org/">WACM<span class="ev-sr">' in m, "only WACM is linked: %s" % e["id"]
+assert page.count('<p class="ev-watch">') == len(watch), "watch line count"
 
 # month chip counts leave out hidden routine cards
 for m in re.finditer(r'<section class="ev-month" id="(m-[\d-]+)"(.*?)</section>', page, re.S):
