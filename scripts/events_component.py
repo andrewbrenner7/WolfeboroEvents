@@ -49,7 +49,7 @@ GROUPS = [
     ("market", "Markets", ("market",)),
     ("family", "Family and holidays", ("family", "holiday")),
     ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race")),
-    ("town", "Town and seasons", ("community", "school", "seasonal")),
+    ("town", "Community and seasonal", ("community", "school", "seasonal")),
     ("civic", "Town and civic", ("civic",)),
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}

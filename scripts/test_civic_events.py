@@ -65,4 +65,28 @@ for e in civic:
     assert "\u2014" not in blob and "\u2013" not in blob, "no em or en dashes: %s" % e["id"]
     assert "Gilford" not in blob
     assert e["town"] == "Wolfeboro"
+
+# chip labels
+assert ">Community and seasonal</button>" in page and "Town and seasons" not in page, "Community and seasonal chip"
+assert ">Town and civic</button>" in page
+
+# election card: date and official link only, no polling place or hours
+elec = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', page, re.S) if "Wolfeboro Town Election" in l]
+assert elec, "election card missing"
+for li in elec:
+    assert "https://www.wolfeboronh.us/333/Voting-Elections" in li
+    low = li.lower()
+    assert "great hall" not in low and "84 south" not in low and "8 a.m." not in low and "7 p.m." not in low and "polls" not in low, "election card still has place or hours"
+    assert "ev-watch" not in li and "wacm" not in low
+
+# no WACM links on either Deliberative Session
+for title in ("Governor Wentworth School District Deliberative Session", "Town Deliberative Session"):
+    lis = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', page, re.S) if title in l]
+    assert lis, "missing card: %s" % title
+    for li in lis:
+        assert "ev-watch" not in li and "wacm" not in li.lower()
+
+# feed description (unfolded 75-octet lines)
+assert "town meetings and voting days" in feed.replace("\n ", "")
+
 print("ok: civic events (%d major, %d routine)" % (len(major), len(routine)))

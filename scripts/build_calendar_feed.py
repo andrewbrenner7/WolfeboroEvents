@@ -140,7 +140,7 @@ def build_feed(data, today):
         "PRODID:-//Wolfeboro Events//%s calendar feed//EN" % DOMAIN,
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
         "X-WR-CALNAME:" + CAL_NAME, "NAME:" + CAL_NAME,
-        "X-WR-CALDESC:" + ec.ics_escape("Concerts, markets, holiday events and winter festivals in Wolfeboro and the Lakes Region."),
+        "X-WR-CALDESC:" + ec.ics_escape("Concerts, markets, holiday events, winter festivals, town meetings and voting days"),
         "X-WR-TIMEZONE:" + TZNAME,
         "SOURCE;VALUE=URI:" + FEED_URL,
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H",
