@@ -40,6 +40,11 @@ def check(cond, msg):
 # 1. Edition setting and override
 os.environ.pop("OUTDOORS_SEASON", None)
 check(d.get("season") == "winter", "data/outdoors.json season should be winter, got %r" % d.get("season"))
+
+check(not any("Boat Museum" in i["name"] or "nhbm" in json.dumps(i).lower()
+              for s in d["sections"] for i in s.get("items", [])),
+      "outdoors.json should not include the NH Boat Museum")
+check(any(i["name"]=="Clark Museum" for s in d["sections"] for i in s.get("items", [])), "Clark Museum card missing")
 check(edition_of(d) == "winter", "edition_of without override should follow data['season']")
 os.environ["OUTDOORS_SEASON"] = "fall"
 check(edition_of(d) == "fall", "OUTDOORS_SEASON override not used")
@@ -127,26 +132,26 @@ for cur in CYCLE:
         check("Wolfeboro Public Library" in rain_names, "winter: library should stay in rainy day")
         check("Wright Museum of World War II" in later_names, "winter: Wright Museum is closed, so it belongs in Later in the year")
 
-# Museums: no winter line; they appear in rainy day when in season, otherwise Later in the year
+# Museums: Wright and Clark only (no NH Boat Museum). No winter museum line.
 for cur in CYCLE:
     band, highlights, anytime, rainy, later = layout(d, cur)
     rain_names = [i["name"] for i in rainy]
     later_names = [i["name"] for _, its in later for i in its]
     hl_names = [i["name"] for i in highlights]
     visible = ([band["name"]] if band else []) + hl_names + [i["name"] for i in anytime] + rain_names
+    placed = visible + later_names
+    check(all("Boat Museum" not in n and "nhbm" not in n.lower() for n in placed), "%s: Boat Museum should not appear" % cur)
     if cur == "winter":
-        for name in ("Wright Museum of World War II", "Clark Museum", "New Hampshire Boat Museum"):
+        for name in ("Wright Museum of World War II", "Clark Museum"):
             check(name in later_names, "winter: %s should be in Later in the year" % name)
             check(name not in visible, "winter: %s should not be a full card" % name)
     if cur == "summer":
-        for name in ("Wright Museum of World War II", "Clark Museum", "New Hampshire Boat Museum"):
+        for name in ("Wright Museum of World War II", "Clark Museum"):
             check(name in rain_names, "summer: %s should be in rainy day" % name)
     if cur == "spring":
-        check("New Hampshire Boat Museum" in rain_names, "spring: Boat Museum should be in rainy day")
         check("Wright Museum of World War II" in rain_names, "spring: Wright Museum should be in rainy day")
         check("Clark Museum" in later_names, "spring: Clark Museum opens in July, so it belongs in Later in the year")
     if cur == "fall":
-        check("New Hampshire Boat Museum" in rain_names, "fall: Boat Museum should be in rainy day")
         check("Wright Museum of World War II" in hl_names, "fall: Wright Museum stays a fall highlight")
         check("Clark Museum" in later_names, "fall: Clark Museum closes at Labor Day, so it belongs in Later in the year")
 
