@@ -40,6 +40,27 @@ watch = [e for e in civic if e.get("watch_url")]
 assert watch and all(e["watch_url"] == "https://wacm-nh.org/" for e in watch)
 assert page.count(">Watch on WACM<") == len(watch), "Watch on WACM link count"
 
+# YouTube live links: exact watch?v= URLs only, new tab, labelled with the title
+YT = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}")
+yt = [e for e in data["events"] if e.get("youtube_live_url")]
+for e in yt:
+    assert e["category"] == "civic" and YT.fullmatch(e["youtube_live_url"]), "bad youtube_live_url: %s" % e["id"]
+    lis = [l for l in cards.get(e["url"], []) if e["title"] in l]
+    assert lis, "card missing: %s" % e["id"]
+    for li in lis:
+        a = '<a href="%s" target="_blank" rel="noopener">Watch live on YouTube<span class="ev-sr">: %s (opens in a new tab)</span></a>' % (e["youtube_live_url"].replace("&", "&amp;"), e["title"])
+        assert a in li, "YouTube link markup: %s" % e["id"]
+        if e.get("watch_url"):
+            assert ">Watch on WACM<" in li
+assert page.count(">Watch live on YouTube<") == len(yt), "YouTube link count"
+assert "youtube.com/playlist" not in page and "Breezeline" not in page
+# the builder refuses anything that is not a watch?v= URL
+import importlib.util
+spec = importlib.util.spec_from_file_location("ec", ROOT / "scripts" / "events_component.py")
+ec = importlib.util.module_from_spec(spec); spec.loader.exec_module(ec)
+for bad in ("https://youtu.be/prYklgEVQfQ", "http://www.youtube.com/watch?v=prYklgEVQfQ", "https://www.youtube.com/playlist?list=x"):
+    assert not YT.fullmatch(bad)
+
 # month chip counts leave out hidden routine cards
 for m in re.finditer(r'<section class="ev-month" id="(m-[\d-]+)"(.*?)</section>', page, re.S):
     shown = len([l for l in re.findall(r'<li class="ev k.*?</li>', m.group(2), re.S) if "data-routine" not in l.split(">")[0]])

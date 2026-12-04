@@ -17,7 +17,8 @@ per event start_time, end_time (HH:MM), occurrences (list of YYYY-MM-DD or
 per annual item next_start, next_end, next_text, title_note.
 Civic items (category "civic"): "major": true shows the card in the default view and
 in the calendar feed; without it the card is a routine meeting that stays hidden until the
-Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link.
+Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link; optional youtube_live_url
+(https://www.youtube.com/watch?v= only) adds a "Watch live on YouTube" link.
 Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
@@ -228,6 +229,9 @@ def load(cfg):
                 ptime(o.get("end_time"), eid, "occurrences end_time")
         for x in ev.get("exdates") or []:
             pdate(x, eid, "exdates")
+        yt = ev.get("youtube_live_url")
+        if yt is not None and not re.fullmatch(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}", str(yt)):
+            raise DataError("event %s: youtube_live_url must be https://www.youtube.com/watch?v=<id>, got %r" % (eid, yt))
     for a in data.get("annual", []):
         aid = a.get("title", "(untitled annual item)")
         if not a.get("title") or not a.get("source_url"):
@@ -746,10 +750,17 @@ def build(cfg, today, stamp):
             disc = '<details class="ev-add"><summary>%s<span class="ev-sr">: %s</span></summary>%s</details>' % (summ, E(title), "".join(inner))
             cls = "ev k-%s%s%s" % (g, " ev-canceled" if status == "canceled" else "", " ev-f-off" if routine else "")
             watch = ""
+            wlinks = []
             if ev.get("watch_url"):
                 wl = ev.get("watch_label") or "Watch on WACM"
-                watch = ('<p class="ev-watch"><a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a></p>'
-                         % (E(ev["watch_url"]), E(wl), E(title)))
+                wlinks.append('<a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a>'
+                              % (E(ev["watch_url"]), E(wl), E(title)))
+            if ev.get("youtube_live_url"):
+                wlinks.append('<a href="%s" target="_blank" rel="noopener">Watch live on YouTube'
+                              '<span class="ev-sr">: %s (opens in a new tab)</span></a>'
+                              % (E(ev["youtube_live_url"]), E(title)))
+            if wlinks:
+                watch = '<p class="ev-watch">%s</p>' % "".join(wlinks)
             row = ('<li class="%s" data-cat="%s" data-end="%s"%s>%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
                    '<p class="ev-meta">%s</p><p class="ev-sum">%s</p><div class="ev-tags">%s</div>%s%s</div></li>'
                    % (cls, g, (mo[-1][0] if mo else show_e).isoformat(), " data-routine" if routine else "", dblock,
