@@ -1014,6 +1014,28 @@
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/"
+  },
+  {
+   "id": "select-board-work-session-wolfeboro-2026-12-09",
+   "title": "Select Board Warrant Article Work Session",
+   "start": "2026-12-09",
+   "end": "2026-12-09",
+   "time": "4 p.m.",
+   "start_time": "16:00",
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "summary": "Wolfeboro Select Board work session on warrant articles. The agenda and any changes are posted by the town.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12022026-458",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12022026-458",
+   "status": "confirmed",
+   "verified_on": "2026-12-04",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "watch_url": "https://wacm-nh.org/",
+   "watch_channel": "984",
+   "watch_stream": "9002",
+   "youtube_live_url": "https://www.youtube.com/watch?v=prYklgEVQfQ"
   }
  ],
  "annual": [
