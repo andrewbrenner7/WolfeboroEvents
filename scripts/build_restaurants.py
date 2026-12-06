@@ -36,6 +36,16 @@ def site(r):
     if not w or (r.get("website_check") or {}).get("status") == "unverified": return None
     assert not any(b in w for b in BANNED), "banned domain for %s" % r["id"]
     return w
+def reservation_link(r):
+    """Optional booking link. A Resy URL renders as Book on Resy next to Call and Website."""
+    u = (r.get("reservation_url") or "").strip()
+    if not u:
+        return ""
+    p = urlparse(u)
+    host = (p.netloc or "").lower()
+    if p.scheme != "https" or host not in ("resy.com", "www.resy.com") or not p.path.startswith("/"):
+        raise SystemExit("reservation_url for %s must be an https Resy URL" % r.get("id"))
+    return '<a href="%s" target="_blank" rel="noopener">Book on Resy</a>' % E(u)
 # --- review links (kept in this file so the Stays build, which fetches only build_restaurants.py, keeps working) ---
 # Data: per place, "reviews": {"google": url, "yelp": url, "tripadvisor": url}. A platform is listed only when the place has a URL
 # for it; a URL goes into the data only after the listing was confirmed (right Wolfeboro NH place, at least one review). Nothing is
@@ -100,6 +110,7 @@ def card_nohours(r):
     links = []
     if r.get("phone"): links.append('<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"])))
     if site(r): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r.get("website_label") or "Website")))
+    if reservation_link(r): links.append(reservation_link(r))
     if links: parts.append('<p class="rs-contact">%s</p>' % "".join(links))
     parts.append(line_html(r))
     parts.append('<p class="rs-checked">Details checked %s. %s</p></li>' % (E(dshort(r["details_checked"])), "Call or see the website for hours." if r.get("phone") else "See the market calendar for dates and times."))
@@ -126,6 +137,8 @@ def card(r):
     if site(r):
         lbl = {"official":"Website","facebook":"Facebook page","ordering":"Menu and ordering"}.get(r["website_type"], "Website")
         links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), lbl))
+    if reservation_link(r):
+        links.append(reservation_link(r))
     parts.append('<p class="rs-contact">%s</p>' % "".join(links))
     parts.append(line_html(r))
     low = r["hours_confidence"] == "low" or any(v is None for v in r["hours"].values())
