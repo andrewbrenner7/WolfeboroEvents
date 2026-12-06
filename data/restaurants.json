@@ -153,6 +153,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfe%27s+Tavern+at+the+Wolfeboro+Inn+90+North+Main+St+Wolfeboro+NH",
    "maps_cid": "17084228232769069629",
+   "lat": 43.5849469,
+   "lng": -71.216575,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -237,6 +240,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Samuel+Avery%27s+Tavern+126+South+Main+St+Wolfeboro+NH",
    "maps_cid": "16232156198641164820",
+   "lat": 43.5846422,
+   "lng": -71.2085685,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -335,6 +341,9 @@
    "hours_checked": "2026-12-06",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Barn+at+Pickering+House+116+South+Main+St+Wolfeboro+NH",
    "maps_cid": "8316212859136108373",
+   "lat": 43.5847332,
+   "lng": -71.2090232,
+   "lat_lng_source": "official_directions",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -411,6 +420,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=O+Bistro+at+the+Inn+on+Main+200+North+Main+St+Wolfeboro+NH",
    "maps_cid": "8940784657082831711",
+   "lat": 43.5890511,
+   "lng": -71.2246387,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -497,6 +509,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Trenta+30+Middleton+Rd+Wolfeboro+NH",
    "maps_cid": "2517574270304674561",
+   "lat": 43.5605547,
+   "lng": -71.1737302,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "Loads; the host sometimes returns a 502 or robot check to automated tools.",
@@ -595,6 +610,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Nolan%27s+Brick+Oven+Bistro+%26+Pub+39+North+Main+St+Wolfeboro+NH",
    "maps_cid": "14301350758242888628",
+   "lat": 43.5846431,
+   "lng": -71.2148422,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -691,6 +709,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Garwoods+Restaurant+%26+Pub+6+North+Main+St+Wolfeboro+NH",
    "maps_cid": "2037829079038643899",
+   "lat": 43.5842735,
+   "lng": -71.213799,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "none",
     "note": "garwoodsrestaurant.com is a parked GoDaddy page, so the website link was removed. A Facebook page from search results could not be confirmed without a login.",
@@ -752,6 +773,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfetrap+Grill+%26+Rawbar+19+Bay+St+Wolfeboro+NH",
    "maps_cid": "18002490826247137908",
+   "lat": 43.588619,
+   "lng": -71.2135928,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
@@ -844,6 +868,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Marker+21+33+Dockside+St+%282nd+and+3rd+floors%29+Wolfeboro+NH",
    "maps_cid": "18045443116769101400",
+   "lat": 43.5843326,
+   "lng": -71.2123767,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -907,6 +934,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Wicked+Loon+27+South+Main+St+Wolfeboro+NH",
    "maps_cid": "2610442375336325580",
+   "lat": 43.5842142,
+   "lng": -71.2124036,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1005,6 +1035,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Downtown+Grill+33+South+Main+St+Wolfeboro+NH",
    "maps_cid": "14997478136973679328",
+   "lat": 43.5844123,
+   "lng": -71.2122027,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1102,6 +1135,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Back+Bay+Boathouse+51+Mill+St+Wolfeboro+NH",
    "maps_cid": "15777240216241237180",
+   "lat": 43.5865097,
+   "lng": -71.2141876,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1197,6 +1233,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Centenario+14+Union+St+Wolfeboro+NH",
    "maps_cid": "12630056975673075300",
+   "lat": 43.5849226,
+   "lng": -71.2107643,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1258,6 +1297,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Boca+Restaurant+%26+Market+50+North+Main+St+Wolfeboro+NH",
    "maps_cid": "10060156146275176513",
+   "lat": 43.5842948,
+   "lng": -71.2154857,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1346,6 +1388,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Burnt+Timber+Brewing+%26+Tavern+96+Lehner+St+Wolfeboro+NH",
    "maps_cid": "2113573430300617005",
+   "lat": 43.5861991,
+   "lng": -71.2079919,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1445,6 +1490,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Morrisseys%27+Porch+%26+Irish+Pub+286+South+Main+St+Wolfeboro+NH",
    "maps_cid": "7268812539662256165",
+   "lat": 43.5792972,
+   "lng": -71.1979875,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1504,6 +1552,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Sand+Trap+at+Kingswood+Golf+Club+24+Kingswood+Rd+Wolfeboro+NH",
    "maps_cid": "11028760631185632817",
+   "lat": 43.575076,
+   "lng": -71.195129,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1597,6 +1648,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Bay+Diner+5+North+Main+St+Wolfeboro+NH",
    "maps_cid": "15861392237913863691",
+   "lat": 43.5844873,
+   "lng": -71.2136214,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads; hours need a login.",
@@ -1691,6 +1745,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Katie%27s+Kitchen+35+Center+St+%28Clark%27s+Plaza%29+Wolfeboro+NH",
    "maps_cid": "13568783339669550368",
+   "lat": 43.5868977,
+   "lng": -71.205564,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
@@ -1777,6 +1834,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Lydia%27s+Cafe+33+North+Main+St+Wolfeboro+NH",
    "maps_cid": "10134071104756455987",
+   "lat": 43.5845645,
+   "lng": -71.2147168,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
@@ -1863,6 +1923,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=North+Main+Caf%C3%A9+15+North+Main+St+Wolfeboro+NH",
    "maps_cid": "16111243565086430748",
+   "lat": 43.5844866,
+   "lng": -71.2140654,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -1949,6 +2012,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Seven+Suns+Cafe+21+Railroad+Ave+Wolfeboro+NH",
    "maps_cid": "3584961173736928810",
+   "lat": 43.5852277,
+   "lng": -71.2127983,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2041,6 +2107,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Harmony+Coffee+House+21+Central+Ave+Wolfeboro+NH",
    "maps_cid": "4212217328277064104",
+   "lat": 43.5852422,
+   "lng": -71.2123416,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2121,6 +2190,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Lucas+Roasting+Company+7+King+St+%28lower+level%29+Wolfeboro+NH",
    "maps_cid": "5948424163165024786",
+   "lat": 43.5892136,
+   "lng": -71.2154271,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "Loads; the host sometimes shows a browser check to automated tools.",
@@ -2219,6 +2291,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bayberry+Juice+Bar+19+South+Main+St+Wolfeboro+NH",
    "maps_cid": "13755207859682500118",
+   "lat": 43.5843895,
+   "lng": -71.2126784,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2282,6 +2357,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Yum+Yum+Shop+16+North+Main+St+Wolfeboro+NH",
    "maps_cid": "10876852987067670527",
+   "lat": 43.5841426,
+   "lng": -71.2140276,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2370,6 +2448,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Baked+by+the+Lake+Bread+Company+83+Center+St+Wolfeboro+NH",
    "maps_cid": "5750199894588970314",
+   "lat": 43.589657,
+   "lng": -71.2052773,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "none",
     "note": "No official website or Facebook page found.",
@@ -2449,6 +2530,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=From+Scratch+Baking+Co.+36+Center+St+Wolfeboro+NH",
    "maps_cid": "16623391787866089249",
+   "lat": 43.5870409,
+   "lng": -71.2068421,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2509,6 +2593,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Bailey%27s+Bubble+5+Railroad+Ave+Wolfeboro+NH",
    "maps_cid": "17527947795776782249",
+   "lat": 43.584753,
+   "lng": -71.2127661,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
@@ -2573,6 +2660,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfeboro+Dockside+Grille+%26+Dairy+Bar+11+Dockside+St+Wolfeboro+NH",
    "maps_cid": "12839040467528013494",
+   "lat": 43.583891,
+   "lng": -71.2130599,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2633,6 +2723,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Seacoast+Pretzel+Company+%28Wolfeboro+shop%29+6+Central+Ave+Wolfeboro+NH",
    "maps_cid": "4521328615514034309",
+   "lat": 43.5850072,
+   "lng": -71.2126463,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2728,6 +2821,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Dunkin%27+23+Center+St+Wolfeboro+NH",
    "maps_cid": "8967057265871842690",
+   "lat": 43.5856455,
+   "lng": -71.2060602,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2819,6 +2915,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Full+Belli+Deli+15+Mill+St+Wolfeboro+NH",
    "maps_cid": "4481010202412487491",
+   "lat": 43.5851804,
+   "lng": -71.2150848,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -2910,6 +3009,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Huck%27s+Hoagies+104+Lehner+St+Wolfeboro+NH",
    "maps_cid": "16080867975857245182",
+   "lat": 43.5862549,
+   "lng": -71.2076808,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3002,6 +3104,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Louis+Pizza+36+Center+St+%28Wolfeboro+Shopping+Center%29+Wolfeboro+NH",
    "maps_cid": "5768022034469510980",
+   "lat": 43.5870482,
+   "lng": -71.2069611,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3089,6 +3194,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Anthony%27s+Old+Style+Pizzeria+35+Center+St+Wolfeboro+NH",
    "maps_cid": "12456109302910730100",
+   "lat": 43.5868952,
+   "lng": -71.2056642,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3172,6 +3280,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfgang%27s+Pizza+Subs+%26+More+45+Center+St+Wolfeboro+NH",
    "maps_cid": "1453804820857512505",
+   "lat": 43.5871048,
+   "lng": -71.2060394,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page loads behind a login prompt.",
@@ -3263,6 +3374,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Sea+Bird+Asian+Cuisine+89+Center+St+Wolfeboro+NH",
    "maps_cid": "4380653371267133494",
+   "lat": 43.5902389,
+   "lng": -71.205225,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "login_wall",
     "note": "Facebook page. Their own website address from Google did not load.",
@@ -3359,6 +3473,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Saka+Japanese+Restaurant+495+Center+St+Wolfeboro+NH",
    "maps_cid": "5766207892885519585",
+   "lat": 43.6092547,
+   "lng": -71.1807059,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3420,6 +3537,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=East+of+Suez+775+South+Main+St+Wolfeboro+NH",
    "maps_cid": "10854091719751162700",
+   "lat": 43.555531,
+   "lng": -71.184239,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3518,6 +3638,9 @@
    "hours_checked": "2026-12-02",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Butternuts+Good+Dishes+12+Railroad+Ave+Wolfeboro+NH",
    "maps_cid": "16491768146833517147",
+   "lat": 43.5849568,
+   "lng": -71.2130637,
+   "lat_lng_source": "google_place",
    "website_check": {
     "status": "ok",
     "note": "",
@@ -3563,6 +3686,9 @@
    "description": "Independent grocery store downtown, with a deli and bakery counter, a meat and seafood counter, and produce.",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Hunter%27s+Shop+%27n+Save+60+South+Main+St+Wolfeboro+NH",
    "maps_cid": "17555146205675475999",
+   "lat": 43.5851628,
+   "lng": -71.211122,
+   "lat_lng_source": "google_place",
    "address": {
     "street": "60 South Main St",
     "city": "Wolfeboro",
@@ -3599,6 +3725,9 @@
    "description": "Grocery store on Center Street with a produce department.",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Harvest+Market+36+Center+St+Wolfeboro+NH",
    "maps_cid": "13935541525625620643",
+   "lat": 43.5864044,
+   "lng": -71.206947,
+   "lat_lng_source": "google_place",
    "address": {
     "street": "36 Center St",
     "city": "Wolfeboro",
@@ -3637,6 +3766,9 @@
    "description": "Thursdays. Outdoors May 14 to October 8, 2026, 11:30 a.m. to 2:30 p.m., at The Nick Recreation Park, 10 Trotting Track Rd (Route 28). Indoors October 15 to December 17, 2026, 2 to 4:30 p.m., at Abenaki Ski Lodge, 390 Pine Hill Rd (Route 109A), with a break for Thanksgiving. See the market calendar for vendors.",
    "maps_url": "https://www.google.com/maps/search/?api=1&query=Abenaki+Ski+Lodge+390+Pine+Hill+Rd+Wolfeboro+NH",
    "maps_cid": "4522705346414784227",
+   "lat": 43.6083934,
+   "lng": -71.1859721,
+   "lat_lng_source": "google_place",
    "address": {
     "street": "Abenaki Ski Lodge, 390 Pine Hill Rd",
     "city": "Wolfeboro",
