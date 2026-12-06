@@ -44,3 +44,14 @@
 .rs-empty{padding:1.4rem;background:#fff;border-radius:14px}
 .rs-fix{font-size:.95rem;color:var(--muted);margin-top:1.6rem}
 .ev-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rs-view{display:inline-flex;flex-wrap:wrap;gap:8px;margin-left:0}
+.rs-map{height:min(70vh,420px);min-height:240px;width:100%;margin:.8rem 0 1rem;border-radius:14px;overflow:hidden;border:1px solid rgba(31,52,41,.1);background:#e7f1f4;z-index:1}
+@media (max-width:360px){.rs-map{min-height:220px;height:240px}}
+.rs-list.is-map-on{display:none}
+.rs-popup{font:inherit;max-width:220px}
+.rs-popup strong{display:block;margin:0 0 .2rem;font-size:1rem;line-height:1.25}
+.rs-popup strong a{color:var(--ink);text-decoration-color:var(--pine);text-underline-offset:.15em}
+.rs-popup .rs-popup-cat{font-size:.8rem;color:var(--muted);margin:0 0 .35rem}
+.rs-popup .rs-popup-gmaps{font-size:.9rem}
+.leaflet-container a{color:var(--lake)}
+.leaflet-container{font-family:inherit}
