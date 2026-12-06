@@ -54,6 +54,16 @@ def maps_href(r):
             raise SystemExit("maps_cid for %s must be a numeric CID string" % r.get("id"))
         return "https://www.google.com/maps?cid=%s" % cid
     return r["maps_url"]
+def geo_attrs(r):
+    """data-lat, data-lng and data-cid for the map, or empty if lat/lng are missing."""
+    lat, lng = r.get("lat"), r.get("lng")
+    if not isinstance(lat, (int, float)) or not isinstance(lng, (int, float)):
+        return ""
+    out = ' data-lat="%.7f" data-lng="%.7f"' % (lat, lng)
+    cid = str(r.get("maps_cid") or "").strip()
+    if cid:
+        out += ' data-cid="%s"' % E(cid)
+    return out
 # --- review links (kept in this file so the Stays build, which fetches only build_restaurants.py, keeps working) ---
 # Data: per place, "reviews": {"google": url, "yelp": url, "tripadvisor": url}. A platform is listed only when the place has a URL
 # for it; a URL goes into the data only after the listing was confirmed (right Wolfeboro NH place, at least one review). Nothing is
@@ -109,9 +119,9 @@ def card_nohours(r):
     a = r["address"]; addr = "%s, %s, %s %s" % (a["street"], a["city"], a["state"], a["zip"])
     cats = "".join('<span class="rs-cat">%s</span>' % E(CAT[c]) for c in r["categories"])
     name = ('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r["name"]))) if site(r) else E(r["name"])
-    parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-nohours="1" data-hours="{}" data-search="%s" style="border-left-color:%s">'
+    parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-nohours="1" data-hours="{}" data-search="%s" style="border-left-color:%s"%s>'
              % (r["id"], " ".join(r["categories"]), r["status"],
-                E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]])]
+                E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]], geo_attrs(r))]
     parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div></div>' % (name, cats))
     parts.append('<p class="rs-note">%s</p>' % E(r["description"]))
     parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(maps_href(r)), E(addr)))
@@ -133,9 +143,9 @@ def card(r):
     reopens_text = dshort(reopens) if re.match(r"^\d{4}-", reopens) else reopens
     status_txt = {"open":"See hours","closed_for_season":"Closed for the season","temporarily_closed":"Temporarily closed","preorder_only":"Pre-order only"}[r["status"]]
     badge_cls = "rs-b-open" if r["status"] == "open" else "rs-b-closed" if "closed" in r["status"] else "rs-b-unknown"
-    parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-hours=\'%s\' data-reopens="%s" data-reopens-text="%s" data-search="%s" style="border-left-color:%s">'
+    parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-hours=\'%s\' data-reopens="%s" data-reopens-text="%s" data-search="%s" style="border-left-color:%s"%s>'
              % (r["id"], " ".join(r["categories"]), r["status"], E(hours_json, quote=False), E(reopens), E(reopens_text),
-                E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]])]
+                E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]], geo_attrs(r))]
     parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div><span class="rs-badge rs-state %s">%s</span></div>'
                  % ((('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r["name"]))) if site(r) else E(r["name"])), cats, badge_cls, E(status_txt)))
     parts.append('<p class="rs-today"></p>')
@@ -169,16 +179,21 @@ main = """  <section class="page-head"><div class="wrap narrow">
     <p class="eyebrow">Wolfeboro, New Hampshire</p>
     <h1>Places to eat in Wolfeboro</h1>
     <p class="sub">Hours last checked %s.</p>
-    <p class="ev-intro">Restaurants, cafes, bakeries and ice cream stops around Wolfeboro, plus the grocery stores and the farmers market, each with a link. Pick a type to narrow the list, or switch on Open now. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
+    <p class="ev-intro">Restaurants, cafes, bakeries and ice cream stops around Wolfeboro, plus the grocery stores and the farmers market, each with a link. Pick a type to narrow the list, switch on Open now, or view them on a map. Hours change with the season here, so we recheck them every week and show the date on each listing.</p>
     <p class="toc">Spot a mistake or a place we missed? <a href="mailto:info@wolfeboroevents.com?subject=Wolfeboro%%20places%%20to%%20eat%%20correction">Email us</a> and we will fix it.</p>
   </div></section>
   <section class="rs-sec"><div class="rs-wrap">
     <div class="rs-tools" hidden>
       <div class="rs-row" role="group" aria-label="Show places by type">%s</div>
-      <div class="rs-row" style="margin-top:8px"><button type="button" class="rs-chip rs-open" id="rs-open" aria-pressed="false">Open now</button></div>
+      <div class="rs-row" style="margin-top:8px"><button type="button" class="rs-chip rs-open" id="rs-open" aria-pressed="false">Open now</button>
+        <span class="rs-view" role="group" aria-label="Show as a list or a map">
+          <button type="button" class="rs-chip" id="rs-view-list" aria-pressed="true">List</button>
+          <button type="button" class="rs-chip" id="rs-view-map" aria-pressed="false">Map</button>
+        </span></div>
       <div class="rs-search"><label class="ev-sr" for="rs-q">Search by name or food</label><input id="rs-q" type="search" placeholder="Search by name or food, like sushi" autocomplete="off"></div>
     </div>
     <p class="rs-meta" id="rs-count" aria-live="polite">%d places</p>
+    <div id="rs-map" class="rs-map" hidden role="region" aria-label="Map of places to eat"></div>
     <ul class="rs-list">%s</ul>
     <p class="rs-empty" id="rs-none" hidden>Nothing matches that. Try another type, or turn off Open now.</p>
     <p class="rs-fix">Listings are not endorsements, and nobody pays to be here. Winter hours can change with weather and holidays, so call ahead if it matters.</p>
