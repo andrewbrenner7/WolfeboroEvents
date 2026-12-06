@@ -257,6 +257,99 @@
    }
   },
   {
+   "id": "the-barn-at-pickering-house",
+   "name": "The Barn at Pickering House",
+   "categories": [
+    "breakfast"
+   ],
+   "phone": "603-569-6948",
+   "website": "https://www.pickeringhousewolfeboro.com/dining",
+   "reservation_url": "https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro",
+   "tags": [
+    "reservations",
+    "brunch"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "tue": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "wed": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "thu": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "fri": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "sat": [
+     [
+      "07:30",
+      "13:00"
+     ]
+    ],
+    "sun": [
+     [
+      "07:30",
+      "13:00"
+     ]
+    ]
+   },
+   "hours_text": "Breakfast Mon to Fri, 7:30 to 10:30 a.m. Weekend brunch Sat and Sun, 7:30 a.m. to 1 p.m. Those hours are from the official dining page. The homepage and Resy currently list different hours, so call or book ahead.",
+   "hours_note": "Open to the public for breakfast in the Barn, not just for inn guests. Reservations are strongly recommended: book on Resy or call. Dinner is next door at Samuel Avery's Tavern.",
+   "hours_confidence": "low",
+   "confidence_note": "Three official-or-booking sources disagree as of 2026-12-06. Dining page (https://www.pickeringhousewolfeboro.com/dining): open to the public Mon-Fri 7:30-10:30 a.m., Sat-Sun 7:30 a.m.-1 p.m., reservations strongly recommended. Homepage (https://www.pickeringhousewolfeboro.com/): Breakfast in The Barn 7:30-10:30 a.m. Mon-Sat and 9 a.m.-1 p.m. Sunday, reservations required. Resy venue Pickering House Wolfeboro (https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro): open to the public daily 8-10 a.m., reservations strongly encouraged, walk-ins welcome. Used the dining page (the page Andrew sent, and it matches an October 2026 note that weekend brunch now runs Sat and Sun 7:30 a.m.-1 p.m.). Confidence is low until the hours are confirmed. No winter closure stated; treated as open year-round for now.",
+   "check_urls": [
+    "https://www.pickeringhousewolfeboro.com/dining",
+    "https://www.pickeringhousewolfeboro.com/",
+    "https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "sources_disagree": true,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-06",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Breakfast+at+Pickering+House+116+South+Main+St+Wolfeboro+NH",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-06"
+   },
+   "address": {
+    "street": "116 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.pickeringhousewolfeboro.com/dining"
+   },
+   "reviews": {}
+  },
+  {
    "id": "o-bistro",
    "name": "O Bistro at the Inn on Main",
    "categories": [
