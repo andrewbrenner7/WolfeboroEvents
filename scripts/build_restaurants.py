@@ -46,6 +46,14 @@ def reservation_link(r):
     if p.scheme != "https" or host not in ("resy.com", "www.resy.com") or not p.path.startswith("/"):
         raise SystemExit("reservation_url for %s must be an https Resy URL" % r.get("id"))
     return '<a href="%s" target="_blank" rel="noopener">Book on Resy</a>' % E(u)
+def maps_href(r):
+    """Confirmed Google place link when maps_cid is set, otherwise the search maps_url."""
+    cid = str(r.get("maps_cid") or "").strip()
+    if cid:
+        if not cid.isdigit():
+            raise SystemExit("maps_cid for %s must be a numeric CID string" % r.get("id"))
+        return "https://www.google.com/maps?cid=%s" % cid
+    return r["maps_url"]
 # --- review links (kept in this file so the Stays build, which fetches only build_restaurants.py, keeps working) ---
 # Data: per place, "reviews": {"google": url, "yelp": url, "tripadvisor": url}. A platform is listed only when the place has a URL
 # for it; a URL goes into the data only after the listing was confirmed (right Wolfeboro NH place, at least one review). Nothing is
@@ -106,7 +114,7 @@ def card_nohours(r):
                 E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]])]
     parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div></div>' % (name, cats))
     parts.append('<p class="rs-note">%s</p>' % E(r["description"]))
-    parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(r["maps_url"]), E(addr)))
+    parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(maps_href(r)), E(addr)))
     links = []
     if r.get("phone"): links.append('<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"])))
     if site(r): links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r.get("website_label") or "Website")))
@@ -132,7 +140,7 @@ def card(r):
                  % ((('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), E(r["name"]))) if site(r) else E(r["name"])), cats, badge_cls, E(status_txt)))
     parts.append('<p class="rs-today"></p>')
     if r.get("season_note"): parts.append('<p class="rs-note"><span class="rs-badge rs-b-season">Seasonal</span> %s</p>' % E(r["season_note"]) if r["seasonal"] else '<p class="rs-note">%s</p>' % E(r["season_note"]))
-    parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(r["maps_url"]), E(addr)))
+    parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(maps_href(r)), E(addr)))
     links = ['<a href="tel:+1%s">Call %s</a>' % (re.sub(r"\D", "", r["phone"]), E(r["phone"]))]
     if site(r):
         lbl = {"official":"Website","facebook":"Facebook page","ordering":"Menu and ordering"}.get(r["website_type"], "Website")
