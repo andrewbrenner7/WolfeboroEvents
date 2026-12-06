@@ -93,8 +93,31 @@ function ensureMap(){
     markers.push(mk);
   });
 }
+// If Leaflet was not in the page head (Stays copies only /assets/ tags), load it from the same CDN.
+function withLeaflet(fn){
+  if(typeof L!=='undefined'){ fn(); return; }
+  withLeaflet._q=withLeaflet._q||[];
+  withLeaflet._q.push(fn);
+  if(withLeaflet._loading) return;
+  withLeaflet._loading=true;
+  var css='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  if(!d.querySelector('link[href="'+css+'"]')){
+    var l=d.createElement('link');
+    l.rel='stylesheet'; l.href=css;
+    l.integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    l.crossOrigin=''; d.head.appendChild(l);
+  }
+  var s=d.createElement('script');
+  s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  s.integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+  s.crossOrigin='';
+  s.onload=function(){ withLeaflet._loading=false; var q=withLeaflet._q.splice(0); q.forEach(function(f){f()}); };
+  s.onerror=function(){ withLeaflet._loading=false; };
+  d.head.appendChild(s);
+}
 function syncMap(){
   if(!mapOn||!mapBox) return;
+  if(typeof L==='undefined'){ withLeaflet(syncMap); return; }
   ensureMap();
   if(!map) return;
   var shown=[];
