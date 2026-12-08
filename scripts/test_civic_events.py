@@ -48,11 +48,11 @@ for e in yt:
     lis = [l for l in cards.get(e["url"], []) if e["title"] in l]
     assert lis, "card missing: %s" % e["id"]
     for li in lis:
-        a = '<a href="%s" target="_blank" rel="noopener">Watch live on YouTube<span class="ev-sr">: %s (opens in a new tab)</span></a>' % (e["youtube_live_url"].replace("&", "&amp;"), e["title"])
+        a = '<a href="%s" target="_blank" rel="noopener">Watch live on WACM<span class="ev-sr">: %s (opens in a new tab)</span></a>' % (e["youtube_live_url"].replace("&", "&amp;"), e["title"])
         assert a in li, "YouTube link markup: %s" % e["id"]
         if e.get("watch_url"):
             assert ">Watch on WACM<" in li
-assert page.count(">Watch live on YouTube<") == len(yt), "YouTube link count"
+assert page.count(">Watch live on WACM<") == len(yt), "YouTube link count"
 assert "youtube.com/playlist" not in page and "Breezeline" not in page
 # the builder refuses anything that is not a watch?v= URL
 import importlib.util
