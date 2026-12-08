@@ -18,7 +18,7 @@ per annual item next_start, next_end, next_text, title_note.
 Civic items (category "civic"): "major": true shows the card in the default view and
 in the calendar feed; without it the card is a routine meeting that stays hidden until the
 Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link; optional youtube_live_url
-(https://www.youtube.com/watch?v= only) adds a "Watch live on YouTube" link.
+(https://www.youtube.com/watch?v= only) adds a "Watch live on WACM" link.
 Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
@@ -773,7 +773,7 @@ def build(cfg, today, stamp):
                 wlinks.append('<a href="%s">%s<span class="ev-sr">: %s, live or recorded</span></a>'
                               % (E(ev["watch_url"]), E(wl), E(title)))
             if ev.get("youtube_live_url"):
-                wlinks.append('<a href="%s" target="_blank" rel="noopener">Watch live on YouTube'
+                wlinks.append('<a href="%s" target="_blank" rel="noopener">Watch live on WACM'
                               '<span class="ev-sr">: %s (opens in a new tab)</span></a>'
                               % (E(ev["youtube_live_url"]), E(title)))
             if wlinks:
