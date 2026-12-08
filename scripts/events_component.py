@@ -51,6 +51,7 @@ GROUPS = [
     ("family", "Family and holidays", ("family", "holiday")),
     ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race")),
     ("town", "Community and seasonal", ("community", "school", "seasonal")),
+    ("classes", "Classes", ("classes",)),
     ("civic", "Town and civic", ("civic",)),
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}
@@ -709,7 +710,8 @@ def build(cfg, today, stamp):
             gurl = google_link(ev, site, today)
         last_month = max(last_month, month_key(last), *(p[0] for p in placements))
         tier = ev.get("tier", 3)
-        routine = ev["category"] == "civic" and not ev.get("major")
+        # Hidden under All until their filter chip is tapped: routine civic meetings and classes.
+        routine = (ev["category"] == "civic" and not ev.get("major")) or ev["category"] == "classes"
         for ym, show_s, show_e, mo in placements:
             # time line
             st = ptime(ev.get("start_time"), ev["id"], "x")
@@ -803,7 +805,7 @@ def build(cfg, today, stamp):
                 ym = next_month(ym)
         # JSON-LD
         entries = [(o[0], o[0], o[1], o[2]) for o in occ][:12] if ev.get("occurrences") else [(s, e, ptime(ev.get("start_time"), ev["id"], "x"), ptime(ev.get("end_time"), ev["id"], "x"))]
-        for a, b, st, et in ([] if routine else entries):
+        for a, b, st, et in ([] if (routine and ev["category"] != "classes") else entries):   # classes are hidden under All but still listed in the structured data
             item = {"@context": "https://schema.org", "@type": "Event", "name": title,
                     "description": plain(ev["summary"]),
                     "startDate": iso_local(a, st, tz) if st else a.isoformat(),
@@ -839,7 +841,7 @@ def build(cfg, today, stamp):
             return (max(show_s, today), 1 if show_s < today else 0, tier, title)
         ordered = sorted(month_rows, key=lambda x: sort_key(x[0]))
         items = [r for _, r, _rt in ordered]
-        n = sum(1 for _, _r, rt in ordered if not rt)   # routine civic cards are hidden by default
+        n = sum(1 for _, _r, rt in ordered if not rt)   # routine civic and classes cards are hidden by default
         label = ABBR[m - 1] + (" %d" % y if prev_year is not None and y != prev_year else "")
         prev_year = y
         chips.append('<li><a class="ev-chip ev-mchip%s" href="#%s" data-m="%s">%s<span class="ev-n">%d</span>'
