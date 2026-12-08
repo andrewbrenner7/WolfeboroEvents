@@ -37,13 +37,24 @@ for e in classes:
     assert lis, "classes card missing on the page: %s" % e["id"]
     for li in lis:
         head = li.split(">")[0]
-        # Classes show under All, like other non-civic categories
-        assert "ev-f-off" not in head and "data-routine" not in head, "classes card hidden in All: %s" % e["id"]
+        # Classes stay hidden under All (like routine town meetings) and show when the Classes chip is tapped
+        assert "ev-f-off" in head and " data-routine" in head, "classes card must be hidden under All: %s" % e["id"]
         assert e["venue"] == "Makers Mill, 23 Bay St" and e["town"] == "Wolfeboro", "place: %s" % e["id"]
         assert "Makers Mill, 23 Bay St, Wolfeboro" in li, "place line: %s" % e["id"]
         assert "against the organizer" in li, "fine print: %s" % e["id"]
     assert e.get("in_feed") is False, "classes must be in_feed false: %s" % e["id"]
     assert e["url"].startswith("https://www.makersmill.org/events/?eid="), "class link: %s" % e["id"]
+
+# Month chip counts leave out the hidden classes, so they match what All shows
+assert "position:relative" in css.split(".ev-mchip{")[1].split("}")[0], "month chip needs position:relative for the 360px fit"
+all_visible = [c for c in cards if "ev-f-off" not in c.split(">")[0]]
+assert not [c for c in all_visible if 'data-cat="classes"' in c.split(">")[0]], "a class is visible under All"
+
+# Each month chip counts exactly the cards that show under All
+for mid, n in re.findall(r'data-m="(m-\d{4}-\d{2})">[^<]*<span class="ev-n">(\d+)</span>', page):
+    sec = re.search(r'<section class="ev-month" id="%s".*?</section>' % mid, page, re.S).group(0)
+    shown = [c for c in re.findall(r'<li class="ev k-[^"]*"[^>]*>', sec) if "ev-f-off" not in c]
+    assert int(n) == len(shown), "month chip count %s is %s but All shows %d" % (mid, n, len(shown))
 
 # Kept out of the subscribed calendar feed
 assert "makers-mill" not in feed, "a Makers Mill class is in calendar.ics"
@@ -52,4 +63,4 @@ assert "Makers Mill" not in feed, "Makers Mill appears in calendar.ics"
 text = json.dumps(classes, ensure_ascii=False)
 assert "\u2014" not in text and "\u2013" not in text, "dash in classes copy"
 assert not re.search(r"\bbest\b", text, re.I), "'best' in classes copy"
-print("ok: %d classes, Classes chip present, classes shown in All, none in calendar.ics, data files identical" % len(classes))
+print("ok: %d classes, Classes chip present, classes hidden under All, none in calendar.ics, data files identical" % len(classes))
