@@ -812,6 +812,26 @@
    "major": true
   },
   {
+   "id": "select-board-special-wolfeboro-2026-12-08",
+   "title": "Select Board Special Meeting",
+   "start": "2026-12-08",
+   "end": "2026-12-08",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St",
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "summary": "Wolfeboro Select Board special meeting. The agenda and any changes are posted by the town.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12082026-463",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12082026-463",
+   "status": "confirmed",
+   "verified_on": "2026-12-07",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "watch_url": "https://wacm-nh.org/"
+  },
+  {
    "id": "budget-committee-wolfeboro-2026-12-08",
    "title": "Budget Committee meeting",
    "start": "2026-12-08",
@@ -869,7 +889,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "youtube_live_url": "https://www.youtube.com/watch?v=sT1fOscJ8ew"
   },
   {
    "id": "select-board-wolfeboro-2026-12-16",
@@ -890,7 +911,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "youtube_live_url": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-17",

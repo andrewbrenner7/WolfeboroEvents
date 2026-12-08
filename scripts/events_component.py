@@ -183,15 +183,22 @@ def iso_local(d, t, tz):
 
 # ---------- validation and normalising ----------
 
+
+def sync_events_sources(data_path, legacy_path):
+    """Keep the legacy copy equal to data/events.json. Never replace data/events.json."""
+    data_path = pathlib.Path(data_path)
+    legacy_path = pathlib.Path(legacy_path)
+    if data_path.exists() and legacy_path.exists():
+        # data/events.json is the source of truth. Do not compare file mtimes:
+        # a git checkout can make the older legacy copy look newer and replace current data.
+        if data_path.read_bytes() != legacy_path.read_bytes():
+            legacy_path.write_bytes(data_path.read_bytes())
+
+
 def load(cfg):
     data_path = ROOT / cfg["data"]
     legacy_path = ROOT / "events" / "events-wolfeboro-v2.json"
-    if data_path.exists() and legacy_path.exists():
-        # Keep data/events.json and events/events-wolfeboro-v2.json in sync (whichever is newer)
-        if legacy_path.stat().st_mtime > data_path.stat().st_mtime + 1:
-            data_path.write_bytes(legacy_path.read_bytes())
-        elif data_path.read_bytes() != legacy_path.read_bytes():
-            legacy_path.write_bytes(data_path.read_bytes())
+    sync_events_sources(data_path, legacy_path)
     data = json.loads(data_path.read_text(encoding="utf-8"))
     region = data.get("region", "")
     rd = REGION_DEFAULTS.get(region, {})
