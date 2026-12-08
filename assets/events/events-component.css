@@ -69,6 +69,7 @@ html{scroll-behavior:auto;scroll-padding-top:calc(var(--ev-top) + var(--ev-bar) 
 .k-outdoors{--cat:#1A567E;--catbg:#E3EFF8}
 .k-town{--cat:#5E4A12;--catbg:#F5EED8}
 .k-civic{--cat:#2B3F6B;--catbg:#E8EDF7}
+.k-classes{--cat:#8A3D12;--catbg:#FBEDE3}
 @media (max-width:640px){
 .ev-annual{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px}
 .ev-annual li,.ev-annual .ev-more{display:block;flex:0 0 78%;scroll-snap-align:start}

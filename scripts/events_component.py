@@ -51,6 +51,7 @@ GROUPS = [
     ("family", "Family and holidays", ("family", "holiday")),
     ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race")),
     ("town", "Community and seasonal", ("community", "school", "seasonal")),
+    ("classes", "Classes", ("classes",)),
     ("civic", "Town and civic", ("civic",)),
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}
