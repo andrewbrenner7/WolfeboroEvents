@@ -594,6 +594,24 @@ def next_month(ym):
     return (y + 1, 1) if m == 12 else (y, m + 1)
 
 
+def latest_checked_date(data):
+    """Newest checked date for the home header.
+
+    Uses the later of the top-level last_checked and any event verified_on,
+    so the header cannot lag behind a card that was rechecked later.
+    """
+    dates = []
+    if data.get("last_checked"):
+        dates.append(dt.date.fromisoformat(str(data["last_checked"])))
+    for ev in data.get("events") or []:
+        v = ev.get("verified_on")
+        if v:
+            dates.append(dt.date.fromisoformat(str(v)))
+    if not dates:
+        raise DataError("no last_checked or verified_on date to show in the header")
+    return max(dates)
+
+
 def build(cfg, today, stamp):
     data, site = load(cfg)
     tz = tzinfo(site["timezone"])
@@ -603,7 +621,6 @@ def build(cfg, today, stamp):
     for old in cal_dir.glob("*.ics"):
         old.unlink()
     town_label = cfg["town_label"]
-    checked = dt.date.fromisoformat(str(data["last_checked"]))
 
     # ----- Plan ahead -----
     # STANDING RULE from Andrew (2026-10-25): Plan ahead is ordered by each event's next occurrence from the build date (posted date if still ahead, else the typical date phrase, rolled to next year after its end date).
@@ -741,7 +758,7 @@ def build(cfg, today, stamp):
                 fine.append('<a href="%s">%s</a>.' % (E(u), E(name)))
             if ev.get("verified_on"):
                 vd = dt.date.fromisoformat(str(ev["verified_on"]))
-                fine.append("Date checked %s with the organizer. Plans change, so check their page before you go." % mon_d(vd))
+                fine.append("Date checked %s against the organizer's page. Plans change, so check their page before you go." % mon_d(vd))
             if fine:
                 inner.append('<p class="ev-fine">%s</p>' % " ".join(fine))
             summ = "Add to calendar" if status != "canceled" else "Details"
@@ -860,7 +877,8 @@ def build(cfg, today, stamp):
 
     component = "<!-- %s -->\n%s\n%s\n" % (VERSION, plan_html, coming_html)
     tpl = (ROOT / cfg["template"]).read_text(encoding="utf-8")
-    updated = "Updated %s %d. Dates checked with organizers on %s." % (MONTHS[checked.month - 1], checked.year, mon_d(checked))
+    header_checked = latest_checked_date(data)
+    updated = "Updated %s %d. Dates checked against the organizer's page on %s." % (MONTHS[header_checked.month - 1], header_checked.year, mon_d(header_checked))
     jsonld = json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
     preload, banner_css, banner, lead = home_banner()
     out = (tpl.replace("{{BANNER_PRELOAD}}", preload)
