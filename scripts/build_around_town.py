@@ -3,11 +3,14 @@
 
 Around Town holds the things people who live here look for: every town board meeting,
 Makers Mill classes (adults and kids), library programs, rec and sports info, the
-transfer station and senior info, recent WACM meeting recordings and town links.
+transfer station and senior info, past meetings (recordings, agendas and minutes for the
+current month and the 12 before it, from data/past-meetings.json merged with past civic
+entries in data/events.json) and town links. Past cards have no calendar links and are in no .ics file.
 
 Dated entries come from data/events.json (the only source of truth): every entry whose
 category is in the config's around_town_categories (civic, classes, library, rec).
-Undated parts (info blocks, recordings, links, board chips) come from data/around-town.json.
+Undated parts (info blocks, links, board chips) come from data/around-town.json; the past
+meetings archive comes from data/past-meetings.json.
 
 Runs from scripts/events_component.py right after the Events page (so netlify.toml does
 not need a new step), or on its own: python3 scripts/build_around_town.py
@@ -186,11 +189,6 @@ def section(sid, title, intro, body, alt=False):
             % (" at-alt" if alt else "", sid, sid, sid, E(title), ('<p class="ev-sub">%s</p>' % E(intro)) if intro else "", body))
 
 
-def recording_name(t):
-    t = re.sub(r"^\d{1,2} [A-Z][a-z]+ \d{4} ", "", t)
-    return t.replace("Wolfeboro ", "", 1)
-
-
 def town_feed(ec, data, today, civic):
     stamp = ec.latest_checked_date(data).strftime("%Y%m%dT000000Z")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wolfeboro Events//%s town meetings feed//EN" % DOMAIN,
@@ -242,6 +240,172 @@ def town_feed(ec, data, today, civic):
     return text, ids
 
 
+PAST_BOARD_CHIPS = [
+    ("select-board", "Select Board", ("select-board",)),
+    ("planning-zoning", "Planning and Zoning", ("planning-board", "zba")),
+    ("budget", "Budget Committee", ("budget-committee",)),
+    ("school-board", "School Board", ("gwrsd",)),
+    ("police", "Police Commission", ("police-commission",)),
+]
+PAST_NAMES = dict(BOARD_NAMES, **{"cip-committee": "CIP Committee", "town-deliberative": "Town",
+                                  "economic-development": "Economic Development Committee", "zba": "Zoning Board",
+                                  "gwrsd": "School Board", "wolfeboro-waters": "Wolfeboro Waters Committee",
+                                  "trustees-of-trust-funds": "Trustees of the Trust Funds"})
+URL_HOSTS = ("https://www.youtube.com/watch?v=", "https://www.wolfeboronh.us/", "https://wolfeboropubliclibrary.org/",
+             "https://resources.finalsite.net/", "https://www.gwrsd.org/")
+
+
+def meeting_type(text, sub_type=None):
+    """Merge-key meeting type from a title (events.json title, WACM title or agenda title)."""
+    t = (text or "").lower()
+    if sub_type:
+        return sub_type
+    for key, words in (("deliberative", ("deliberative",)), ("hearing", ("hearing",)),
+                       ("dredge-fill", ("dredge",)), ("subcommittee", ("branch out", "sub committee", "subcommittee")),
+                       ("finance-committee", ("finance committee",)), ("budget-review", ("budget review",)),
+                       ("work-session", ("work session",)), ("joint", (" joint", " and heritage", " and select board")),
+                       ("special", ("special",))):
+        if any(w in t for w in words):
+            return key
+    return "regular"
+
+
+def past_title(board, mtype, raw=""):
+    """Plain meeting name, not the YouTube title."""
+    name = PAST_NAMES.get(board, "Town")
+    low = (raw or "").lower()
+    if board == "town-deliberative" or (board == "town" and mtype == "deliberative"):
+        return "Town Deliberative Session"
+    if board == "gwrsd":
+        return {"deliberative": "School District Deliberative Session", "finance-committee": "School District finance committee meeting"}.get(mtype, "School Board meeting")
+    if mtype == "subcommittee":
+        return "Branch Out Wolfeboro subcommittee meeting" if "branch out" in low else name + " subcommittee meeting"
+    if mtype == "joint":
+        if "heritage" in low and board == "planning-board":
+            return "Planning Board and Heritage Commission meeting"
+        if "police" in low:
+            return "Police Commission and Select Board joint meeting"
+        return name + " joint meeting"
+    if mtype == "work-session" and "libby" in low:
+        return "Select Board and Libby Trustees work session"
+    return name + {"regular": " meeting", "special": " special meeting", "work-session": " work session",
+                   "hearing": " public hearing", "budget-review": " budget review meeting", "dredge-fill": " dredge and fill meeting",
+                   "deliberative": " deliberative session", "finance-committee": " finance committee meeting"}[mtype]
+
+
+def split_meetings(ec, civic_all, today):
+    """Split confirmed civic entries by build date: (upcoming, past). Past means every date is before today."""
+    upcoming, past = [], []
+    for e in civic_all:
+        if e.get("status", "confirmed") != "confirmed":
+            continue
+        (upcoming if dates_ahead(ec, e, today) else past).append(e)
+    return upcoming, past
+
+
+def past_cutoff(today):
+    """First day of the same month a year back (Dec 2026 builds go back to Dec 1, 2025)."""
+    return dt.date(today.year - 1, today.month, 1)
+
+
+def past_cards(ec, past_events, pm, today):
+    """Merge past events.json civic entries with the archive into one record per meeting.
+
+    Key: board + date + meeting type. An events.json entry with no exact key match merges with
+    the only archive row for that board and date, if there is exactly one, so a title wording
+    difference never makes two cards. Returns (records, stats).
+    """
+    cutoff = past_cutoff(today)
+    rows = []
+    for a in pm.get("archive", []):
+        mt = meeting_type(a.get("title"), a.get("sub_type"))
+        rows.append({"board": a["board"], "date": a["date"], "type": mt, "title": past_title(a["board"], mt, a.get("title")),
+                     "recording_url": a.get("recording_url"), "agenda_url": a.get("agenda_url"), "minutes_url": a.get("minutes_url"),
+                     "from": "archive"})
+    for a in pm.get("agenda_only", []):
+        mt = meeting_type(a.get("agenda_title"))
+        rows.append({"board": a["board"], "date": a["date"], "type": mt, "title": past_title(a["board"], mt, a.get("agenda_title")),
+                     "recording_url": None, "agenda_url": a.get("agenda_url"), "minutes_url": a.get("minutes_url"), "from": "agenda"})
+    rows = [r for r in rows if cutoff.isoformat() <= r["date"] < today.isoformat()]
+    merged = 0
+    for e in past_events:
+        last = max([o[0] for o in ec.occurrences(e)] or [dt.date.fromisoformat(str(e["end"]))])
+        if last < cutoff:
+            continue
+        b, d, mt = e["board"], last.isoformat(), meeting_type(e["title"])
+        hit = [r for r in rows if (r["board"], r["date"], r["type"]) == (b, d, mt) and not r.get("event")]
+        if not hit:
+            same = [r for r in rows if (r["board"], r["date"]) == (b, d) and not r.get("event")]
+            hit = same if len(same) == 1 else []
+        rec = {"youtube_live_url": e.get("youtube_live_url"), "url": e["url"], "time": e.get("time"), "start_time": e.get("start_time"),
+               "venue": e.get("venue"), "id": e["id"]}
+        if hit:
+            r = hit[0]
+            merged += 1
+            r["event"] = rec
+            # Keep the live stream's video id as the recording link.
+            if rec["youtube_live_url"]:
+                r["recording_url"] = rec["youtube_live_url"]
+            if not r.get("agenda_url") and "AgendaCenter" in rec["url"]:
+                r["agenda_url"] = rec["url"]
+        else:
+            rows.append({"board": b, "date": d, "type": mt, "title": past_title(b, mt, e["title"]) if b != "town" else ec.clean_title(e["title"]),
+                         "recording_url": rec["youtube_live_url"], "agenda_url": rec["url"] if "AgendaCenter" in rec["url"] else None,
+                         "minutes_url": None, "official_url": None if "AgendaCenter" in rec["url"] else rec["url"], "from": "events", "event": rec})
+    for r in rows:
+        if r["board"] == "gwrsd":   # GWRSD cards: recording only
+            r["agenda_url"] = r["minutes_url"] = None
+        if r["minutes_url"] and not r["agenda_url"]:
+            pass
+    rows = [r for r in rows if r.get("recording_url") or r.get("agenda_url") or r.get("minutes_url") or r.get("official_url")]
+    rows.sort(key=lambda r: (r["date"], (r.get("event") or {}).get("start_time") or "", r["title"]), reverse=True)
+    return rows, {"merged": merged}
+
+
+def past_key(r):
+    return (r["board"], r["date"], r["type"])
+
+
+def past_meetings_html(ec, rows, pm):
+    chip_of = {b: k for k, _l, bs in PAST_BOARD_CHIPS for b in bs}
+    counts = {"all": len(rows)}
+    lis, cur, out = [], None, []
+    for r in rows:
+        d = dt.date.fromisoformat(r["date"])
+        chip = chip_of.get(r["board"], "other")
+        counts[chip] = counts.get(chip, 0) + 1
+        ev = r.get("event") or {}
+        bits = [x for x in ((E(ev["time"]) if ev.get("time") else ""), E(ev.get("venue") or "")) if x]
+        links = []
+        if r.get("recording_url"):
+            links.append('<a href="%s" target="_blank" rel="noopener">Watch the recording<span class="ev-sr">: %s, %s (opens in a new tab)</span></a>'
+                         % (E(r["recording_url"]), E(r["title"]), ec.mon_d(d)))
+        if r.get("agenda_url"):
+            links.append('<a href="%s">Agenda<span class="ev-sr">: %s, %s</span></a>' % (E(r["agenda_url"]), E(r["title"]), ec.mon_d(d)))
+        if r.get("minutes_url"):
+            links.append('<a href="%s">Minutes<span class="ev-sr">: %s, %s</span></a>' % (E(r["minutes_url"]), E(r["title"]), ec.mon_d(d)))
+        ym = (d.year, d.month)
+        if ym != cur:
+            if cur:
+                out.append("</ul></div>")
+            out.append('<div class="at-month"><h3 class="ev-month-h">%s %d</h3><ul class="ev-list">' % (ec.MONTHS[d.month - 1], d.year))
+            cur = ym
+        out.append('<li class="ev k-civic ev-past" data-key="%s" data-chips="%s"><div class="ev-date"><time datetime="%s"><span class="ev-mo">%s</span>'
+                   '<span class="ev-d">%d</span><span class="ev-wd">%s</span></time></div><div class="ev-body"><h4>%s</h4>%s'
+                   '<div class="ev-tags"><span class="ev-cat">Town and civic</span></div>%s</div></li>'
+                   % (E("|".join(past_key(r))), chip, d.isoformat(), ec.ABBR[d.month - 1], d.day, ec.WD[d.weekday()], (('<a href="%s">%s</a>' % (E(r["official_url"]), E(r["title"]))) if r.get("official_url") else E(r["title"])),
+                      ('<p class="ev-meta">%s</p>' % " · ".join(bits)) if bits else "", ('<p class="ev-watch">%s</p>' % "".join(links)) if links else ""))
+    if cur:
+        out.append("</ul></div>")
+    body = (chip_bar("past", "Show past meetings by board", [("all", "All boards")] + [(k, l) for k, l, _b in PAST_BOARD_CHIPS] + [("other", "Other boards")], counts)
+            + ("".join(out) if rows else '<p class="ev-empty">No past meetings to show yet.</p>')
+            + '<p class="at-feed">Older meetings are on <a href="%s" target="_blank" rel="noopener">WACM&#x27;s YouTube channel<span class="ev-sr"> (opens in a new tab)</span></a>.</p>'
+            % E(pm.get("channel", "https://www.youtube.com/@WACM-Wolfeboro")))
+    return section("past-meetings", "Past meetings",
+                   "Missed one? WACM records most town meetings. Recordings, agendas and minutes for the last 12 months are here. Older ones are on WACM's YouTube channel.",
+                   body), counts
+
+
 def build(cfg, today, stamp, ec=None):
     ec = ec or _load_ec()
     data, site = ec.load(cfg)
@@ -258,6 +422,19 @@ def build(cfg, today, stamp, ec=None):
     upcoming = [e for e in entries if dates_ahead(ec, e, today) and e.get("status", "confirmed") == "confirmed"]
     by = lambda cat: [e for e in upcoming if e["category"] == cat]
     civic, classes, library, rec = by("civic"), by("classes"), by("library"), by("rec")
+    _up, past_civic = split_meetings(ec, [e for e in entries if e["category"] == "civic"], today)
+    pm_path = ROOT / "data" / "past-meetings.json"
+    pm = json.loads(pm_path.read_text(encoding="utf-8")) if pm_path.is_file() else {}
+    past_rows, past_stats = past_cards(ec, past_civic, pm, today)
+    keys = [past_key(r) for r in past_rows]
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    if dup:
+        raise ec.DataError("two past meeting cards share board, date and type: %s" % dup)
+    for r in past_rows:
+        for f in ("recording_url", "agenda_url", "minutes_url", "official_url"):
+            if r.get(f) and not r[f].startswith(URL_HOSTS):
+                raise ec.DataError("past meeting %s %s: unexpected %s %s" % (r["board"], r["date"], f, r[f]))
+    past_html, past_counts = past_meetings_html(ec, past_rows, pm)
 
     # ----- Town meetings -----
     board_chips = at["board_chips"]
@@ -306,21 +483,6 @@ def build(cfg, today, stamp, ec=None):
     lib_items = [card(c, ev, [ev.get("audience") or ""], ['<span class="ev-cat">%s</span>' % ("Kids" if ev.get("audience") == "kids" else "Library")]) for ev in library]
     lib_body = month_lists(ec, lib_items, "No library programs posted right now.") + '<div class="at-infos">%s</div>' % sec_blocks("library")
 
-    # ----- Recordings -----
-    recs = sorted(at["recordings"], key=lambda r: r["meeting_date"], reverse=True)[:10]
-    rl = []
-    for r in recs:
-        d = dt.date.fromisoformat(r["meeting_date"])
-        links = ['<a href="%s" target="_blank" rel="noopener">Watch the recording<span class="ev-sr">: %s (opens in a new tab)</span></a>'
-                 % (E(r["watch_url"]), E(recording_name(r["title"])))]
-        if r.get("agenda_url"):
-            links.append('<a href="%s">Agenda</a>' % E(r["agenda_url"]))
-        if r.get("minutes_url"):
-            links.append('<a href="%s">Minutes</a>' % E(r["minutes_url"]))
-        rl.append('<li><time datetime="%s">%s</time> <span class="at-rec-name">%s</span><span class="at-rec-links">%s</span></li>'
-                  % (d.isoformat(), ec.mon_d(d), E(recording_name(r["title"])), "".join(links)))
-    rec_list = '<ul class="at-recs">%s</ul>' % "".join(rl)
-
     # ----- Useful links -----
     ul = "".join('<li><a href="%s">%s</a></li>' % (E(l["url"]), E(l["label"])) for l in at["useful_links"])
     useful_body = '<ul class="at-links">%s</ul><div class="at-infos">%s</div>' % (ul, sec_blocks("useful"))
@@ -366,10 +528,10 @@ def build(cfg, today, stamp, ec=None):
     secs = [
         section("this-week", "This week", "The next 7 days of meetings, classes and programs.", week_body),
         section("town-meetings", "Town meetings", "Every Wolfeboro board and committee meeting we know of, with the agenda link. WACM streams many of them live.", meet_body, True),
-        section("classes", "Classes", "Hands-on classes at Makers Mill, for adults and for kids and teens.", class_body),
-        section("rec", "Rec and sports", "Skiing, skating and rec programs around town.", rec_body, True),
-        section("library", "Library and programs", "Talks, storytimes and book clubs at Wolfeboro Public Library.", lib_body),
-        section("recordings", "Recent meeting recordings", "Missed a meeting? WACM records most of them. Here are the latest, with the agenda for each.", rec_list, True),
+        past_html,
+        section("classes", "Classes", "Hands-on classes at Makers Mill, for adults and for kids and teens.", class_body, True),
+        section("rec", "Rec and sports", "Skiing, skating and rec programs around town.", rec_body),
+        section("library", "Library and programs", "Talks, storytimes and book clubs at Wolfeboro Public Library.", lib_body, True),
         section("town-links", "Useful town links", "", useful_body),
     ]
     checked = ec.latest_checked_date({"last_checked": at["verified_on"], "events": entries})
@@ -392,9 +554,12 @@ def build(cfg, today, stamp, ec=None):
     dest.write_text(out, encoding="utf-8")
     feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic"])
     (ROOT / "town-meetings.ics").write_bytes(feed.encode("utf-8"))
-    print("around town: wrote around-town/index.html (%d meetings %s, %d classes %s, %d library, %d rec, %d info blocks, %d recordings, %d links, %d this week)"
-          % (len(civic), json.dumps(meet_counts), len(classes), json.dumps(class_counts), len(library), len(rec), len(blocks), len(recs),
+    print("around town: wrote around-town/index.html (%d meetings %s, %d classes %s, %d library, %d rec, %d info blocks, %d links, %d this week)"
+          % (len(civic), json.dumps(meet_counts), len(classes), json.dumps(class_counts), len(library), len(rec), len(blocks),
              len(at["useful_links"]), len(wk)))
+    print("around town: %d past meeting cards %s, %d merged with events.json, %d recording, %d agenda, %d minutes links"
+          % (len(past_rows), json.dumps(past_counts), past_stats["merged"], sum(1 for r in past_rows if r.get("recording_url")),
+             sum(1 for r in past_rows if r.get("agenda_url")), sum(1 for r in past_rows if r.get("minutes_url"))))
     print("around town: wrote town-meetings.ics (%d meetings, %d VEVENTs)" % (len(feed_ids), feed.count("BEGIN:VEVENT")))
 
 
