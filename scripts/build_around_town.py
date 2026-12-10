@@ -78,6 +78,35 @@ def dates_ahead(ec, ev, today):
     return [(s, ec.ptime(ev.get("start_time"), ev["id"], "x"), ec.ptime(ev.get("end_time"), ev["id"], "x"))]
 
 
+def build_now(today):
+    """Build time in America/New_York (naive). EVENTS_NOW (YYYY-MM-DDTHH:MM) wins; with only
+    EVENTS_TODAY set it is the start of that day, so tests and faked dates stay deterministic."""
+    if os.environ.get("EVENTS_NOW"):
+        return dt.datetime.fromisoformat(os.environ["EVENTS_NOW"])
+    if os.environ.get("EVENTS_TODAY"):
+        return dt.datetime.combine(today, dt.time(0, 0))
+    now = dt.datetime.now(dt.timezone.utc).astimezone(_tz()).replace(tzinfo=None)
+    return now if now.date() == today else dt.datetime.combine(today, dt.time(0, 0))
+
+
+def _tz():
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(TZNAME)
+    except Exception:  # pragma: no cover
+        return dt.timezone(dt.timedelta(hours=-5))
+
+
+def started(ev, now):
+    """Past rule for meetings: a single-day civic entry dated today counts as past once its
+    start time (ET) has passed at build time. Without a start time it stays upcoming until the
+    next day's build."""
+    if ev.get("occurrences") or str(ev["start"]) != now.date().isoformat() or str(ev["end"]) != str(ev["start"]):
+        return False
+    st = ev.get("start_time")
+    return bool(st) and st <= now.strftime("%H:%M")
+
+
 def card(c, ev, chips, tags, show_summary=True):
     """One card in the shared events component markup (assets/events/events-component.css)."""
     ec, today, base = c.ec, c.today, c.base
@@ -293,13 +322,15 @@ def past_title(board, mtype, raw=""):
                    "deliberative": " deliberative session", "finance-committee": " finance committee meeting"}[mtype]
 
 
-def split_meetings(ec, civic_all, today):
-    """Split confirmed civic entries by build date: (upcoming, past). Past means every date is before today."""
+def split_meetings(ec, civic_all, today, now=None):
+    """Split confirmed civic entries by build time: (upcoming, past). Past means every date is
+    before today, or the meeting is today and its start time has passed (see started())."""
+    now = now or dt.datetime.combine(today, dt.time(0, 0))
     upcoming, past = [], []
     for e in civic_all:
         if e.get("status", "confirmed") != "confirmed":
             continue
-        (upcoming if dates_ahead(ec, e, today) else past).append(e)
+        (upcoming if dates_ahead(ec, e, today) and not started(e, now) else past).append(e)
     return upcoming, past
 
 
@@ -308,7 +339,7 @@ def past_cutoff(today):
     return dt.date(today.year - 1, today.month, 1)
 
 
-def past_cards(ec, past_events, pm, today):
+def past_cards(ec, past_events, pm, today, now=None):
     """Merge past events.json civic entries with the archive into one record per meeting.
 
     Key: board + date + meeting type. An events.json entry with no exact key match merges with
@@ -316,17 +347,23 @@ def past_cards(ec, past_events, pm, today):
     difference never makes two cards. Returns (records, stats).
     """
     cutoff = past_cutoff(today)
+    now = now or dt.datetime.combine(today, dt.time(0, 0))
     rows = []
     for a in pm.get("archive", []):
         mt = meeting_type(a.get("title"), a.get("sub_type"))
         rows.append({"board": a["board"], "date": a["date"], "type": mt, "title": past_title(a["board"], mt, a.get("title")),
                      "recording_url": a.get("recording_url"), "agenda_url": a.get("agenda_url"), "minutes_url": a.get("minutes_url"),
-                     "from": "archive"})
+                     "from": "archive", "time": a.get("time"), "start_time": a.get("start_time"), "venue": a.get("venue")})
     for a in pm.get("agenda_only", []):
         mt = meeting_type(a.get("agenda_title"))
         rows.append({"board": a["board"], "date": a["date"], "type": mt, "title": past_title(a["board"], mt, a.get("agenda_title")),
-                     "recording_url": None, "agenda_url": a.get("agenda_url"), "minutes_url": a.get("minutes_url"), "from": "agenda"})
-    rows = [r for r in rows if cutoff.isoformat() <= r["date"] < today.isoformat()]
+                     "recording_url": None, "agenda_url": a.get("agenda_url"), "minutes_url": a.get("minutes_url"), "from": "agenda",
+                     "time": a.get("time"), "start_time": a.get("start_time"), "venue": a.get("venue")})
+    def is_past(r):
+        if r["date"] < today.isoformat():
+            return True
+        return r["date"] == today.isoformat() and bool(r.get("start_time")) and r["start_time"] <= now.strftime("%H:%M")
+    rows = [r for r in rows if cutoff.isoformat() <= r["date"] and is_past(r)]
     merged = 0
     for e in past_events:
         last = max([o[0] for o in ec.occurrences(e)] or [dt.date.fromisoformat(str(e["end"]))])
@@ -343,6 +380,9 @@ def past_cards(ec, past_events, pm, today):
             r = hit[0]
             merged += 1
             r["event"] = rec
+            for f in ("time", "venue"):
+                if rec.get(f):
+                    r[f] = rec[f]
             # Keep the live stream's video id as the recording link.
             if rec["youtube_live_url"]:
                 r["recording_url"] = rec["youtube_live_url"]
@@ -366,7 +406,7 @@ def past_key(r):
     return (r["board"], r["date"], r["type"])
 
 
-def past_meetings_html(ec, rows, pm):
+def past_meetings_html(ec, rows, pm, now=None):
     chip_of = {b: k for k, _l, bs in PAST_BOARD_CHIPS for b in bs}
     counts = {"all": len(rows)}
     lis, cur, out = [], None, []
@@ -375,7 +415,8 @@ def past_meetings_html(ec, rows, pm):
         chip = chip_of.get(r["board"], "other")
         counts[chip] = counts.get(chip, 0) + 1
         ev = r.get("event") or {}
-        bits = [x for x in ((E(ev["time"]) if ev.get("time") else ""), E(ev.get("venue") or "")) if x]
+        tm, vn = ev.get("time") or r.get("time"), ev.get("venue") or r.get("venue")
+        bits = [x for x in ((E(tm) if tm else ""), E(vn or "")) if x]
         links = []
         if r.get("recording_url"):
             links.append('<a href="%s" target="_blank" rel="noopener">Watch the recording<span class="ev-sr">: %s, %s (opens in a new tab)</span></a>'
@@ -401,6 +442,7 @@ def past_meetings_html(ec, rows, pm):
             + ("".join(out) if rows else '<p class="ev-empty">No past meetings to show yet.</p>')
             + '<p class="at-feed">Older meetings are on <a href="%s" target="_blank" rel="noopener">WACM&#x27;s YouTube channel<span class="ev-sr"> (opens in a new tab)</span></a>.</p>'
             % E(pm.get("channel", "https://www.youtube.com/@WACM-Wolfeboro")))
+    body = ('<div hidden data-built-at="%s"></div>' % now.strftime("%Y-%m-%dT%H:%M")) + body if now else body
     return section("past-meetings", "Past meetings",
                    "Missed one? WACM records most town meetings. Recordings, agendas and minutes for the last 12 months are here. Older ones are on WACM's YouTube channel.",
                    body), counts
@@ -419,13 +461,15 @@ def build(cfg, today, stamp, ec=None):
 
     entries = [e for e in data.get("events", []) if e["category"] in cats]
     # Confirmed dates only: tentative and canceled entries stay in the data but are left off this page.
-    upcoming = [e for e in entries if dates_ahead(ec, e, today) and e.get("status", "confirmed") == "confirmed"]
+    now = build_now(today)
+    upcoming = [e for e in entries if dates_ahead(ec, e, today) and e.get("status", "confirmed") == "confirmed"
+                and not (e["category"] == "civic" and started(e, now))]
     by = lambda cat: [e for e in upcoming if e["category"] == cat]
     civic, classes, library, rec = by("civic"), by("classes"), by("library"), by("rec")
-    _up, past_civic = split_meetings(ec, [e for e in entries if e["category"] == "civic"], today)
+    _up, past_civic = split_meetings(ec, [e for e in entries if e["category"] == "civic"], today, now)
     pm_path = ROOT / "data" / "past-meetings.json"
     pm = json.loads(pm_path.read_text(encoding="utf-8")) if pm_path.is_file() else {}
-    past_rows, past_stats = past_cards(ec, past_civic, pm, today)
+    past_rows, past_stats = past_cards(ec, past_civic, pm, today, now)
     keys = [past_key(r) for r in past_rows]
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:
@@ -434,7 +478,7 @@ def build(cfg, today, stamp, ec=None):
         for f in ("recording_url", "agenda_url", "minutes_url", "official_url"):
             if r.get(f) and not r[f].startswith(URL_HOSTS):
                 raise ec.DataError("past meeting %s %s: unexpected %s %s" % (r["board"], r["date"], f, r[f]))
-    past_html, past_counts = past_meetings_html(ec, past_rows, pm)
+    past_html, past_counts = past_meetings_html(ec, past_rows, pm, now)
 
     # ----- Town meetings -----
     board_chips = at["board_chips"]
@@ -552,7 +596,7 @@ def build(cfg, today, stamp, ec=None):
     dest = ROOT / "around-town" / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
-    feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic"])
+    feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic" and not started(e, now)])
     (ROOT / "town-meetings.ics").write_bytes(feed.encode("utf-8"))
     print("around town: wrote around-town/index.html (%d meetings %s, %d classes %s, %d library, %d rec, %d info blocks, %d links, %d this week)"
           % (len(civic), json.dumps(meet_counts), len(classes), json.dumps(class_counts), len(library), len(rec), len(blocks),

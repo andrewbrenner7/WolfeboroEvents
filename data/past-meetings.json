@@ -1,5 +1,5 @@
 {
- "_comment": "Past meetings archive for the Around Town Past meetings section (built by scripts/build_around_town.py). archive: WACM recordings matched to Agenda Center agendas and minutes. agenda_only: boards WACM does not record (Conservation, Heritage, Energy, Wolfeboro Waters, Trustees of Trust Funds). The page shows the current month and the 12 months before it; older rows stay here. Never rendered: source_url, agenda_title, classification, video_id.",
+ "_comment": "Past meetings archive for the Around Town Past meetings section (built by scripts/build_around_town.py). archive: WACM recordings matched to Agenda Center agendas and minutes. agenda_only: boards WACM does not record (Conservation, Heritage, Energy, Wolfeboro Waters, Trustees of Trust Funds). The page shows the current month and the 12 months before it; older rows stay here. Never rendered: source_url, agenda_title, classification, video_id. Optional per row: time, start_time (HH:MM, ET) and venue; a row dated today joins the section once its start time has passed.",
  "channel": "https://www.youtube.com/@WACM-Wolfeboro",
  "verified_on": "2026-12-09",
  "archive": [
@@ -1747,7 +1747,10 @@
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-464",
    "minutes_url": null,
    "agenda_title": "Special Meeting",
-   "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro",
+   "time": "5 p.m.",
+   "start_time": "17:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St"
   }
  ],
  "agenda_only": [
@@ -2109,7 +2112,10 @@
    "agenda_title": "Heritage Commission Meeting",
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-466",
    "minutes_url": null,
-   "classification": "regular meeting, no recording on channel"
+   "classification": "regular meeting, no recording on channel",
+   "time": "4 p.m.",
+   "start_time": "16:00",
+   "venue": "Beaver Room, Wolfeboro Public Library"
   },
   {
    "board": "trustees-of-trust-funds",
@@ -2238,6 +2244,17 @@
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_11172026-468",
    "minutes_url": null,
    "classification": "regular meeting, no recording on channel"
+  },
+  {
+   "board": "police-commission",
+   "date": "2026-12-09",
+   "agenda_title": "Police Commission Meeting",
+   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465",
+   "minutes_url": null,
+   "classification": "regular meeting, no recording on channel",
+   "time": "4 p.m.",
+   "start_time": "16:00",
+   "venue": "Training Room, Public Safety Building"
   }
  ]
 }
