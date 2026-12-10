@@ -18,7 +18,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import events_component as ec  # noqa: E402
 import build_calendar_feed as feedmod  # noqa: E402
 
-TODAY = dt.date.fromisoformat(os.environ.get("EVENTS_TODAY") or dt.date.today().isoformat())
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
+TODAY = testlib.today()
 cfg = json.loads((ROOT / "scripts" / "events_component_config.json").read_text(encoding="utf-8"))[0]
 CATS = set(cfg["around_town_categories"])
 assert CATS == {"civic", "classes", "library", "rec"}, CATS
@@ -26,6 +29,8 @@ data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
 at = json.loads((ROOT / "data" / "around-town.json").read_text(encoding="utf-8"))
 events_page = (ROOT / "index.html").read_text(encoding="utf-8")
 page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+_m = __import__("re").search(r'data-built-at="([^"]+)"', page)
+NOW = dt.datetime.fromisoformat(_m.group(1)) if _m else dt.datetime.combine(TODAY, dt.time(0, 0))
 cal = (ROOT / "calendar.ics").read_bytes()
 town = (ROOT / "town-meetings.ics").read_bytes().decode("utf-8")
 town_u = town.replace("\r\n ", "")
@@ -41,6 +46,7 @@ ev = [e for e in data["events"] if e["category"] in CATS]
 live = [e for e in ev if upcoming(e) and e.get("status", "confirmed") == "confirmed"]
 by = lambda c: [e for e in live if e["category"] == c]
 civic, classes, library, rec = by("civic"), by("classes"), by("library"), by("rec")
+civic = [e for e in civic if not testlib.has_started(e)]
 major = [e for e in civic if e.get("major")]
 
 
@@ -63,7 +69,7 @@ assert '<a href="/around-town/" aria-current="page">Around Town</a>' in page, "A
 assert '<a href="/around-town/">Around Town</a>' in events_page, "Around Town in the Events nav"
 nav = re.search(r'<nav class="nav-links" aria-label="Site">(.*?)</nav>', events_page).group(1)
 labels = re.findall(r">([^<]+)</a>", nav)
-assert labels.index("Around Town") == labels.index("Events") + 1, labels
+assert labels.index("Around Town") == labels.index("Outdoors") + 1, labels
 assert "<h1>Around Town</h1>" in page
 assert '<link rel="canonical" href="https://wolfeboroevents.com/around-town/" />' in page
 assert "https://wolfeboroevents.com/around-town/" in (ROOT / "sitemap.xml").read_text()
@@ -105,7 +111,8 @@ for e in data["events"]:
 # ---- Events page: no Classes or Town and civic chips, Around Town link instead
 assert 'data-f="classes"' not in events_page and ">Classes</button>" not in events_page, "Classes chip still on Events"
 assert 'data-f="civic"' not in events_page and ">Town and civic</button>" not in events_page, "Town and civic chip still on Events"
-assert '<a href="/around-town/">Town meetings, classes and more are on Around Town</a>' in events_page
+if 'class="ev-filters' in events_page:  # no filter row in the between-seasons state
+    assert '<a href="/around-town/">Town meetings, classes and more are on Around Town</a>' in events_page
 ev_cards = re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', events_page, re.S)
 for e in ev:
     shown = [c for c in ev_cards if ('href="%s"' % html.escape(e["url"])) in c and html.escape(e["title"]) in c]
@@ -154,10 +161,10 @@ assert "/around-town/" in town_u or not uids
 
 # ---- past meetings: placeholder container, split by build date, never in any feed
 import build_around_town as bat  # noqa: E402
-up, past = bat.split_meetings(ec, [e for e in data["events"] if e["category"] == "civic"], TODAY)
+up, past = bat.split_meetings(ec, [e for e in data["events"] if e["category"] == "civic"], TODAY, NOW)
 assert sorted(e["id"] for e in up) == sorted(e["id"] for e in civic), "upcoming split"
 for e in past:
-    assert str(e["end"]) < TODAY.isoformat()
+    assert str(e["end"]) < TODAY.isoformat() or testlib.has_started(e)
     assert ("UID:%s@" % e["id"]) not in town_u, "past meeting in town-meetings.ics: %s" % e["id"]
     assert ("UID:%s@" % e["id"]).encode() not in cal, "past meeting in calendar.ics: %s" % e["id"]
 assert re.search(r'<section class="ev-sec at-sec[^"]*" id="past-meetings"', page), "Past meetings section"

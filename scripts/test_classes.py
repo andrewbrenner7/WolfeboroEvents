@@ -12,6 +12,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import events_component as ec  # noqa: E402
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 at_page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
@@ -19,7 +22,7 @@ feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\n ", "")
 data_path = ROOT / "data" / "events.json"
 legacy_path = ROOT / "events" / "events-wolfeboro-v2.json"
 data = json.loads(data_path.read_text(encoding="utf-8"))
-today = os.environ.get("EVENTS_TODAY", "2026-12-09")
+today = testlib.today().isoformat()
 
 # data/events.json is the source of truth; the builder keeps the legacy copy identical to it.
 assert data_path.read_bytes() == legacy_path.read_bytes(), "data/events.json and events/events-wolfeboro-v2.json differ"

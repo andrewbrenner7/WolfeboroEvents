@@ -7,13 +7,16 @@ import json
 import os
 import pathlib
 import re
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 at_page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
 feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\n ", "")
 data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
-today = os.environ.get("EVENTS_TODAY", "2026-12-09")
+today = testlib.today().isoformat()
 civic = [e for e in data["events"] if e["category"] == "civic"]
 major = [e for e in civic if e.get("major")]
 routine = [e for e in civic if not e.get("major")]
@@ -34,19 +37,20 @@ for e in civic:
                 assert "ev-f-off" not in head and " data-routine" not in head, "major civic card must show in All: %s" % e["id"]
     else:
         assert not on_events, "routine meeting is on the Events page: %s" % e["id"]
-    if live(e):
+    if live(e) and not testlib.has_started(e):
         assert e["id"] in at_cards, "civic card missing on Around Town: %s" % e["id"]
         assert ('href="%s"' % e["url"].replace("&", "&amp;")) in at_cards[e["id"]], "official link: %s" % e["id"]
 
 # Events: no Town and civic chip, link to Around Town instead
 assert 'data-f="civic"' not in page and ">Town and civic</button>" not in page, "Town and civic chip is still on Events"
 assert 'data-f-go="civic"' not in page
-assert "Town meetings, classes and more are on Around Town" in page
+if 'class="ev-filters' in page:  # no filter row in the between-seasons state
+    assert "Town meetings, classes and more are on Around Town" in page
 
 # Watch on WACM links: only where the data says so, always the same URL
 watch = [e for e in civic if e.get("watch_url")]
 assert watch and all(e["watch_url"] == "https://wacm-nh.org/" for e in watch)
-assert at_page.count(">Watch on WACM<") == len([e for e in watch if live(e)]), "Watch on WACM link count"
+assert at_page.count(">Watch on WACM<") == len([e for e in watch if live(e) and not testlib.has_started(e)]), "Watch on WACM link count"
 
 # YouTube live links: exact watch?v= URLs only, new tab, labelled with the title
 YT = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}")
@@ -55,9 +59,11 @@ for e in yt:
     assert e["category"] == "civic" and YT.fullmatch(e["youtube_live_url"]), "bad youtube_live_url: %s" % e["id"]
     if not live(e):
         continue
+    if not e.get("major") and testlib.has_started(e):
+        continue
     a = '<a href="%s" target="_blank" rel="noopener">Watch live on WACM<span class="ev-sr">: %s (opens in a new tab)</span></a>' % (e["youtube_live_url"], e["title"])
     assert a in at_cards[e["id"]], "YouTube link markup: %s" % e["id"]
-assert at_page.count(">Watch live on WACM<") == len([e for e in yt if live(e)]), "YouTube link count"
+assert at_page.count(">Watch live on WACM<") == len([e for e in yt if live(e) and (e.get("major") or not testlib.has_started(e))]), "YouTube link count"
 assert "youtube.com/playlist" not in at_page and "Breezeline" not in at_page and "Breezeline" not in page
 for bad in ("https://youtu.be/prYklgEVQfQ", "http://www.youtube.com/watch?v=prYklgEVQfQ", "https://www.youtube.com/playlist?list=x"):
     assert not YT.fullmatch(bad)
