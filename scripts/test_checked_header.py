@@ -36,6 +36,7 @@ assert "We check the dates against the organizer's page." in page
 assert "We check these dates against the organizer's page, but plans change, so check their link before you go." in page
 
 # card fine print uses the same phrase
-assert "against the organizer's page. Plans change, so check their page before you go." in page
+# (cards only exist while some event is still upcoming)
+assert 'class="ev k-' not in page or "against the organizer's page. Plans change, so check their page before you go." in page
 
 print("ok: header checked date %s (last_checked %s, newest verified_on %s)" % (newest.isoformat(), top, max(per)))
