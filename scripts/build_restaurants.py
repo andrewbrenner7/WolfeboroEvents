@@ -46,6 +46,19 @@ def reservation_link(r):
     if p.scheme != "https" or host not in ("resy.com", "www.resy.com") or not p.path.startswith("/"):
         raise SystemExit("reservation_url for %s must be an https Resy URL" % r.get("id"))
     return '<a href="%s" target="_blank" rel="noopener">Book on Resy</a>' % E(u)
+
+def menu_link(r):
+    """Optional direct link to the place's menu. Renders as Menu right after Website and before Book on Resy.
+    Absent when the place has no menu_url (not found, grocery, or the card's Website link is already the menu)."""
+    u = (r.get("menu_url") or "").strip()
+    if not u:
+        return ""
+    p = urlparse(u)
+    if p.scheme != "https" or not p.netloc:
+        raise SystemExit("menu_url for %s must be an https URL" % r.get("id"))
+    assert not any(b in u for b in BANNED), "banned domain for %s" % r["id"]
+    return '<a href="%s" target="_blank" rel="noopener">Menu</a>' % E(u)
+
 def maps_href(r):
     """Confirmed Google place link when maps_cid is set, otherwise the search maps_url."""
     cid = str(r.get("maps_cid") or "").strip()
@@ -155,6 +168,8 @@ def card(r):
     if site(r):
         lbl = {"official":"Website","facebook":"Facebook page","ordering":"Menu and ordering"}.get(r["website_type"], "Website")
         links.append('<a href="%s" target="_blank" rel="noopener">%s</a>' % (E(site(r)), lbl))
+    if menu_link(r):
+        links.append(menu_link(r))
     if reservation_link(r):
         links.append(reservation_link(r))
     parts.append('<p class="rs-contact">%s</p>' % "".join(links))
