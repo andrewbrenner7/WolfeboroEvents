@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = sorted(p.name for p in (ROOT / "scripts").glob("test_*.py"))
 FAKE_DATES = ["2026-12-01", "2026-12-09", "2026-12-31", "2027-01-01", "2027-03-15", "2027-07-15"]
 BUILD = [
-    ["events_component.py"], ["build_calendar_feed.py"], ["build_outdoors.py"], ["build_restaurants.py"],
+    ["events_component.py"], ["build_calendar_feed.py"], ["build_outdoors.py"], ["build_restaurants.py"], ["site_nav.py"],  # so nav checks see the shared nav
 ]
 
 
