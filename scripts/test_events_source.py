@@ -10,6 +10,9 @@ import os
 import pathlib
 import tempfile
 import time
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("ec", ROOT / "scripts" / "events_component.py")
@@ -52,12 +55,14 @@ with tempfile.TemporaryDirectory() as tmp:
 
 # Events page plus Around Town (meetings, classes, library, rec live there).
 page = (ROOT / "index.html").read_text(encoding="utf-8") + (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
-today = os.environ.get("EVENTS_TODAY", "2026-12-08")
+today = testlib.today().isoformat()
 at_cats = {"civic", "classes", "library", "rec"}
 missing = []
 for ev in data["events"]:
     if ev["category"] in at_cats and ev.get("status", "confirmed") != "confirmed":
         continue   # Around Town lists confirmed dates only
+    if testlib.has_started(ev):
+        continue
     occ = ev.get("occurrences") or []
     if occ:
         upcoming = [o for o in occ if str((o.get("date") if isinstance(o, dict) else o) or "") >= today]

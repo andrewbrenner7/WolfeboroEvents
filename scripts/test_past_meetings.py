@@ -18,8 +18,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import events_component as ec  # noqa: E402
 import build_around_town as bat  # noqa: E402
 
-TODAY = dt.date.fromisoformat(os.environ.get("EVENTS_TODAY") or dt.date.today().isoformat())
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
+TODAY = testlib.today()
 page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+_m = __import__("re").search(r'data-built-at="([^"]+)"', page)
+NOW = dt.datetime.fromisoformat(_m.group(1)) if _m else dt.datetime.combine(TODAY, dt.time(0, 0))
 data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
 pm = json.loads((ROOT / "data" / "past-meetings.json").read_text(encoding="utf-8"))
 sec = re.search(r'<section class="ev-sec at-sec[^"]*" id="past-meetings".*?</section>', page, re.S)
@@ -33,13 +38,13 @@ assert len(keys) == len(set(keys)), "two past cards share a key: %s" % sorted({k
 
 # expected records, recomputed from the data
 civic = [e for e in data["events"] if e["category"] == "civic"]
-_up, past_ev = bat.split_meetings(ec, civic, TODAY)
-rows, stats = bat.past_cards(ec, past_ev, pm, TODAY)
+_up, past_ev = bat.split_meetings(ec, civic, TODAY, NOW)
+rows, stats = bat.past_cards(ec, past_ev, pm, TODAY, NOW)
 assert sorted(keys) == sorted("|".join(bat.past_key(r)) for r in rows), "past cards differ from the data"
 cutoff = bat.past_cutoff(TODAY)
 for k in keys:
     d = k.split("|")[1]
-    assert cutoff.isoformat() <= d < TODAY.isoformat(), "past card outside the window: %s" % k
+    assert cutoff.isoformat() <= d <= TODAY.isoformat() and (d < TODAY.isoformat() or NOW.date() == TODAY), "past card outside the window: %s" % k
 
 # an events.json meeting never makes a second card when the archive has that board and date
 for e in past_ev:
