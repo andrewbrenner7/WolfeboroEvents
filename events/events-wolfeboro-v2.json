@@ -751,7 +751,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
-   "major": true
+   "major": true,
+   "board": "town"
   },
   {
    "id": "town-budget-public-hearing-wolfeboro-2027-01-04",
@@ -771,7 +772,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "major": true,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "budget-committee"
   },
   {
    "id": "gwrsd-deliberative-session-2027-01-30",
@@ -790,7 +792,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Governor Wentworth Regional School District",
-   "major": true
+   "major": true,
+   "board": "gwrsd"
   },
   {
    "id": "town-deliberative-session-wolfeboro-2027-02-02",
@@ -809,7 +812,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
-   "major": true
+   "major": true,
+   "board": "town"
   },
   {
    "id": "select-board-special-wolfeboro-2026-12-08",
@@ -829,7 +833,8 @@
    "verified_on": "2026-12-07",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "select-board"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-08",
@@ -849,7 +854,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "budget-committee"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-14",
@@ -869,7 +875,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "budget-committee"
   },
   {
    "id": "planning-board-hearing-wolfeboro-2026-12-15",
@@ -890,7 +897,8 @@
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
-   "youtube_live_url": "https://www.youtube.com/watch?v=sT1fOscJ8ew"
+   "youtube_live_url": "https://www.youtube.com/watch?v=sT1fOscJ8ew",
+   "board": "planning-board"
   },
   {
    "id": "select-board-wolfeboro-2026-12-16",
@@ -912,7 +920,8 @@
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
-   "youtube_live_url": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo"
+   "youtube_live_url": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo",
+   "board": "select-board"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-17",
@@ -932,7 +941,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "budget-committee"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-28",
@@ -952,7 +962,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "budget-committee"
   },
   {
    "id": "gwrsd-school-board-2027-01-04",
@@ -972,7 +983,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Governor Wentworth Regional School District",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "gwrsd"
   },
   {
    "id": "planning-board-wolfeboro-2027-01-05",
@@ -993,7 +1005,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "planning-board"
   },
   {
    "id": "select-board-wolfeboro-2027-01-06",
@@ -1014,7 +1027,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "select-board"
   },
   {
    "id": "select-board-wolfeboro-2027-01-20",
@@ -1035,7 +1049,8 @@
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
-   "watch_url": "https://wacm-nh.org/"
+   "watch_url": "https://wacm-nh.org/",
+   "board": "select-board"
   },
   {
    "id": "select-board-work-session-wolfeboro-2026-12-09",
@@ -1057,7 +1072,8 @@
    "watch_url": "https://wacm-nh.org/",
    "watch_channel": "984",
    "watch_stream": "9002",
-   "youtube_live_url": "https://www.youtube.com/watch?v=prYklgEVQfQ"
+   "youtube_live_url": "https://www.youtube.com/watch?v=prYklgEVQfQ",
+   "board": "select-board"
   },
   {
    "id": "makers-mill-decorative-furniture-painting-2026-12-12",
@@ -1078,7 +1094,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-leather-pouch-with-charm-2026-12-12",
@@ -1099,7 +1116,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-diy-workshop-carpentry-2026-12-15",
@@ -1120,7 +1138,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-womens-workshop-carpentry-2026-12-16",
@@ -1141,7 +1160,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-layered-sterling-pendants-2026-12-19",
@@ -1162,7 +1182,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-drawing-foundations-2027-01-06",
@@ -1195,7 +1216,8 @@
      "start_time": "19:00",
      "end_time": "20:30"
     }
-   ]
+   ],
+   "audience": "adults"
   },
   {
    "id": "makers-mill-introduction-to-printmaking-2027-01-10",
@@ -1216,7 +1238,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-sewing-101-2027-01-10",
@@ -1237,7 +1260,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-womens-workshop-plumbing-2027-01-13",
@@ -1258,7 +1282,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-creative-strength-training-2027-01-17",
@@ -1291,7 +1316,8 @@
      "start_time": "10:00",
      "end_time": "12:00"
     }
-   ]
+   ],
+   "audience": "adults"
   },
   {
    "id": "makers-mill-trade-workshop-welding-102-2027-01-19",
@@ -1312,7 +1338,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-trade-workshop-plumbing-101-2027-01-20",
@@ -1333,7 +1360,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-trade-workshop-carpentry-102-2027-01-21",
@@ -1354,7 +1382,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "all-ages"
   },
   {
    "id": "makers-mill-kinusaiga-2027-01-24",
@@ -1375,7 +1404,8 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
-   "in_feed": false
+   "in_feed": false,
+   "audience": "adults"
   },
   {
    "id": "makers-mill-fine-art-foundations-2027-02-07",
@@ -1408,7 +1438,8 @@
      "start_time": "10:00",
      "end_time": "12:00"
     }
-   ]
+   ],
+   "audience": "adults"
   },
   {
    "id": "makers-mill-alcohol-inks-2027-02-11",
@@ -1429,7 +1460,1096 @@
    "status": "confirmed",
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
+   "in_feed": false,
+   "audience": "all-ages"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "energy-committee-wolfeboro-2026-12-11",
+   "board": "energy-committee",
+   "title": "Energy Committee meeting",
+   "start": "2026-12-11",
+   "end": "2026-12-11",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Beaver Room, Wolfeboro Public Library",
+   "summary": "Wolfeboro Energy Committee meeting. The agenda is on the town's Agenda Center.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12112026-462",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12112026-462",
+   "also_source": "https://www.wolfeboronh.us/Calendar.aspx?EID=1190"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "econ-dev-special-events-committee-wolfeboro-2026-12-14",
+   "board": "economic-development",
+   "title": "EDC Special Events Committee meeting (Last Night Wolfeboro)",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Annex Conference Room, 84 South Main St",
+   "summary": "Economic Development Committee's Special Events Committee meeting about Last Night Wolfeboro. Details are on the town calendar.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1193",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1193"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library Board of Trustees",
+   "in_feed": false,
+   "id": "library-trustees-wolfeboro-2026-12-14",
+   "board": "library-trustees",
+   "title": "Library Board of Trustees meeting",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "time": "3:30 to 4:30 p.m.",
+   "start_time": "15:30",
+   "end_time": "16:30",
+   "venue": "Bradley Room, Wolfeboro Public Library",
+   "summary": "Wolfeboro Public Library Board of Trustees meeting. Agendas and minutes are on the library's meetings page.",
+   "url": "https://wolfeboropubliclibrary.org/library-board-of-trustees/library-meetings/",
+   "source_url": "https://wolfeboropubliclibrary.org/library-board-of-trustees/",
+   "also_source": "https://wolfeborolibrary.assabetinteractive.com/calendar/wpl-board-of-trustees-12/"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "zba-wolfeboro-2026-12-14",
+   "board": "zba",
+   "title": "Zoning Board of Adjustment meeting",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "time": "6 p.m.",
+   "start_time": "18:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St",
+   "summary": "Wolfeboro Zoning Board of Adjustment meeting. The agenda is on the town's Agenda Center.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-473",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-473",
+   "also_source": "https://www.wolfeboronh.us/Calendar.aspx?EID=1314",
+   "watch_url": "https://wacm-nh.org/",
+   "youtube_live_url": "https://www.youtube.com/watch?v=G2Gg4aqLoMQ"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "conservation-commission-wolfeboro-2026-12-14",
+   "board": "conservation-commission",
+   "title": "Conservation Commission meeting",
+   "start": "2026-12-14",
+   "end": "2026-12-14",
+   "time": "6 p.m.",
+   "start_time": "18:00",
+   "venue": "Beaver Meeting Room, Wolfeboro Public Library",
+   "summary": "Wolfeboro Conservation Commission meeting. Check the town calendar for the agenda when it's posted.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=802",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=802"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "edc-wolfeboro-2026-12-15",
+   "board": "economic-development",
+   "title": "Economic Development Committee meeting",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "8 to 9:30 a.m.",
+   "start_time": "08:00",
+   "end_time": "09:30",
+   "venue": "Great Hall, Wolfeboro Town Hall",
+   "summary": "Wolfeboro Economic Development Committee meeting. Details are on the town calendar.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=628",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=628"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library Board of Trustees",
+   "in_feed": false,
+   "id": "library-policy-committee-wolfeboro-2026-12-15",
+   "board": "library-trustees",
+   "title": "Library Policy and Procedures Committee meeting",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "11 a.m.",
+   "start_time": "11:00",
+   "venue": "Bradley Room, Wolfeboro Public Library",
+   "summary": "A committee of the Library Board of Trustees. Agendas are on the library's meetings page.",
+   "url": "https://wolfeboropubliclibrary.org/library-board-of-trustees/library-meetings/",
+   "source_url": "https://wolfeboropubliclibrary.org/library-board-of-trustees/"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "trustees-trust-funds-wolfeboro-2026-12-15",
+   "board": "trustees-of-trust-funds",
+   "title": "Trustees of the Trust Funds meeting",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Back Annex, Wolfeboro Town Hall",
+   "summary": "Trustees of the Trust Funds meeting. The agenda is on the town's Agenda Center.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-470",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-470",
+   "also_source": "https://www.wolfeboronh.us/Calendar.aspx?EID=1313"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "wolfeboro-waters-committee-2026-12-15",
+   "board": "wolfeboro-waters",
+   "title": "Wolfeboro Waters Committee meeting",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Pop Whalen Conference Room",
+   "summary": "Wolfeboro Waters Committee meeting. Details are on the town calendar.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1194",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1194"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "police-commission-wolfeboro-2027-01-14",
+   "board": "police-commission",
+   "title": "Police Commission meeting",
+   "start": "2027-01-14",
+   "end": "2027-01-14",
+   "time": "6 p.m.",
+   "start_time": "18:00",
+   "summary": "Wolfeboro Police Commission monthly meeting. The date comes from the Dec 9 agenda; check the Agenda Center for the January agenda.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "supervisors-checklist-wolfeboro-2027-01-19",
+   "board": "supervisors-of-checklist",
+   "title": "Supervisors of the Checklist in session",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "time": "7 to 8 p.m.",
+   "start_time": "19:00",
+   "end_time": "20:00",
+   "venue": "Town Hall Annex Room, 84 South Main St",
+   "summary": "The Supervisors of the Checklist are in session. Voter information is on the town's Voting and Elections page.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1160",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1160",
+   "related_links": [
+    {
+     "label": "Voting and Elections",
+     "url": "https://www.wolfeboronh.us/333/Voting-Elections"
+    }
+   ]
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "trustees-trust-funds-wolfeboro-2027-01-19",
+   "board": "trustees-of-trust-funds",
+   "title": "Trustees of the Trust Funds meeting",
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "time": "1 p.m.",
+   "start_time": "13:00",
+   "venue": "Back Annex, Wolfeboro Town Hall",
+   "summary": "Trustees of the Trust Funds meeting, as listed on the Dec 15 agenda.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-470",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-470"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "select-board-wolfeboro-2027-02-03",
+   "board": "select-board",
+   "title": "Select Board meeting",
+   "start": "2027-02-03",
+   "end": "2027-02-03",
+   "time": "6 to 9 p.m.",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St",
+   "summary": "Wolfeboro Select Board meeting. The agenda and any changes are on the town calendar page.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1165",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1165",
+   "watch_url": "https://wacm-nh.org/"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "select-board-wolfeboro-2027-02-17",
+   "board": "select-board",
+   "title": "Select Board meeting",
+   "start": "2027-02-17",
+   "end": "2027-02-17",
+   "time": "6 to 9 p.m.",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St",
+   "summary": "Wolfeboro Select Board meeting. The agenda and any changes are on the town calendar page.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1177",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1177",
+   "watch_url": "https://wacm-nh.org/"
+  },
+  {
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "id": "supervisors-checklist-wolfeboro-2027-02-27",
+   "board": "supervisors-of-checklist",
+   "title": "Supervisors of the Checklist in session",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "time": "10 to 11 a.m.",
+   "start_time": "10:00",
+   "end_time": "11:00",
+   "venue": "Town Hall Annex Conference Room, 84 South Main St",
+   "summary": "The Supervisors of the Checklist are in session. Voter information is on the town's Voting and Elections page.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1161",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1161",
+   "related_links": [
+    {
+     "label": "Voting and Elections",
+     "url": "https://www.wolfeboronh.us/333/Voting-Elections"
+    }
+   ]
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-sourdough-beginners-2027-01-09",
+   "audience": "all-ages",
+   "title": "Sourdough for Beginners",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "time": "10 to 11:30 a.m.",
+   "start_time": "10:00",
+   "end_time": "11:30",
+   "summary": "A beginner sourdough workshop, starter troubles included. Adults 18 and up and youth 8 and up. Registration $50, members and youth $45.",
+   "url": "https://www.makersmill.org/events/?eid=14664",
+   "source_url": "https://www.makersmill.org/events/?eid=14664"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-intro-watercolors-2027-01-10",
+   "audience": "all-ages",
+   "title": "Intro to Watercolors",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "time": "2 to 3:30 p.m.",
+   "start_time": "14:00",
+   "end_time": "15:30",
+   "summary": "Try liquid watercolors, pans, pencils, crayons and brush pens. Adults and youth 12 and up. Registration $45, members and youth $40, plus a $25 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14661",
+   "source_url": "https://www.makersmill.org/events/?eid=14661"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-paint-to-music-2027-01-11",
+   "audience": "all-ages",
+   "title": "Turn it Up: Paint to Music, Beginners Welcome",
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "time": "5 to 7 p.m.",
+   "start_time": "17:00",
+   "end_time": "19:00",
+   "summary": "A relaxed painting class set to music, starting with some color basics. Adults 18 and up and youth 12 and up. Registration $50, members $45.",
+   "url": "https://www.makersmill.org/events/?eid=14558",
+   "source_url": "https://www.makersmill.org/events/?eid=14558"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-intro-electronics-2027-01-23",
+   "audience": "all-ages",
+   "title": "Introduction to Electronics",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "time": "9 a.m. to noon",
+   "start_time": "09:00",
+   "end_time": "12:00",
+   "summary": "Basic electronics skills to get you started. Adults and youth 12 and up. Registration $30, members $27.",
+   "url": "https://www.makersmill.org/events/?eid=14668",
+   "source_url": "https://www.makersmill.org/events/?eid=14668"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-discover-electronics-1-2027-01-23",
+   "audience": "all-ages",
+   "title": "Discover Electronics 1",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "time": "9 a.m. to noon",
+   "start_time": "09:00",
+   "end_time": "12:00",
+   "summary": "Learn how electricity works and how to control it, starting with lighting a bulb. No experience needed. Adults and youth 15 and up. Registration $40, members and youth $36.",
+   "url": "https://www.makersmill.org/events/?eid=14662",
+   "source_url": "https://www.makersmill.org/events/?eid=14662"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-blacksmithing-102-2027-01-25",
+   "audience": "all-ages",
+   "title": "Blacksmithing 102: Punches & Drifts (2-Part Class)",
+   "start": "2027-01-25",
+   "end": "2027-01-26",
+   "time": "Jan 25 and 26, 5:30 to 7:30 p.m.",
+   "start_time": "17:30",
+   "end_time": "19:30",
+   "occurrences": [
+    {
+     "date": "2027-01-25",
+     "start_time": "17:30",
+     "end_time": "19:30"
+    },
+    {
+     "date": "2027-01-26",
+     "start_time": "17:30",
+     "end_time": "19:30"
+    }
+   ],
+   "summary": "Make two punches and a drift at the forge over two evenings. Adults and youth 15 and up. Registration $100, members $90.",
+   "url": "https://www.makersmill.org/events/?eid=14663",
+   "source_url": "https://www.makersmill.org/events/?eid=14663"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-sewing-101-2027-02-21",
+   "audience": "all-ages",
+   "title": "Sewing 101",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "time": "1 to 4 p.m.",
+   "start_time": "13:00",
+   "end_time": "16:00",
+   "summary": "A beginner sewing class: learn the machine and rotary cutter, make seams and hems, and go home with a grocery bag. Registration $50, members and youth $45.",
+   "url": "https://www.makersmill.org/events/?eid=14524",
+   "source_url": "https://www.makersmill.org/events/?eid=14524"
+  },
+  {
+   "id": "makers-mill-stem-for-kids-wobbly-robot-2026-12-19",
+   "title": "S.T.E.M. for Kids: Wobbly Robot",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "time": "1 to 4 p.m.",
+   "start_time": "13:00",
+   "end_time": "16:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A hands-on S.T.E.M. class where kids build a wobbly robot. Youth ages 8 to 14. Registration $60, plus a $15 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14627",
+   "source_url": "https://www.makersmill.org/events/?eid=14627",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "audience": "kids",
    "in_feed": false
+  },
+  {
+   "id": "makers-mill-youth-winter-vacation-kinusaiga-2026-12-28",
+   "title": "Winter Vacation Class for Youth: Kinusaiga, The Art of No-Sew Quilting",
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "time": "10:30 a.m. to 1 p.m.",
+   "start_time": "10:30",
+   "end_time": "13:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A school vacation class for kids to learn the Japanese art of kinusaiga and make a fabric picture with no sewing. Youth ages 8 and up. Registration $40, plus a $10 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14634",
+   "source_url": "https://www.makersmill.org/events/?eid=14634",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "id": "makers-mill-youth-winter-vacation-painting-animals-2026-12-29",
+   "title": "Winter Vacation Class for Youth: Painting Animals",
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "time": "10:30 a.m. to 1 p.m.",
+   "start_time": "10:30",
+   "end_time": "13:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A school vacation class for kids to paint a pet or animal on canvas. Youth ages 8 and up. Registration $40, plus a $10 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14635",
+   "source_url": "https://www.makersmill.org/events/?eid=14635",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "id": "makers-mill-youth-winter-vacation-leather-wallet-2026-12-30",
+   "title": "Winter Vacation Class for Youth: Leather Envelope Wallet",
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "time": "10:30 a.m. to 1 p.m.",
+   "start_time": "10:30",
+   "end_time": "13:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A school vacation class for kids to make a leather envelope wallet and learn to cut, punch, burnish and hand-stitch leather. Youth ages 8 and up. Registration $40, plus a $10 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14636",
+   "source_url": "https://www.makersmill.org/events/?eid=14636",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "id": "makers-mill-metalshop-youth-homeschoolers-2027-01-06",
+   "title": "Metalshop for Youth Homeschoolers, 4-Part Class",
+   "start": "2027-01-06",
+   "end": "2027-01-27",
+   "time": "Wednesdays Jan 6, 13, 20 and 27, 1:30 to 3 p.m.",
+   "start_time": "13:30",
+   "end_time": "15:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A four-week metalshop series for homeschooled youth ages 8 to 14, making a metal mail holder. Registration $150, plus a $10 materials fee. Registration closes 2 days before the first class.",
+   "url": "https://www.makersmill.org/events/?eid=14644",
+   "source_url": "https://www.makersmill.org/events/?eid=14644",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "occurrences": [
+    {
+     "date": "2027-01-06",
+     "start_time": "13:30",
+     "end_time": "15:00"
+    },
+    {
+     "date": "2027-01-13",
+     "start_time": "13:30",
+     "end_time": "15:00"
+    },
+    {
+     "date": "2027-01-20",
+     "start_time": "13:30",
+     "end_time": "15:00"
+    },
+    {
+     "date": "2027-01-27",
+     "start_time": "13:30",
+     "end_time": "15:00"
+    }
+   ],
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "id": "makers-mill-industrial-arts-youth-after-school-2027-01-08",
+   "title": "Industrial Arts for Youth After School, 4-Part Class",
+   "start": "2027-01-08",
+   "end": "2027-01-29",
+   "time": "Fridays Jan 8, 15, 22 and 29, 4 to 5:30 p.m.",
+   "start_time": "16:00",
+   "end_time": "17:30",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A four-week after-school series for youth ages 8 to 14 on woodshop and machine shop tools, making a metal mail holder. Registration $150, plus a $10 materials fee. Registration closes 2 days before the first class.",
+   "url": "https://www.makersmill.org/events/?eid=14645",
+   "source_url": "https://www.makersmill.org/events/?eid=14645",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "occurrences": [
+    {
+     "date": "2027-01-08",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-15",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-22",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-29",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    }
+   ],
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "id": "makers-mill-stem-for-kids-gearbox-car-2027-01-09",
+   "title": "S.T.E.M. for Kids: Gearbox Car",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "time": "1 to 4 p.m.",
+   "start_time": "13:00",
+   "end_time": "16:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A hands-on S.T.E.M. class where kids build a gearbox car. Youth ages 8 to 14. Registration $60, plus a $15 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14646",
+   "source_url": "https://www.makersmill.org/events/?eid=14646",
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "audience": "kids",
+   "in_feed": false
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-taste-of-trades-plumbing-teens-2027-01-06",
+   "audience": "kids",
+   "title": "Taste of the Trades: Plumbing 101, Fixtures & Valves (teens)",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "time": "3:30 to 5:30 p.m.",
+   "start_time": "15:30",
+   "end_time": "17:30",
+   "summary": "An intro to plumbing for high schoolers curious about the trades. Youth ages 13 to 18. Registration $40, plus a $5 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14647",
+   "source_url": "https://www.makersmill.org/events/?eid=14647"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-fundamentals-art-youth-homeschoolers-2027-01-06",
+   "audience": "kids",
+   "title": "FUN-damentals of Art for Youth Homeschoolers, 4-Part Series",
+   "start": "2027-01-06",
+   "end": "2027-01-27",
+   "time": "Wednesdays Jan 6, 13, 20 and 27, noon to 1:30 p.m.",
+   "start_time": "12:00",
+   "end_time": "13:30",
+   "occurrences": [
+    {
+     "date": "2027-01-06",
+     "start_time": "12:00",
+     "end_time": "13:30"
+    },
+    {
+     "date": "2027-01-13",
+     "start_time": "12:00",
+     "end_time": "13:30"
+    },
+    {
+     "date": "2027-01-20",
+     "start_time": "12:00",
+     "end_time": "13:30"
+    },
+    {
+     "date": "2027-01-27",
+     "start_time": "12:00",
+     "end_time": "13:30"
+    }
+   ],
+   "summary": "A four-week art basics series for homeschooled kids, with a sketchbook to keep. Ages 6 to 13. Registration $150, plus a $25 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14641",
+   "source_url": "https://www.makersmill.org/events/?eid=14641"
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-fundamentals-art-youth-after-school-2027-01-06",
+   "audience": "kids",
+   "title": "FUN-damentals of Art for Youth, 4-Part After School Series",
+   "start": "2027-01-06",
+   "end": "2027-01-27",
+   "time": "Wednesdays Jan 6, 13, 20 and 27, 4 to 5:30 p.m.",
+   "start_time": "16:00",
+   "end_time": "17:30",
+   "occurrences": [
+    {
+     "date": "2027-01-06",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-13",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-20",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    },
+    {
+     "date": "2027-01-27",
+     "start_time": "16:00",
+     "end_time": "17:30"
+    }
+   ],
+   "summary": "A four-week after-school art basics series. Ages 8 to 13. Registration $150, plus a $25 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14642",
+   "source_url": "https://www.makersmill.org/events/?eid=14642"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-ethan-tapper-author-talk-2026-12-10",
+   "room": "Bradley Room",
+   "audience": "adults",
+   "title": "An evening with author Ethan Tapper",
+   "start": "2026-12-10",
+   "end": "2026-12-10",
+   "time": "6 to 7 p.m.",
+   "start_time": "18:00",
+   "end_time": "19:00",
+   "summary": "Ethan Tapper, a Vermont forester, ecologist and author, talks at the library.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/evening-with-author-ethan-tapper/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/evening-with-author-ethan-tapper/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-preschool-holiday-storytime-2026-12-10",
+   "room": "Bradley Room",
+   "audience": "kids",
+   "title": "Preschool Holiday Storytime",
+   "start": "2026-12-10",
+   "end": "2026-12-17",
+   "time": "Thursdays Dec 10 and 17, 10:30 to 11:15 a.m.",
+   "start_time": "10:30",
+   "end_time": "11:15",
+   "occurrences": [
+    {
+     "date": "2026-12-10",
+     "start_time": "10:30",
+     "end_time": "11:15"
+    },
+    {
+     "date": "2026-12-17",
+     "start_time": "10:30",
+     "end_time": "11:15"
+    }
+   ],
+   "summary": "Holiday stories, songs and crafts, made for ages 3 to 6.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/preschool-holiday-storytime-2026-2/",
+   "also_source": "https://wolfeborolibrary.assabetinteractive.com/calendar/preschool-holiday-storytime-2026-3/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/preschool-holiday-storytime-2026-2/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-toddler-holiday-storytime-2026-12-15",
+   "room": "Bradley Room",
+   "audience": "kids",
+   "title": "Toddler Holiday Storytime",
+   "start": "2026-12-15",
+   "end": "2026-12-15",
+   "time": "10:30 to 11 a.m.",
+   "start_time": "10:30",
+   "end_time": "11:00",
+   "summary": "Stories, songs and movement with some holiday cheer, made for ages 0 to 3. Siblings welcome.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/toddler-holiday-storytime-2026-3/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/toddler-holiday-storytime-2026-3/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-move-groove-mr-aaron-2026-12-31",
+   "room": "Bradley Room",
+   "audience": "kids",
+   "title": "Move and Groove with Mr. Aaron (Last Night)",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "time": "11:30 a.m. to 12:30 p.m.",
+   "start_time": "11:30",
+   "end_time": "12:30",
+   "summary": "Songs, dancing, stories and instruments with Mr. Aaron on New Year's Eve morning.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/move-groove-w-mr-aaron-last-night-2026/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/move-groove-w-mr-aaron-last-night-2026/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-winter-backyard-birds-2027-01-06",
+   "room": "Bradley Room",
+   "audience": "adults",
+   "title": "Winter Backyard Birds",
+   "start": "2027-01-06",
+   "end": "2027-01-06",
+   "time": "6 to 7 p.m.",
+   "start_time": "18:00",
+   "end_time": "19:00",
+   "summary": "A program on winter birds, run as an interactive quiz where the audience tests what it knows.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/winter-backyard-birds/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/winter-backyard-birds/"
+  },
+  {
+   "venue": "Beaver Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-sci-fi-book-club-2027-01-07",
+   "room": "Beaver Room",
+   "audience": "adults",
+   "title": "Sci-fi Book Club: All Systems Red by Martha Wells",
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "time": "6 to 7 p.m.",
+   "start_time": "18:00",
+   "end_time": "19:00",
+   "summary": "The library's sci-fi book club meets to talk about All Systems Red.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/sci-fi-book-club-january-all-systems-red-by-marth-wells/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/sci-fi-book-club-january-all-systems-red-by-marth-wells/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-2nd-tuesday-book-club-2027-01-12",
+   "room": "Bradley Room",
+   "audience": "adults",
+   "title": "2nd Tuesday Book Club",
+   "start": "2027-01-12",
+   "end": "2027-02-09",
+   "time": "Tuesdays Jan 12 and Feb 9, 1 p.m.",
+   "start_time": "13:00",
+   "end_time": "14:00",
+   "occurrences": [
+    {
+     "date": "2027-01-12",
+     "start_time": "13:00",
+     "end_time": "14:00"
+    },
+    {
+     "date": "2027-02-09",
+     "start_time": "13:00",
+     "end_time": "14:00"
+    }
+   ],
+   "summary": "A monthly book club open to all readers. The library posts each month's book.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/2nd-tuesday-book-club-5/",
+   "also_source": "https://wolfeborolibrary.assabetinteractive.com/calendar/2nd-tuesday-book-club-6/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/2nd-tuesday-book-club-5/"
+  },
+  {
+   "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
+   "venue_url": "https://wolfeboropubliclibrary.org/",
+   "town": "Wolfeboro",
+   "category": "library",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Wolfeboro Public Library",
+   "in_feed": false,
+   "id": "library-sisters-in-crime-2027-01-16",
+   "room": "Bradley Room",
+   "audience": "adults",
+   "title": "Sisters in Crime: three New England writers",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "time": "11 a.m. to 2 p.m.",
+   "start_time": "11:00",
+   "end_time": "14:00",
+   "summary": "Writers Julie Hatch, Elaine Isaak and DonnaRae Menard talk about their craft.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/sisters-in-crime/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/sisters-in-crime/"
+  },
+  {
+   "venue": "Abenaki Ski Area, 390 Pine Hill Rd",
+   "venue_url": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+   "town": "Wolfeboro",
+   "category": "rec",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Abenaki Ski Team",
+   "in_feed": false,
+   "url": "https://www.abenakiskiteam.org/",
+   "source_url": "https://www.abenakiskiteam.org/",
+   "id": "abenaki-boxer-short-race-2027-01-17",
+   "audience": "kids",
+   "title": "Boxer Short Race at Abenaki",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "summary": "An open race for U10 skiers. Every racer gets a pair of flannel boxer shorts to race in.",
+   "also_on_events": true
+  },
+  {
+   "venue_url": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+   "town": "Wolfeboro",
+   "category": "rec",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Abenaki Ski Team",
+   "in_feed": false,
+   "url": "https://www.abenakiskiteam.org/",
+   "source_url": "https://www.abenakiskiteam.org/",
+   "id": "abenaki-jim-bean-nordic-race-2027-01-31",
+   "audience": "kids",
+   "title": "Jim Bean Memorial Nordic Ski Race",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "summary": "The Abenaki Ski Team's first NENSA-sanctioned Nordic race, open to all."
+  },
+  {
+   "venue": "Abenaki Ski Area, 390 Pine Hill Rd",
+   "venue_url": "https://www.wolfeboronh.us/245/Abenaki-Ski-Area",
+   "town": "Wolfeboro",
+   "category": "rec",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Abenaki Ski Team",
+   "in_feed": false,
+   "url": "https://www.abenakiskiteam.org/",
+   "source_url": "https://www.abenakiskiteam.org/",
+   "id": "abenaki-chewy-slalom-2027-02-13",
+   "audience": "kids",
+   "title": "Chewy Slalom at Abenaki",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "summary": "An annual race for U10 and U12 skiers in memory of Peter \"Chewy\" Holland. A hot dog and a t-shirt are included."
+  },
+  {
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-09",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "id": "makers-mill-button-up-nh-2027-01-05",
+   "audience": "adults",
+   "title": "Button Up NH: home energy efficiency talk",
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "time": "6 to 8 p.m.",
+   "start_time": "18:00",
+   "end_time": "20:00",
+   "summary": "A two-hour presentation and Q&A on saving energy at home and the NHSaves utility programs.",
+   "url": "https://www.makersmill.org/events/?eid=14579",
+   "source_url": "https://www.makersmill.org/events/?eid=14579"
   }
  ],
  "annual": [
