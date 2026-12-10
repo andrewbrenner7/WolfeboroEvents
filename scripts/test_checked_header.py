@@ -40,3 +40,5 @@ assert "We check these dates against the organizer's page, but plans change, so 
 assert 'class="ev k-' not in page or "against the organizer's page. Plans change, so check their page before you go." in page
 
 print("ok: header checked date %s (last_checked %s, newest verified_on %s)" % (newest.isoformat(), top, max(per)))
+
+assert False, "DELIBERATE GATE PROOF: this commit must never reach main"
