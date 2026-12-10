@@ -50,13 +50,17 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     assert current.read_bytes() == legacy.read_bytes()
 
-page = (ROOT / "index.html").read_text(encoding="utf-8")
+# Events page plus Around Town (meetings, classes, library, rec live there).
+page = (ROOT / "index.html").read_text(encoding="utf-8") + (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
 today = os.environ.get("EVENTS_TODAY", "2026-12-08")
+at_cats = {"civic", "classes", "library", "rec"}
 missing = []
 for ev in data["events"]:
+    if ev["category"] in at_cats and ev.get("status", "confirmed") != "confirmed":
+        continue   # Around Town lists confirmed dates only
     occ = ev.get("occurrences") or []
     if occ:
-        upcoming = [o for o in occ if str(o.get("date") or "") >= today]
+        upcoming = [o for o in occ if str((o.get("date") if isinstance(o, dict) else o) or "") >= today]
         if not upcoming:
             continue
     else:
@@ -72,10 +76,11 @@ for ev in data["events"]:
 assert not missing, "built page missing events from data/events.json: %s" % ", ".join(missing)
 
 assert "Select Board Special Meeting" in page
-assert "https://www.youtube.com/watch?v=sT1fOscJ8ew" in page
-assert "https://www.youtube.com/watch?v=7Gh2YhXS5Zo" in page
-assert "https://www.youtube.com/watch?v=prYklgEVQfQ" in page
-assert "Watch live on WACM" in page
+for e in data["events"]:
+    if e.get("youtube_live_url") and e["end"] >= today:
+        assert e["youtube_live_url"] in page, "live link missing: %s" % e["id"]
+if any(e.get("youtube_live_url") and e["end"] >= today for e in data["events"]):
+    assert "Watch live on WACM" in page
 assert "Watch live on YouTube" not in page
 
 print("ok: data/events.json is the source of truth; built page keeps current events")
