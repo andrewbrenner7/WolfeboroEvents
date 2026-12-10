@@ -9,12 +9,12 @@ import json
 import os
 import pathlib
 import tempfile
-import sys
 import time
+import sys as _s, pathlib as _p
+_s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+import testlib  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-import testlib  # noqa: E402
 spec = importlib.util.spec_from_file_location("ec", ROOT / "scripts" / "events_component.py")
 ec = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ec)
@@ -26,18 +26,12 @@ assert data_path.read_bytes() == legacy_path.read_bytes(), (
 )
 
 data = json.loads(data_path.read_text(encoding="utf-8"))
+ids = {e["id"] for e in data["events"]}
+assert "select-board-special-wolfeboro-2026-12-08" in ids
 by_id = {e["id"]: e for e in data["events"]}
-# Guards for civic content that was once dropped by a bad sync. Each is checked only while the event is still
-# on the page (past events drop off on their own).
-GUARDS = {
-    "select-board-special-wolfeboro-2026-12-08": None,
-    "planning-board-hearing-wolfeboro-2026-12-15": "https://www.youtube.com/watch?v=sT1fOscJ8ew",
-    "select-board-wolfeboro-2026-12-16": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo",
-    "select-board-work-session-wolfeboro-2026-12-09": "https://www.youtube.com/watch?v=prYklgEVQfQ",
-}
-for gid, yt in GUARDS.items():
-    if gid in by_id and yt:
-        assert by_id[gid].get("youtube_live_url") == yt, "youtube link changed in data for %s" % gid
+assert by_id["planning-board-hearing-wolfeboro-2026-12-15"].get("youtube_live_url") == "https://www.youtube.com/watch?v=sT1fOscJ8ew"
+assert by_id["select-board-wolfeboro-2026-12-16"].get("youtube_live_url") == "https://www.youtube.com/watch?v=7Gh2YhXS5Zo"
+assert by_id["select-board-work-session-wolfeboro-2026-12-09"].get("youtube_live_url") == "https://www.youtube.com/watch?v=prYklgEVQfQ"
 
 # Simulate a checkout where the stale legacy file is newer on disk.
 with tempfile.TemporaryDirectory() as tmp:
@@ -59,12 +53,25 @@ with tempfile.TemporaryDirectory() as tmp:
     )
     assert current.read_bytes() == legacy.read_bytes()
 
-page = (ROOT / "index.html").read_text(encoding="utf-8")
+# Events page plus Around Town (meetings, classes, library, rec live there).
+page = (ROOT / "index.html").read_text(encoding="utf-8") + (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
 today = testlib.today().isoformat()
+at_cats = {"civic", "classes", "library", "rec"}
 missing = []
 for ev in data["events"]:
-    if not testlib.is_live(ev):
+    if ev["category"] in at_cats and ev.get("status", "confirmed") != "confirmed":
+        continue   # Around Town lists confirmed dates only
+    if testlib.has_started(ev):
         continue
+    occ = ev.get("occurrences") or []
+    if occ:
+        upcoming = [o for o in occ if str((o.get("date") if isinstance(o, dict) else o) or "") >= today]
+        if not upcoming:
+            continue
+    else:
+        end = str(ev.get("end") or ev.get("start") or "")
+        if end and end < today:
+            continue
     title = ev["title"]
     shown = title
     if shown.lower().endswith("(tentative)"):
@@ -73,15 +80,10 @@ for ev in data["events"]:
         missing.append(ev["id"])
 assert not missing, "built page missing events from data/events.json: %s" % ", ".join(missing)
 
-for gid, yt in GUARDS.items():
-    if gid in by_id and testlib.is_live(by_id[gid]):
-        assert by_id[gid]["title"] in page, "guarded event missing from the page: %s" % gid
-        if yt:
-            assert yt in page, "YouTube live link missing from the page for %s" % gid
-live_yt = [e for e in data["events"] if e.get("youtube_live_url") and testlib.is_live(e)]
-for e in live_yt:
-    assert e["youtube_live_url"] in page, "YouTube live link missing from the page for %s" % e["id"]
-if live_yt:
+for e in data["events"]:
+    if e.get("youtube_live_url") and e["end"] >= today:
+        assert e["youtube_live_url"] in page, "live link missing: %s" % e["id"]
+if any(e.get("youtube_live_url") and e["end"] >= today for e in data["events"]):
     assert "Watch live on WACM" in page
 assert "Watch live on YouTube" not in page
 

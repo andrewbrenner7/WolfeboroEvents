@@ -1,0 +1,178 @@
+{
+ "_comment": "Around Town page (/around-town/). Dated entries (meetings, classes, library, rec) live in data/events.json; this file holds the undated parts. Built by scripts/build_around_town.py. Never rendered: source_url, also_source, verified_on text.",
+ "verified_on": "2026-12-09",
+ "board_chips": [
+  {
+   "key": "select-board",
+   "label": "Select Board",
+   "boards": [
+    "select-board"
+   ]
+  },
+  {
+   "key": "planning-zoning",
+   "label": "Planning and Zoning",
+   "boards": [
+    "planning-board",
+    "zba"
+   ]
+  },
+  {
+   "key": "budget",
+   "label": "Budget",
+   "boards": [
+    "budget-committee"
+   ]
+  },
+  {
+   "key": "school-board",
+   "label": "School Board",
+   "boards": [
+    "gwrsd"
+   ]
+  },
+  {
+   "key": "library-trustees",
+   "label": "Library Trustees",
+   "boards": [
+    "library-trustees"
+   ]
+  },
+  {
+   "key": "other",
+   "label": "Other boards",
+   "boards": [
+    "conservation-commission",
+    "heritage-commission",
+    "energy-committee",
+    "police-commission",
+    "trustees-of-trust-funds",
+    "economic-development",
+    "wolfeboro-waters",
+    "supervisors-of-checklist"
+   ]
+  }
+ ],
+ "info_blocks": [
+  {
+   "id": "info-abenaki-ski-area",
+   "section": "rec",
+   "title": "Abenaki Ski Area",
+   "body": "Town-run ski hill at 390 Pine Hill Rd. Tentative opening Dec 26, weather permitting. Closed Mon and Tue; Wed to Fri 4 to 7 p.m.; Sat 11 a.m. to 7 p.m.; Sun 11 a.m. to 6 p.m. Open New Year's Eve 11 a.m. to 5 p.m., and New Year's Day, MLK Day and Presidents Day 11 a.m. to 7 p.m. December and February vacation hours not posted yet. Day passes $10 to $30, kiddie tow $5; season passes sold online.",
+   "url": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+   "source_url": "https://www.wolfeboronh.us/251/Hours-Tickets-Passes",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-pop-whalen-skating",
+   "section": "rec",
+   "title": "Public skating and stick practice at Pop Whalen",
+   "body": "Public skating is open to all ages: $7 for residents of Wolfeboro, Brookfield, Tuftonboro, Mirror Lake and Melvin Village, $8 for everyone else, skate rental $5. Stick practice is $8, helmet required. Pay before you go on the ice. Session times change with hockey and events, so check the town calendar.",
+   "url": "https://www.wolfeboronh.us/675/Public-Skating-Stick-Practice-Informatio",
+   "source_url": "https://www.wolfeboronh.us/675/Public-Skating-Stick-Practice-Informatio",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-pop-whalen-leagues",
+   "section": "rec",
+   "title": "Hockey and curling leagues at Pop Whalen",
+   "body": "The rink hosts Back Bay Youth Hockey, Kingswood and Brewster teams, a Co-Ed League, Men's League, Senior Men's League and the Lakes Region Curling League. Contact the rink for league info.",
+   "url": "https://www.wolfeboronh.us/649/Pop-Whalen-Ice-Arts-Center",
+   "source_url": "https://www.wolfeboronh.us/649/Pop-Whalen-Ice-Arts-Center",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-abenaki-ski-team-programs",
+   "section": "rec",
+   "title": "Ski programs for kids at Abenaki",
+   "body": "The parent-run Abenaki Ski Team offers Learn to Ski (ages 4 to 7, Saturdays, $250), Alpine Development (K to grade 3, Wed and Sat, $450), Alpine Race Team (ages 6 to 13, $675 to $925), Freestyle Ski and Snowboard (ages 11 to 18, Mondays, $350), Junior Freestyle (10 and under, Mondays, $275), a Nordic team (14 and under, Wed and Sat, $325) and a Wednesday Race League for adults ($65) and kids ($35). The team doesn't turn kids away over money.",
+   "url": "https://www.abenakiskiteam.org/",
+   "source_url": "https://www.abenakiskiteam.org/",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-parks-rec-registration",
+   "section": "rec",
+   "title": "Parks and Recreation programs",
+   "body": "Wolfeboro Parks and Recreation signs people up through RecDesk, and its Fall/Winter brochure comes out in early October. Brochures are at the town halls and libraries in Wolfeboro, Tuftonboro and Brookfield, the Pop Whalen office and the Chamber. Office: 603-569-5639.",
+   "url": "https://wolfeboro.recdesk.com/Community/Home",
+   "source_url": "https://www.wolfeboronh.us/647",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-library-weekly",
+   "section": "library",
+   "title": "Every week at the library",
+   "body": "Drop-in programs at Wolfeboro Public Library: cribbage Mondays 1 to 3 p.m. and chess club Mondays 6 to 8 p.m. (Beaver Room), tech help with Mike on Tuesdays 10 a.m. to 5 p.m. by appointment, genealogy help Wednesdays 10 a.m. to 3 p.m., Move and Groove line dancing Wednesdays 1 to 2 p.m., mah-jongg Thursdays 1 to 3 p.m., Scrabble Fridays 10:30 a.m. to noon, and chair yoga Mondays and Fridays at 1 p.m. (registration required). Check the library calendar for holiday weeks.",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/",
+   "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/upcoming-events.rss",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-library-hours",
+   "section": "library",
+   "title": "Library hours",
+   "body": "Mon to Wed 9:30 a.m. to 7 p.m., Thu and Fri 9:30 a.m. to 5 p.m., Sat 9:30 a.m. to 3 p.m., closed Sunday. Closes at 1 p.m. on Dec 31.",
+   "url": "https://wolfeboropubliclibrary.org/event-calendar/",
+   "source_url": "https://wolfeboropubliclibrary.org/event-calendar/",
+   "also_source": "https://wolfeborolibrary.assabetinteractive.com/calendar/library-closes-at-1-pm/",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-senior-programs",
+   "section": "useful",
+   "title": "Senior programs at Town Hall",
+   "body": "The town runs Senior Coffee and Conversation, Senior Cash Bingo and Senior Lunch at Town Hall, 84 S. Main St. Days and times are on the town calendar.",
+   "url": "https://www.wolfeboronh.us/calendar.aspx",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=870",
+   "verified_on": "2026-12-09"
+  },
+  {
+   "id": "info-transfer-station",
+   "section": "useful",
+   "title": "Transfer station hours",
+   "body": "Solid Waste Disposal Facility, 400 Beach Pond Rd: Mon, Tue and Fri 7:30 a.m. to 3:30 p.m., Sat 7:30 a.m. to 3 p.m., Sun 7:30 a.m. to 2:30 p.m. Closed Wednesdays, Thursdays and holidays.",
+   "url": "https://www.wolfeboronh.us/316/Solid-Waste-Disposal-Facility",
+   "source_url": "https://www.wolfeboronh.us/316/Solid-Waste-Disposal-Facility",
+   "verified_on": "2026-12-09"
+  }
+ ],
+ "useful_links": [
+  {
+   "label": "Town calendar",
+   "url": "https://www.wolfeboronh.us/calendar.aspx"
+  },
+  {
+   "label": "Agendas and minutes",
+   "url": "https://www.wolfeboronh.us/AgendaCenter"
+  },
+  {
+   "label": "Town news",
+   "url": "https://www.wolfeboronh.us/CivicAlerts.aspx"
+  },
+  {
+   "label": "Alerts and closures",
+   "url": "https://www.wolfeboronh.us/AlertCenter.aspx"
+  },
+  {
+   "label": "Voting and elections",
+   "url": "https://www.wolfeboronh.us/333/Voting-Elections"
+  },
+  {
+   "label": "WACM meetings on YouTube",
+   "url": "https://www.youtube.com/@WACM-Wolfeboro"
+  },
+  {
+   "label": "GWRSD school board schedule",
+   "url": "https://resources.finalsite.net/images/v1775671293/gwrsdorg/zwchykp2m3rqjoog8r4c/SB_Meeting_Schedule_2026-2027.pdf"
+  },
+  {
+   "label": "Library calendar",
+   "url": "https://wolfeborolibrary.assabetinteractive.com/calendar/"
+  },
+  {
+   "label": "Parks and Rec sign-up (RecDesk)",
+   "url": "https://wolfeboro.recdesk.com/Community/Home"
+  }
+ ]
+}

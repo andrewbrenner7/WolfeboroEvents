@@ -19,6 +19,11 @@ Civic items (category "civic"): "major": true shows the card in the default view
 in the calendar feed; without it the card is a routine meeting that stays hidden until the
 Town and civic filter is on. Optional watch_url (and watch_label) adds a watch link; optional youtube_live_url
 (https://www.youtube.com/watch?v= only) adds a "Watch live on WACM" link.
+Around Town: categories listed in the config's around_town_categories (civic, classes, library,
+rec) live on /around-town/ (scripts/build_around_town.py) and are left off this page, except
+civic items with "major": true and items with "also_on_events": true, which show on both.
+The filter chips for groups that only hold Around Town categories (Classes, Town and civic)
+are dropped, and a link to Around Town takes their place.
 Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
@@ -49,10 +54,11 @@ GROUPS = [
     ("arts", "Music and arts", ("music", "arts", "theater", "film")),
     ("market", "Markets", ("market",)),
     ("family", "Family and holidays", ("family", "holiday")),
-    ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race")),
+    ("outdoors", "Outdoors and winter", ("outdoors", "winter", "race", "rec")),
     ("town", "Community and seasonal", ("community", "school", "seasonal")),
     ("classes", "Classes", ("classes",)),
     ("civic", "Town and civic", ("civic",)),
+    ("library", "Library", ("library",)),
 ]
 GROUP_LABEL = {k: label for k, label, _ in GROUPS}
 REGION_DEFAULTS = {
@@ -602,6 +608,24 @@ def next_month(ym):
     return (y + 1, 1) if m == 12 else (y, m + 1)
 
 
+def around_town_cats(cfg):
+    return set(cfg.get("around_town_categories") or ())
+
+
+def on_events_page(ev, cfg):
+    """True if the card belongs on the Events page (False: Around Town only)."""
+    if ev["category"] not in around_town_cats(cfg):
+        return True
+    return bool((ev["category"] == "civic" and ev.get("major")) or ev.get("also_on_events"))
+
+
+def around_town_href(cfg):
+    """Relative link on the Events build, absolute where the page is reused (Stays)."""
+    if (ROOT / "data" / "around-town.json").is_file():
+        return "/around-town/"
+    return cfg.get("around_town_url", "https://wolfeboroevents.com/around-town/")
+
+
 def latest_checked_date(data):
     """Newest checked date for the home header.
 
@@ -675,6 +699,8 @@ def build(cfg, today, stamp):
     civic_now = 0   # civic cards (major and routine) in the current month
     visible = 0
     for ev in data.get("events", []):
+        if not on_events_page(ev, cfg):
+            continue   # lives on /around-town/
         s, e = dt.date.fromisoformat(str(ev["start"])), dt.date.fromisoformat(str(ev["end"]))
         status = ev.get("status", "confirmed")
         occ = [o for o in occurrences(ev) if o[0] >= today]
@@ -862,12 +888,18 @@ def build(cfg, today, stamp):
         secs.append("".join(sec))
 
     filt = ['<button type="button" class="ev-chip ev-fchip" aria-pressed="true" data-f="all">All</button>']
-    for k, label, _ in GROUPS:
+    at_cats = around_town_cats(cfg)
+    for k, label, cats in GROUPS:
+        if at_cats and set(cats) <= at_cats:
+            continue   # Classes and Town and civic chips live on Around Town
         if k in groups_used:
             filt.append('<button type="button" class="ev-chip ev-fchip k-%s" aria-pressed="false" data-f="%s">'
                         '<span class="ev-dot" aria-hidden="true"></span>%s</button>' % (k, k, label))
     civic_line = ""
-    if "civic" in groups_used:
+    if at_cats:
+        civic_line = ('<p class="ev-civic-line ev-at-line"><a href="%s">Town meetings, classes and more are on Around Town</a></p>'
+                      % E(around_town_href(cfg)))
+    elif "civic" in groups_used:
         lbl = ("Town meetings this month (%d)" % civic_now) if civic_now else "Town meetings and elections"
         civic_line = ('<p class="ev-civic-line" id="ev-civic-line" hidden><button type="button" class="ev-linkbtn" data-f-go="civic">%s'
                       '<span class="ev-sr">: show Town and civic events</span></button></p>'
@@ -922,6 +954,18 @@ def main():
             build(cfg, today, stamp)
         except DataError as err:
             sys.exit("events build FAILED (%s): %s" % (cfg["data"], err))
+        # Around Town page and town-meetings.ics. Only on the Events build: Stays pulls this
+        # script but not build_around_town.py or data/around-town.json, so this is skipped there.
+        at_script = ROOT / "scripts" / "build_around_town.py"
+        if cfg.get("around_town_categories") and at_script.is_file() and (ROOT / "data" / "around-town.json").is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("build_around_town", at_script)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            try:
+                mod.build(cfg, today, stamp, sys.modules[__name__])
+            except DataError as err:
+                sys.exit("around town build FAILED: %s" % err)
 
 
 if __name__ == "__main__":

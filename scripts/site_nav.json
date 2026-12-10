@@ -21,6 +21,10 @@
       "href": "/outdoors/"
     },
     {
+      "label": "Around Town",
+      "href": "/around-town/"
+    },
+    {
       "label": "Subscribe",
       "href": "/join/"
     }
@@ -29,6 +33,7 @@
     "index.html": "/",
     "join/index.html": "/join/",
     "outdoors/index.html": "/outdoors/",
-    "restaurants/index.html": "/restaurants/"
+    "restaurants/index.html": "/restaurants/",
+    "around-town/index.html": "/around-town/"
   }
 }
