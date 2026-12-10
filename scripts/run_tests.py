@@ -17,18 +17,8 @@ import tempfile
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TESTS = [
-    "test_calendar_feed.py",
-    "test_checked_header.py",
-    "test_civic_events.py",
-    "test_classes.py",
-    "test_events_sort.py",
-    "test_events_source.py",
-    "test_outdoors_seasons.py",
-    "test_plan_ahead_order.py",
-    "test_restaurants_map.py",
-    "test_review_links.py",
-]
+# Every scripts/test_*.py runs, so a new test joins the build gate automatically.
+TESTS = sorted(p.name for p in (ROOT / "scripts").glob("test_*.py"))
 FAKE_DATES = ["2026-12-01", "2026-12-09", "2026-12-31", "2027-01-01", "2027-03-15", "2027-07-15"]
 BUILD = [
     ["events_component.py"], ["build_calendar_feed.py"], ["build_outdoors.py"], ["build_restaurants.py"],
