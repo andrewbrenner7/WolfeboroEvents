@@ -8,6 +8,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import events_component as ec  # noqa: E402
+import testlib  # noqa: E402
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\r\n ", "")
@@ -19,15 +20,19 @@ data = json.loads(data_path.read_text(encoding="utf-8"))
 # so they must stay byte-identical or a build can drop content.
 assert data_path.read_bytes() == legacy_path.read_bytes(), "data/events.json and events/events-wolfeboro-v2.json differ"
 
-classes = [e for e in data["events"] if e["category"] == "classes"]
-assert classes, "no classes in the data"
-assert all(e["id"].startswith("makers-mill-") for e in classes), "unexpected classes id"
+all_classes = [e for e in data["events"] if e["category"] == "classes"]
+assert all(e["id"].startswith("makers-mill-") for e in all_classes), "unexpected classes id"
+# Past classes drop off the page on their own, so only classes the builder still shows are expected on it.
+classes = [e for e in all_classes if testlib.is_live(e)]
 
 # Classes is its own filter group
 assert ("classes", "Classes", ("classes",)) in ec.GROUPS, "Classes missing from GROUPS"
 assert ec.group_of("classes") == "classes"
-assert '<button type="button" class="ev-chip ev-fchip k-classes" aria-pressed="false" data-f="classes">' in page, "Classes chip"
-assert 'data-f="classes"><span class="ev-dot" aria-hidden="true"></span>Classes</button>' in page, "Classes chip label"
+if classes:
+    assert '<button type="button" class="ev-chip ev-fchip k-classes" aria-pressed="false" data-f="classes">' in page, "Classes chip"
+    assert 'data-f="classes"><span class="ev-dot" aria-hidden="true"></span>Classes</button>' in page, "Classes chip label"
+else:
+    assert 'data-f="classes"' not in page, "Classes chip shown with no classes on the page"
 css = (ROOT / "assets/events/events-component.css").read_text(encoding="utf-8")
 assert ".k-classes{" in css, "Classes color missing"
 
@@ -63,4 +68,4 @@ assert "Makers Mill" not in feed, "Makers Mill appears in calendar.ics"
 text = json.dumps(classes, ensure_ascii=False)
 assert "\u2014" not in text and "\u2013" not in text, "dash in classes copy"
 assert not re.search(r"\bbest\b", text, re.I), "'best' in classes copy"
-print("ok: %d classes, Classes chip present, classes hidden under All, none in calendar.ics, data files identical" % len(classes))
+print("ok: %d live classes, Classes chip present, classes hidden under All, none in calendar.ics, data files identical" % len(classes))
