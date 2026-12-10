@@ -9,9 +9,12 @@ import json
 import os
 import pathlib
 import tempfile
+import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import testlib  # noqa: E402
 spec = importlib.util.spec_from_file_location("ec", ROOT / "scripts" / "events_component.py")
 ec = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ec)
@@ -23,12 +26,18 @@ assert data_path.read_bytes() == legacy_path.read_bytes(), (
 )
 
 data = json.loads(data_path.read_text(encoding="utf-8"))
-ids = {e["id"] for e in data["events"]}
-assert "select-board-special-wolfeboro-2026-12-08" in ids
 by_id = {e["id"]: e for e in data["events"]}
-assert by_id["planning-board-hearing-wolfeboro-2026-12-15"].get("youtube_live_url") == "https://www.youtube.com/watch?v=sT1fOscJ8ew"
-assert by_id["select-board-wolfeboro-2026-12-16"].get("youtube_live_url") == "https://www.youtube.com/watch?v=7Gh2YhXS5Zo"
-assert by_id["select-board-work-session-wolfeboro-2026-12-09"].get("youtube_live_url") == "https://www.youtube.com/watch?v=prYklgEVQfQ"
+# Guards for civic content that was once dropped by a bad sync. Each is checked only while the event is still
+# on the page (past events drop off on their own).
+GUARDS = {
+    "select-board-special-wolfeboro-2026-12-08": None,
+    "planning-board-hearing-wolfeboro-2026-12-15": "https://www.youtube.com/watch?v=sT1fOscJ8ew",
+    "select-board-wolfeboro-2026-12-16": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo",
+    "select-board-work-session-wolfeboro-2026-12-09": "https://www.youtube.com/watch?v=prYklgEVQfQ",
+}
+for gid, yt in GUARDS.items():
+    if gid in by_id and yt:
+        assert by_id[gid].get("youtube_live_url") == yt, "youtube link changed in data for %s" % gid
 
 # Simulate a checkout where the stale legacy file is newer on disk.
 with tempfile.TemporaryDirectory() as tmp:
@@ -51,18 +60,11 @@ with tempfile.TemporaryDirectory() as tmp:
     assert current.read_bytes() == legacy.read_bytes()
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
-today = os.environ.get("EVENTS_TODAY", "2026-12-08")
+today = testlib.today().isoformat()
 missing = []
 for ev in data["events"]:
-    occ = ev.get("occurrences") or []
-    if occ:
-        upcoming = [o for o in occ if str(o.get("date") or "") >= today]
-        if not upcoming:
-            continue
-    else:
-        end = str(ev.get("end") or ev.get("start") or "")
-        if end and end < today:
-            continue
+    if not testlib.is_live(ev):
+        continue
     title = ev["title"]
     shown = title
     if shown.lower().endswith("(tentative)"):
@@ -71,11 +73,16 @@ for ev in data["events"]:
         missing.append(ev["id"])
 assert not missing, "built page missing events from data/events.json: %s" % ", ".join(missing)
 
-assert "Select Board Special Meeting" in page
-assert "https://www.youtube.com/watch?v=sT1fOscJ8ew" in page
-assert "https://www.youtube.com/watch?v=7Gh2YhXS5Zo" in page
-assert "https://www.youtube.com/watch?v=prYklgEVQfQ" in page
-assert "Watch live on WACM" in page
+for gid, yt in GUARDS.items():
+    if gid in by_id and testlib.is_live(by_id[gid]):
+        assert by_id[gid]["title"] in page, "guarded event missing from the page: %s" % gid
+        if yt:
+            assert yt in page, "YouTube live link missing from the page for %s" % gid
+live_yt = [e for e in data["events"] if e.get("youtube_live_url") and testlib.is_live(e)]
+for e in live_yt:
+    assert e["youtube_live_url"] in page, "YouTube live link missing from the page for %s" % e["id"]
+if live_yt:
+    assert "Watch live on WACM" in page
 assert "Watch live on YouTube" not in page
 
 print("ok: data/events.json is the source of truth; built page keeps current events")
