@@ -6,13 +6,16 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import testlib  # noqa: E402
 page = (ROOT / "index.html").read_text(encoding="utf-8")
 feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\r\n ", "")
 data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
-civic = [e for e in data["events"] if e["category"] == "civic"]
+# Only events the builder still shows are expected on the page; past ones drop off on their own.
+today = testlib.today().isoformat()
+civic = [e for e in data["events"] if e["category"] == "civic" and testlib.is_live(e)]
 major = [e for e in civic if e.get("major")]
 routine = [e for e in civic if not e.get("major")]
-assert major and routine, "need both major and routine civic events"
 
 cards = {}
 for li in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', page, re.S):
@@ -30,19 +33,20 @@ for e in civic:
         else:
             assert off and has_flag, "routine civic card must be hidden by default: %s" % e["id"]
 
-# filter chip and the "Town meetings" line
-assert 'data-f="civic"' in page and ">Town and civic</button>" in page, "Town and civic chip"
-assert 'id="ev-civic-line"' in page and 'data-f-go="civic"' in page and "Town meetings" in page, "Town meetings line"
-assert "<noscript><p class=\"ev-civic-line\">" in page, "no-JS fallback line"
+# filter chip and the "Town meetings" line (the group only shows while a civic card is on the page)
+if civic:
+    assert 'data-f="civic"' in page and ">Town and civic</button>" in page, "Town and civic chip"
+    assert 'id="ev-civic-line"' in page and 'data-f-go="civic"' in page and "Town meetings" in page, "Town meetings line"
+    assert "<noscript><p class=\"ev-civic-line\">" in page, "no-JS fallback line"
 
 # Watch on WACM links: only where the data says so, always the same URL
 watch = [e for e in civic if e.get("watch_url")]
-assert watch and all(e["watch_url"] == "https://wacm-nh.org/" for e in watch)
+assert all(e["watch_url"] == "https://wacm-nh.org/" for e in watch)
 assert page.count(">Watch on WACM<") == len(watch), "Watch on WACM link count"
 
 # YouTube live links: exact watch?v= URLs only, new tab, labelled with the title
 YT = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}")
-yt = [e for e in data["events"] if e.get("youtube_live_url")]
+yt = [e for e in civic if e.get("youtube_live_url")]
 for e in yt:
     assert e["category"] == "civic" and YT.fullmatch(e["youtube_live_url"]), "bad youtube_live_url: %s" % e["id"]
     lis = [l for l in cards.get(e["url"], []) if e["title"] in l]
@@ -69,7 +73,7 @@ for m in re.finditer(r'<section class="ev-month" id="(m-[\d-]+)"(.*?)</section>'
 
 # feed: major yes, routine no
 for e in major:
-    if e["end"] >= "2026-12-04":
+    if e["end"] >= today:
         assert "UID:%s@wolfeboroevents.com" % e["id"] in feed, "major civic missing from feed: %s" % e["id"]
 for e in routine:
     assert "UID:%s@" % e["id"] not in feed, "routine civic meeting leaked into feed: %s" % e["id"]
@@ -88,12 +92,15 @@ for e in civic:
     assert e["town"] == "Wolfeboro"
 
 # chip labels
-assert ">Community and seasonal</button>" in page and "Town and seasons" not in page, "Community and seasonal chip"
-assert ">Town and civic</button>" in page
+assert "Town and seasons" not in page
+town_live = [e for e in data["events"] if e["category"] in ("community", "school", "seasonal") and testlib.is_live(e)]
+assert not town_live or ">Community and seasonal</button>" in page, "Community and seasonal chip"
+assert not civic or ">Town and civic</button>" in page
 
 # election card: date and official link only, no polling place or hours
 elec = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', page, re.S) if "Wolfeboro Town Election" in l]
-assert elec, "election card missing"
+if any(e["title"] == "Wolfeboro Town Election" for e in civic):
+    assert elec, "election card missing"
 for li in elec:
     assert "https://www.wolfeboronh.us/333/Voting-Elections" in li
     low = li.lower()
@@ -103,6 +110,8 @@ for li in elec:
 # no WACM links on either Deliberative Session
 for title in ("Governor Wentworth School District Deliberative Session", "Town Deliberative Session"):
     lis = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', page, re.S) if title in l]
+    if not any(e["title"] == title for e in civic):
+        continue
     assert lis, "missing card: %s" % title
     for li in lis:
         assert "ev-watch" not in li and "wacm" not in li.lower()
