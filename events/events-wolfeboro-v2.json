@@ -880,7 +880,7 @@
   },
   {
    "id": "planning-board-hearing-wolfeboro-2026-12-15",
-   "title": "Planning Board public hearing",
+   "title": "Planning Board meeting and public hearings",
    "start": "2026-12-15",
    "end": "2026-12-15",
    "time": "7 p.m.",
@@ -890,15 +890,16 @@
    "category": "civic",
    "tier": 3,
    "summary": "Planning Board public hearing on amendments to the zoning and floodplain management ordinances.",
-   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1189",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-469",
    "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1189",
    "status": "confirmed",
-   "verified_on": "2026-12-04",
+   "verified_on": "2026-12-10",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
    "youtube_live_url": "https://www.youtube.com/watch?v=sT1fOscJ8ew",
-   "board": "planning-board"
+   "board": "planning-board",
+   "also_source": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12152026-461"
   },
   {
    "id": "select-board-wolfeboro-2026-12-16",
