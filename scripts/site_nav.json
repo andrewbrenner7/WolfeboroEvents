@@ -13,16 +13,16 @@
       "href": "/#coming-up"
     },
     {
-      "label": "Around Town",
-      "href": "/around-town/"
-    },
-    {
       "label": "Places to Eat",
       "href": "/restaurants/"
     },
     {
       "label": "Outdoors",
       "href": "/outdoors/"
+    },
+    {
+      "label": "Around Town",
+      "href": "/around-town/"
     },
     {
       "label": "Subscribe",
