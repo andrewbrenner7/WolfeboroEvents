@@ -13,6 +13,7 @@
     "town_label": "Wolfeboro",
     "timezone": "America/New_York",
     "state": "NH",
-    "_comment": "Standalone Wolfeboro Events site config."
+    "around_town_categories": ["civic", "classes", "library", "rec"],
+    "_comment": "Standalone Wolfeboro Events site config. around_town_categories live on /around-town/ (major civic items and also_on_events items show on both pages)."
   }
 ]
