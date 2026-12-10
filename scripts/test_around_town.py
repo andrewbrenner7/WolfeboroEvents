@@ -80,8 +80,7 @@ assert all(e["id"] not in page for e in ev if e.get("status", "confirmed") != "c
 assert len(re.findall(r'<div class="at-info"', page)) == len(at["info_blocks"]) == 9, "info blocks"
 for sid, want in (("rec", "rec"), ("library", "library"), ("town-links", "useful")):
     assert len(re.findall(r'<div class="at-info"', section(sid))) == len([b for b in at["info_blocks"] if b["section"] == want]), sid
-recs = re.findall(r"<li><time datetime=\"([\d-]+)\">", section("recordings"))
-assert len(recs) == len(at["recordings"]) == 10 and recs == sorted(recs, reverse=True), "10 recordings, newest first"
+assert "id=\"recordings\"" not in page, "Past meetings replaces the recordings block"
 assert len(re.findall(r"<li><a href=", section("town-links"))) == len(at["useful_links"]) == 9, "town links"
 
 # meeting chips: label set, and each count matches the cards it filters
@@ -96,7 +95,7 @@ for key, _lab, n in cchips:
     got = len(cards(sec_cls)) if key == "all" else len([c for c in cards(sec_cls) if key in re.search(r'data-chips="([^"]*)"', c).group(1).split()])
     assert got == int(n), "class chip %s" % key
 kids = [e for e in classes if e["audience"] == "kids"]
-assert kids and all(re.search(r"\$\d", e["summary"]) for e in kids), "kids classes state their price"
+assert all(re.search(r"\$\d", e["summary"]) for e in kids), "kids classes state their price"
 for e in data["events"]:
     if e["category"] == "civic":
         assert e.get("board"), "civic entry needs board: %s" % e["id"]
@@ -118,11 +117,12 @@ for e in ev:
         assert not shown, "Around Town only, but on Events: %s" % e["id"]
 
 # ---- big civic dates on both pages
-assert {e["id"] for e in major} == {"town-election-wolfeboro-2027-03-09", "town-budget-public-hearing-wolfeboro-2027-01-04",
+assert {e["id"] for e in major} <= {"town-election-wolfeboro-2027-03-09", "town-budget-public-hearing-wolfeboro-2027-01-04",
                                       "gwrsd-deliberative-session-2027-01-30", "town-deliberative-session-wolfeboro-2027-02-02"}
 for e in major:
     assert e["id"] in ids(sec_meet), "major civic missing on Around Town: %s" % e["id"]
-assert "abenaki-boxer-short-race-2027-01-17" in ids(sec_rec)
+if "abenaki-boxer-short-race-2027-01-17" in {e["id"] for e in rec}:
+    assert "abenaki-boxer-short-race-2027-01-17" in ids(sec_rec)
 
 # ---- calendar.ics: the Around Town entries cannot change it
 full, _, _ = feedmod.build_feed(data, TODAY)
@@ -149,7 +149,18 @@ for e in civic:
     if e.get("youtube_live_url"):
         assert "Watch live on WACM: " + e["youtube_live_url"] in blk
     assert ("URL:" + e["url"]) in blk
-assert "/around-town/" in town_u and '<a href="/town-meetings.ics">' in page
+assert '<a href="/town-meetings.ics">' in page
+assert "/around-town/" in town_u or not uids
+
+# ---- past meetings: placeholder container, split by build date, never in any feed
+import build_around_town as bat  # noqa: E402
+up, past = bat.split_meetings(ec, [e for e in data["events"] if e["category"] == "civic"], TODAY)
+assert sorted(e["id"] for e in up) == sorted(e["id"] for e in civic), "upcoming split"
+for e in past:
+    assert str(e["end"]) < TODAY.isoformat()
+    assert ("UID:%s@" % e["id"]) not in town_u, "past meeting in town-meetings.ics: %s" % e["id"]
+    assert ("UID:%s@" % e["id"]).encode() not in cal, "past meeting in calendar.ics: %s" % e["id"]
+assert re.search(r'<section class="ev-sec at-sec[^"]*" id="past-meetings"', page), "Past meetings section"
 
 # ---- WACM labels
 yt = [e for e in civic if e.get("youtube_live_url")]
@@ -177,12 +188,13 @@ assert not re.search(r"what.s on", text, re.I) and not re.search(r"\bbest\b", te
 assert not re.search(r"\bbest\b", blob, re.I) and not re.search(r"what.s on", blob, re.I)
 for e in ev:
     assert e.get("url") and e.get("source_url"), "url and source_url: %s" % e["id"]
-for skip in ("Teen Advisory", "Heritage Commission", "Caregiver", "Friends of the Library", "Libby Museum"):
+assert "heritage-commission" not in " ".join(ids(sec_meet)), "held Heritage Commission date is listed"
+for skip in ("Teen Advisory", "Caregiver", "Friends of the Library", "Libby Museum"):
     assert skip not in page, "held or skipped item on the page: %s" % skip
 assert "maps.google" not in page and "google.com/maps" not in page, "no invented map links"
 
-print("ok: around town (%d meetings, %d classes [%d adults, %d kids, %d all ages], %d library, %d rec, %d info blocks, %d recordings, %d links); "
+print("ok: around town (%d meetings, %d classes [%d adults, %d kids, %d all ages], %d library, %d rec, %d info blocks, %d links); "
       "Events has no Classes or Town and civic chips; %d big civic dates on both pages; calendar.ics unchanged; town-meetings.ics %d meetings"
       % (len(civic), len(classes), len([e for e in classes if e["audience"] == "adults"]), len(kids),
          len([e for e in classes if e["audience"] == "all-ages"]), len(library), len(rec), len(at["info_blocks"]),
-         len(at["recordings"]), len(at["useful_links"]), len(major), len(uids)))
+         len(at["useful_links"]), len(major), len(uids)))

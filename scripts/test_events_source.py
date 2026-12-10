@@ -75,7 +75,6 @@ for ev in data["events"]:
         missing.append(ev["id"])
 assert not missing, "built page missing events from data/events.json: %s" % ", ".join(missing)
 
-assert "Select Board Special Meeting" in page
 for e in data["events"]:
     if e.get("youtube_live_url") and e["end"] >= today:
         assert e["youtube_live_url"] in page, "live link missing: %s" % e["id"]

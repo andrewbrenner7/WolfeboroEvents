@@ -86,20 +86,25 @@ for li in at_cards.values():
     assert '<p class="ev-sum">' not in li, "civic card on Around Town has summary copy"
 
 # election card: date and official link only, no polling place or hours (both pages)
+by_title = {e["title"]: e for e in major}
+def upcoming_title(t):
+    return t in by_title and by_title[t]["end"] >= today
 for p in (page, at_page):
-    elec = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', p, re.S) if "Wolfeboro Town Election" in l]
-    assert elec, "election card missing"
+    elec = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', p, re.S) if "Wolfeboro Town Election" in l and "ev-past" not in l.split(">")[0]]
+    assert elec or not upcoming_title("Wolfeboro Town Election"), "election card missing"
     for li in elec:
         assert "https://www.wolfeboronh.us/333/Voting-Elections" in li
         low = li.lower()
         assert "great hall" not in low and "84 south" not in low and "8 a.m." not in low and "7 p.m." not in low and "polls" not in low, "election card still has place or hours"
         assert "ev-watch" not in li and "wacm" not in low
     for title in ("Governor Wentworth School District Deliberative Session", "Town Deliberative Session"):
-        lis = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', p, re.S) if title in l]
-        assert lis, "missing card: %s" % title
+        lis = [l for l in re.findall(r'<li class="ev k-[^"]*"[^>]*>.*?</li>', p, re.S) if title in l and "ev-past" not in l.split(">")[0]]
+        assert lis or not upcoming_title(title), "missing card: %s" % title
         for li in lis:
             assert "ev-watch" not in li and "wacm" not in li.lower()
 
-assert ">Community and seasonal</button>" in page and "Town and seasons" not in page, "Community and seasonal chip"
+assert "Town and seasons" not in page
+if 'class="ev k-town' in page:
+    assert ">Community and seasonal</button>" in page, "Community and seasonal chip"
 assert "town meetings and voting days" in feed.replace("\n ", "")
 print("ok: civic events (%d major on both pages, %d routine on Around Town only)" % (len(major), len(routine)))
