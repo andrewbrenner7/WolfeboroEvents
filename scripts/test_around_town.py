@@ -195,7 +195,7 @@ assert not re.search(r"what.s on", text, re.I) and not re.search(r"\bbest\b", te
 assert not re.search(r"\bbest\b", blob, re.I) and not re.search(r"what.s on", blob, re.I)
 for e in ev:
     assert e.get("url") and e.get("source_url"), "url and source_url: %s" % e["id"]
-assert "heritage-commission" not in " ".join(ids(sec_meet)), "held Heritage Commission date is listed"
+# Heritage Commission Jan 13 was held on Dec 9 (year typo); the Lead confirmed it from the Dec 9 draft minutes and added it on Dec 14.
 for skip in ("Teen Advisory", "Caregiver", "Friends of the Library", "Libby Museum"):
     assert skip not in page, "held or skipped item on the page: %s" % skip
 assert "maps.google" not in page and "google.com/maps" not in page, "no invented map links"

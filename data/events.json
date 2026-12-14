@@ -914,7 +914,7 @@
    "category": "civic",
    "tier": 3,
    "summary": "Wolfeboro Select Board meeting. The agenda and any changes are on the town calendar page.",
-   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=453",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12162026-477",
    "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=453",
    "status": "confirmed",
    "verified_on": "2026-12-04",
@@ -922,7 +922,8 @@
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
    "youtube_live_url": "https://www.youtube.com/watch?v=7Gh2YhXS5Zo",
-   "board": "select-board"
+   "board": "select-board",
+   "also_source": "https://www.wolfeboronh.us/Calendar.aspx?EID=453"
   },
   {
    "id": "budget-committee-wolfeboro-2026-12-17",
@@ -2347,6 +2348,26 @@
    "source_url": "https://wolfeborolibrary.assabetinteractive.com/calendar/toddler-holiday-storytime-2026-3/"
   },
   {
+   "id": "select-board-special-wolfeboro-2026-12-16",
+   "title": "Select Board Special Meeting",
+   "start": "2026-12-16",
+   "end": "2026-12-16",
+   "time": "5:45 p.m.",
+   "start_time": "17:45",
+   "venue": "Annex Conference Room, Wolfeboro Town Hall, 84 South Main St",
+   "summary": "Wolfeboro Select Board special meeting. The agenda is on the town's Agenda Center.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12162026-478",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12162026-478",
+   "board": "select-board",
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-14",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false
+  },
+  {
    "venue": "Bradley Room, Wolfeboro Public Library, 259 S. Main St",
    "venue_url": "https://wolfeboropubliclibrary.org/",
    "town": "Wolfeboro",
@@ -2552,6 +2573,26 @@
    "summary": "A two-hour presentation and Q&A on saving energy at home and the NHSaves utility programs.",
    "url": "https://www.makersmill.org/events/?eid=14579",
    "source_url": "https://www.makersmill.org/events/?eid=14579"
+  },
+  {
+   "id": "heritage-commission-wolfeboro-2027-01-13",
+   "title": "Heritage Commission meeting",
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "time": "5 p.m.",
+   "start_time": "17:00",
+   "venue": "Beaver Room, Wolfeboro Public Library",
+   "summary": "Wolfeboro Heritage Commission meeting. Agendas are on the town's Agenda Center.",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-466",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-466",
+   "board": "heritage-commission",
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "status": "confirmed",
+   "verified_on": "2026-12-14",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false
   }
  ],
  "annual": [
