@@ -52,8 +52,10 @@ for e in past_ev:
         continue
     same_day_archive = [a for a in pm["archive"] + pm["agenda_only"] if a["board"] == e["board"] and a["date"] == e["end"]]
     on_page = [k for k in keys if k.startswith("%s|%s|" % (e["board"], e["end"]))]
+    # one card per events.json meeting that board held that day (a special meeting before a regular one is two meetings)
+    same_day_events = [x for x in past_ev if x["board"] == e["board"] and x["end"] == e["end"]]
     if len(same_day_archive) <= 1:
-        assert len(on_page) == 1, "events.json meeting %s made %d cards" % (e["id"], len(on_page))
+        assert len(on_page) == len(same_day_events), "events.json meeting %s made %d cards" % (e["id"], len(on_page))
     # the live stream id stays the recording link
     if e.get("youtube_live_url"):
         assert e["youtube_live_url"] in sec, "live stream id not kept as the recording: %s" % e["id"]
