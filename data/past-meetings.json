@@ -1751,6 +1751,22 @@
    "time": "5 p.m.",
    "start_time": "17:00",
    "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St"
+  },
+  {
+   "board": "police-commission",
+   "date": "2026-12-09",
+   "title": "9 December 2026 Wolfeboro Police Commission Meeting",
+   "recording_url": "https://www.youtube.com/watch?v=ww0Nz2pZ1Co",
+   "video_id": "ww0Nz2pZ1Co",
+   "was_live_stream": true,
+   "live_url_if_different": null,
+   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465",
+   "minutes_url": null,
+   "agenda_title": "Police Commission Meeting",
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro",
+   "time": "4 p.m.",
+   "start_time": "16:00",
+   "venue": "Training Room, Public Safety Building"
   }
  ],
  "agenda_only": [
@@ -2111,7 +2127,7 @@
    "date": "2026-12-09",
    "agenda_title": "Heritage Commission Meeting",
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-466",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12092026-466",
    "classification": "regular meeting, no recording on channel",
    "time": "4 p.m.",
    "start_time": "16:00",
@@ -2244,17 +2260,6 @@
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_11172026-468",
    "minutes_url": null,
    "classification": "regular meeting, no recording on channel"
-  },
-  {
-   "board": "police-commission",
-   "date": "2026-12-09",
-   "agenda_title": "Police Commission Meeting",
-   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465",
-   "minutes_url": null,
-   "classification": "regular meeting, no recording on channel",
-   "time": "4 p.m.",
-   "start_time": "16:00",
-   "venue": "Training Room, Public Safety Building"
   }
  ]
 }
