@@ -13,7 +13,7 @@ import testlib  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 page = (ROOT / "index.html").read_text(encoding="utf-8")
-at_page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+at_page = (ROOT / "around-town" / "meetings" / "index.html").read_text(encoding="utf-8")
 feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\n ", "")
 data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
 today = testlib.today().isoformat()
