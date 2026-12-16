@@ -88,6 +88,10 @@ NAV_DD_CSS = """<style id="nav-dd-css">
 .nav-dd-top>a{min-height:0}
 .nav-dd-btn{position:relative;min-width:0;min-height:0;width:1.4em;height:auto;margin-left:1px;padding:0;border:0;background:transparent;font:inherit;font-size:1em;line-height:inherit;vertical-align:baseline;align-self:center}
 .nav-dd-btn::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+/* nav jump fix 2026-12-16: Around Town pages load around-town.css, which gives the top nav links and logo a 44px minimum height; keep the top nav the same on every page */
+.nav-links>a,.nav-dd-top>a{display:inline;min-height:0;align-items:normal}
+.nav .brand{display:inline;min-height:0;align-items:normal}
+.nav>.wrap{width:min(100% - 2rem,1100px)}
 .nav-dd-menu{position:absolute;top:100%;left:0;z-index:30;min-width:13rem;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid rgba(31,52,41,.18);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .nav-dd-menu[hidden]{display:none}
 .nav-dd-menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;white-space:nowrap}

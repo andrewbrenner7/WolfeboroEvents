@@ -785,6 +785,12 @@ def build(cfg, today, stamp, ec=None):
                "/around-town/past-meetings/planning-board-2026-12-15/", "Planning Board highlights, Dec 15", crumb, subnav,
                built_marker + body, [])
         print("around town: wrote highlights page (%d clips)" % len(hl["clips"]))
+        # Unlisted (Andrew, Dec 16, 2026): the highlights page stays live but is hidden from search engines.
+        hp = ROOT / "around-town" / "past-meetings" / "planning-board-2026-12-15" / "index.html"
+        ht = hp.read_text(encoding="utf-8")
+        if 'name="robots"' not in ht:
+            ht = ht.replace("</title>", '</title>\n  <meta name="robots" content="noindex, nofollow, noarchive" />', 1)
+            hp.write_text(ht, encoding="utf-8")
 
     feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic" and not started(e, now)])
     (ROOT / "town-meetings.ics").write_bytes(feed.encode("utf-8"))

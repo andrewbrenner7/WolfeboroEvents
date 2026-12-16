@@ -17,8 +17,8 @@ past = (ROOT / "around-town" / "past-meetings" / "index.html").read_text(encodin
 
 assert '<link rel="canonical" href="https://wolfeboroevents.com%s" />' % URL in page, "canonical"
 assert "<title>" in page and '<meta name="description" content="' in page, "title and description"
-assert "https://wolfeboroevents.com%s</loc>" % URL in (ROOT / "sitemap.xml").read_text(), "sitemap"
-assert "noindex" not in page
+assert "planning-board-2026-12-15/</loc>" not in (ROOT / "sitemap.xml").read_text(), "unlisted: not in sitemap"
+assert "noindex, nofollow, noarchive" in page, "unlisted page is noindex"
 assert '<a href="/around-town/">Around Town</a>' in page and '<a href="/around-town/past-meetings/">Past Meetings</a>' in page, "breadcrumb"
 assert 'class="nav-links"' in page, "shared nav"
 
@@ -49,13 +49,22 @@ c9 = next(c for c in full if 'data-clip="9"' in c)
 assert "the minutes will confirm the result once they're posted" in html.unescape(c9)
 assert not re.search(r"\b(approved|denied|passed|failed|rejected)\b", re.sub(r"<[^>]+>", " ", c9).replace("motion to approve", ""), re.I), "clip 9 states no outcome"
 
-# Past Meetings card links to the page, after its other links
-# The Dec 15 card is on Past Meetings once the meeting is over; on earlier faked build dates it is still upcoming.
-found = [c for c in re.findall(r'<li class="ev k-civic ev-past".*?</li>', past, re.S) if 'data-key="planning-board|2026-12-15|' in c]
-if found:
-    links = re.findall(r'<a href="([^"]+)"[^>]*>([A-Za-z ]+)<', found[0])
-    assert links[-1] == (URL, "Highlights"), "Highlights link on the Dec 15 Planning Board card: %s" % links
-assert sum(1 for c in re.findall(r'<li class="ev k-civic ev-past".*?</li>', past, re.S) if ">Highlights<" in c) == len(found)
+# Unlisted: no Highlights link on the Past Meetings card, and no page links to the highlights page
+assert ">Highlights<" not in past, "Highlights link removed from Past Meetings"
+assert 'name="robots" content="noindex, nofollow, noarchive"' in page, "noindex meta"
+hdr = (ROOT / "_headers").read_text(encoding="utf-8")
+assert "/around-town/past-meetings/planning-board-2026-12-15/\n  X-Robots-Tag: noindex, nofollow, noarchive" in hdr, "X-Robots-Tag header"
+assert "planning-board-2026-12-15" not in (ROOT / "robots.txt").read_text(), "no robots.txt Disallow"
+linking = []
+for f in ROOT.rglob("*"):
+    if f.suffix not in (".html", ".xml", ".json", ".txt", ".ics", ".js", ".webmanifest") or "node_modules" in f.parts:
+        continue
+    rel = f.relative_to(ROOT).as_posix()
+    if rel.startswith(("around-town/past-meetings/planning-board-2026-12-15/", "data/highlights-", "scripts/")) or rel == "_headers":
+        continue
+    if "past-meetings/planning-board-2026-12-15" in f.read_text(encoding="utf-8", errors="ignore"):
+        linking.append(rel)
+assert not linking, "pages linking to the unlisted highlights page: %s" % linking
 
 for bad in ("\u2014", "\u2013"):
     assert bad not in page, "em or en dash"
@@ -65,4 +74,4 @@ assert "Andrew and Julie" not in page
 assert "<title>Wolfeboro Planning Board Highlights, Dec 15, 2026</title>" in page, "page title"
 assert "Witten" not in page and "41 Pleasant" not in page, "agenda spelling and no street address"
 assert "108 Whitten Neck Rd" in page, "application address from the agenda"
-print("ok: highlights page (10 clips, 3 topics, no iframes on load, card link, sitemap)")
+print("ok: highlights page (10 clips, 3 topics, no iframes on load, unlisted, noindex, no links, not in sitemap)")
