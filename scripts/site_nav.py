@@ -75,15 +75,85 @@ def inject_share(text, tags, here):
     return text, False
 
 
+NAV_DD_CSS = """<style id="nav-dd-css">
+.nav-dd{position:relative;display:inline-flex;align-items:center}
+.nav-dd-top{display:inline-flex;align-items:center}
+.nav-dd-top>a{display:inline-flex;align-items:center;min-height:44px}
+.nav-dd-btn{min-width:44px;min-height:44px;margin-left:2px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
+.nav-dd-btn[aria-expanded="true"] span{display:inline-block;transform:rotate(180deg)}
+.nav-dd-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.nav-dd-menu{position:absolute;top:100%;left:0;z-index:30;min-width:13rem;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid rgba(31,52,41,.18);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.nav-dd-menu[hidden]{display:none}
+.nav-dd-menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;white-space:nowrap}
+.nav-dd-menu a:hover{background:rgba(31,52,41,.06)}
+@media (max-width:680px){.nav-dd-menu{left:0;right:auto;max-width:calc(100vw - 2rem)}}
+</style>
+"""
+NAV_DD_JS = """<script id="nav-dd-js">
+(function(){
+  var d = document;
+  function menu(b) { return d.getElementById(b.getAttribute("aria-controls")); }
+  function closeAll(except) {
+    [].forEach.call(d.querySelectorAll(".nav-dd-btn"), function(b) {
+      if (b === except) return;
+      b.setAttribute("aria-expanded", "false");
+      var m = menu(b);
+      if (m) m.hidden = true;
+    });
+  }
+  [].forEach.call(d.querySelectorAll(".nav-dd-btn"), function(b) {
+    b.addEventListener("click", function(e) {
+      e.stopPropagation();
+      var open = b.getAttribute("aria-expanded") === "true";
+      closeAll(b);
+      b.setAttribute("aria-expanded", open ? "false" : "true");
+      var m = menu(b);
+      if (!m) return;
+      m.hidden = open;
+      if (!open) {
+        m.style.left = "0px";
+        m.style.right = "auto";
+        var r = m.getBoundingClientRect();
+        if (r.right > d.documentElement.clientWidth - 8) {
+          m.style.left = "auto";
+          m.style.right = "0px";
+        }
+      }
+    });
+  });
+  d.addEventListener("click", function(e) {
+    if (!e.target.closest || !e.target.closest(".nav-dd")) closeAll();
+  });
+  d.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      var o = d.querySelector('.nav-dd-btn[aria-expanded="true"]');
+      closeAll();
+      if (o) o.focus();
+    }
+  });
+})();
+</script>
+"""
 tags = share_tags()
 
 for rel, here in cfg["pages"].items():
     page = ROOT / rel
     if not page.exists():
         continue
-    links = "".join(
-        '<a href="%s"%s>%s</a>' % (html.escape(i["href"]), ' aria-current="page"' if i["href"] == here else "", html.escape(i["label"]))
-        for i in items)
+    subs = cfg.get("around_town_pages") or []
+    parts = []
+    for i in items:
+        cur = i["href"] == here or (i["href"] == "/around-town/" and here.startswith("/around-town/"))
+        a = '<a href="%s"%s>%s</a>' % (html.escape(i["href"]), ' aria-current="page"' if cur else "", html.escape(i["label"]))
+        if i["href"] == "/around-town/" and subs:
+            menu = "".join('<li><a href="%s"%s>%s</a></li>' % (html.escape(x["href"]), ' aria-current="page"' if x["href"] == here else "", html.escape(x["label"]))
+                           for x in subs)
+            a = ('<span class="nav-dd"><span class="nav-dd-top">%s<button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="nav-dd-at" '
+                 'aria-label="Around Town pages"><span aria-hidden="true">&#9662;</span></button></span>'
+                 '<ul class="nav-dd-menu" id="nav-dd-at" hidden><li><a href="/around-town/"%s>Around Town home</a></li>%s</ul></span>'
+                 % (a, ' aria-current="page"' if here == "/around-town/" else "", menu))
+        parts.append(a)
+    links = "".join(parts)
     nav_html = '<nav class="nav-links" aria-label="Site">%s</nav>' % links
     text = page.read_text(encoding="utf-8")
     notes = []
@@ -93,6 +163,11 @@ for rel, here in cfg["pages"].items():
     elif '<nav class="nav-links" aria-label="Site">' in text:
         text = re.sub(r'<nav class="nav-links" aria-label="Site">.*?</nav>', nav_html, text)
         notes.append("nav")
+    if subs and "nav-dd-btn" in text:
+        if 'id="nav-dd-css"' not in text:
+            text = text.replace("</head>", NAV_DD_CSS + "</head>", 1)
+        if 'id="nav-dd-js"' not in text:
+            text = text.replace("</body>", NAV_DD_JS + "</body>", 1)
     text, added = inject_share(text, tags, here)
     if added:
         notes.append("og")

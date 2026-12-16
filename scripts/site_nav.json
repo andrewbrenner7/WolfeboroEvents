@@ -34,6 +34,33 @@
     "join/index.html": "/join/",
     "outdoors/index.html": "/outdoors/",
     "restaurants/index.html": "/restaurants/",
-    "around-town/index.html": "/around-town/"
-  }
+    "around-town/index.html": "/around-town/",
+    "around-town/meetings/index.html": "/around-town/meetings/",
+    "around-town/past-meetings/index.html": "/around-town/past-meetings/",
+    "around-town/classes/index.html": "/around-town/classes/",
+    "around-town/library/index.html": "/around-town/library/",
+    "around-town/rec/index.html": "/around-town/rec/"
+  },
+  "around_town_pages": [
+    {
+      "label": "Town Meetings",
+      "href": "/around-town/meetings/"
+    },
+    {
+      "label": "Past Meetings",
+      "href": "/around-town/past-meetings/"
+    },
+    {
+      "label": "Classes",
+      "href": "/around-town/classes/"
+    },
+    {
+      "label": "Library",
+      "href": "/around-town/library/"
+    },
+    {
+      "label": "Rec and Town Info",
+      "href": "/around-town/rec/"
+    }
+  ]
 }
