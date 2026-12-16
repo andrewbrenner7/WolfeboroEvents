@@ -15,3 +15,9 @@
   Content-Type: application/javascript; charset=utf-8
   Cache-Control: public, max-age=0, must-revalidate
   Service-Worker-Allowed: /
+
+# Unlisted Planning Board highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this)
+/around-town/past-meetings/planning-board-2026-12-15/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/planning-board-2026-12-15
+  X-Robots-Tag: noindex, nofollow, noarchive
