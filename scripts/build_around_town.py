@@ -375,7 +375,7 @@ def past_cards(ec, past_events, pm, today, now=None):
             same = [r for r in rows if (r["board"], r["date"]) == (b, d) and not r.get("event")]
             hit = same if len(same) == 1 else []
         rec = {"youtube_live_url": e.get("youtube_live_url"), "url": e["url"], "time": e.get("time"), "start_time": e.get("start_time"),
-               "venue": e.get("venue"), "id": e["id"]}
+               "venue": e.get("venue"), "id": e["id"], "highlights_url": e.get("highlights_url")}
         if hit:
             r = hit[0]
             merged += 1
@@ -425,6 +425,8 @@ def past_meetings_html(ec, rows, pm, now=None):
             links.append('<a href="%s">Agenda<span class="ev-sr">: %s, %s</span></a>' % (E(r["agenda_url"]), E(r["title"]), ec.mon_d(d)))
         if r.get("minutes_url"):
             links.append('<a href="%s">Minutes<span class="ev-sr">: %s, %s</span></a>' % (E(r["minutes_url"]), E(r["title"]), ec.mon_d(d)))
+        if ev.get("highlights_url"):
+            links.append('<a href="%s">Highlights<span class="ev-sr">: %s, %s</span></a>' % (E(ev["highlights_url"]), E(r["title"]), ec.mon_d(d)))
         ym = (d.year, d.month)
         if ym != cur:
             if cur:
@@ -446,6 +448,97 @@ def past_meetings_html(ec, rows, pm, now=None):
     return section("past-meetings", "Past meetings",
                    "Missed one? WACM records most town meetings. Recordings, agendas and minutes for the last 12 months are here. Older ones are on WACM's YouTube channel.",
                    body), counts
+
+
+HL_TOPICS = [
+    ("demolition-review", "Demolition review ordinance", lambda t: t.startswith("Proposed demolition review")),
+    ("short-term-rentals", "Short-term rentals", lambda t: t.startswith("Short-term rental")),
+    ("minutes", "Meeting minutes", lambda t: t.startswith("Meeting minutes")),
+]
+# Display wording reviewed by Copy Humanizer (Dec 16, 2026); "Whitten Neck" follows the Dec 15 agenda spelling.
+HL_TITLES = {
+    6: "Question about the immediate neighborhood impact criterion",
+    10: "Board discusses AI-transcribed November 10 minutes",
+}
+HL_SUMMARIES = {
+    1: "Resident Scott Isabelle speaks against the proposed demolition review ordinance, saying it is overly broad. He says it would cover almost everything built before 1976, which he puts at about a third of residential properties.",
+    2: "A board member asks whether the proposed demolition review committee would have regulatory authority. The Select Board would appoint the committee, and it would include Heritage Commission members. The board member notes that a 2016 warrant article said the Heritage Commission has no regulatory authority.",
+    3: "The board talks about when to revise the ordinance. It proposes a joint meeting with the Heritage Commission on January 5, if that date works, and a public hearing on January 19. Board members' notes will go to the Heritage Commission.",
+    4: "Resident Peter Schneider tells the board that the Whitten Neck Farms Homeowners Association voted unanimously at its annual meeting to tell the board it opposes the short-term rental application for 108 Whitten Neck Rd.",
+    5: "Resident Lori Porter says short-term rentals are appearing across neighborhoods and asks whether Wolfeboro has decided on a cap.",
+    6: "A resident asks which neighborhood the immediate neighborhood impact criterion was meant to protect, citing opposition from associations representing about 150 houses. A board member replies that it protects all neighborhoods, but neighbors don't vote on how a property is used in zoning matters.",
+    7: "A board member asks whether to raise a minimum stay with the applicant. An audience member asks how that would be fair to earlier applicants. The chair says the public hearing is done and the time to speak is over.",
+    9: "After a motion to approve the short-term rental application, the motion is amended to require code enforcement officer and fire safety approvals, and the chair calls for the vote. The vote is in the recording, and the minutes will confirm the result once they're posted.",
+    10: "Reviewing the November 10 minutes, board members say parts don't make sense, and one says they're not in favor of AI transcription. The board moves to table those minutes to the next meeting.",
+}
+HL_SPEAKERS = {
+    1: "Resident",
+    4: "Peter Schneider, resident",
+    5: "Lori Porter, resident of Whitten Neck",
+    2: "Planning Board members; names not stated",
+    3: "Planning Board members; names not stated",
+    9: "Planning Board members and Planning Board chair; names not stated",
+    10: "Planning Board members; names not stated",
+}
+
+
+def hl_time(sec):
+    sec = int(sec)
+    h, m, s = sec // 3600, (sec % 3600) // 60, sec % 60
+    return "%d:%02d:%02d" % (h, m, s) if h else "%d:%02d" % (m, s)
+
+
+def highlights_html(hl, agenda):
+    vid = hl["video_id"]
+    full = "https://www.youtube.com/watch?v=" + vid
+    top = ['<section class="ev-sec at-sec hl-top" id="highlights" aria-labelledby="highlights-h"><div class="ev-wrap">',
+           '<h2 class="section-title" id="highlights-h">Meeting and public hearings</h2>',
+           '<p class="ev-sub">Tuesday, December 15, 2026, 7 p.m., Wolfeboro Town Hall. Short clips from the WACM recording, grouped by topic.</p>',
+           '<p class="hl-links"><a class="at-btn" href="%s" target="_blank" rel="noopener">Watch the full recording<span class="ev-sr"> (opens in a new tab)</span></a>' % E(full)]
+    if agenda:
+        top.append('<a class="at-btn" href="%s">Agenda</a>' % E(agenda))
+    top.append('</p><p class="hl-note">Clip times can be off by a few seconds.</p>')
+    groups = {k: [] for k, _l, _f in HL_TOPICS}
+    for c in hl["clips"]:
+        for k, _l, f in HL_TOPICS:
+            if f(c["topic"]):
+                groups[k].append(c)
+                break
+        else:
+            raise ValueError("highlight clip %s has no topic group: %s" % (c["number"], c["topic"]))
+    chips = "".join('<a class="ev-chip hl-chip" href="#%s">%s<span class="ev-n">%d</span></a>' % (k, E(l), len(groups[k]))
+                    for k, l, _f in HL_TOPICS if groups[k])
+    top.append('<nav class="hl-topics" aria-label="Jump to a topic">%s</nav></div></section>' % chips)
+    out = ["".join(top)]
+    thumb = "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid
+    for k, label, _f in HL_TOPICS:
+        if not groups[k]:
+            continue
+        cards = []
+        for c in groups[k]:
+            n, st, en = c["number"], int(c["start_seconds"]), int(c["end_seconds"])
+            title = HL_TITLES.get(n, c["title"])
+            summary = HL_SUMMARIES.get(n, c["summary"])
+            speaker = HL_SPEAKERS.get(n, c["speaker"])
+            t = hl_time(st)
+            embed = "https://www.youtube-nocookie.com/embed/%s?start=%d&amp;end=%d&amp;autoplay=1" % (vid, st, en)
+            cards.append(
+                '<li class="hl-card" data-clip="%d"><div class="hl-player">'
+                '<button type="button" class="hl-play" data-embed="%s" aria-label="Play clip %d: %s, from %s in the recording">'
+                '<img src="%s" alt="" loading="lazy" width="480" height="360" decoding="async">'
+                '<span class="hl-play-icon" aria-hidden="true"></span><span class="hl-stamp" aria-hidden="true">%s</span></button></div>'
+                '<div class="hl-body"><h4>%s</h4><p class="hl-sum">%s</p>'
+                '<p class="hl-meta"><span class="hl-speaker">Speaker: %s</span>'
+                '<a class="hl-time" href="%s&amp;t=%d" target="_blank" rel="noopener">%s in the full recording<span class="ev-sr"> (opens in a new tab)</span></a></p>'
+                '</div></li>'
+                % (n, embed, n, E(title), t, thumb, t, E(title), E(summary), E(speaker), E(full), st, t))
+        out.append('<section class="ev-sec at-sec hl-topic" id="%s" aria-labelledby="%s-h"><div class="ev-wrap">'
+                   '<h2 class="section-title" id="%s-h">%s</h2><ol class="hl-list">%s</ol></div></section>'
+                   % (k, k, k, E(label), "".join(cards)))
+    out.append('<div class="ev-wrap at-xlink"><p class="hl-note">Clips play from WACM\'s recording on YouTube. '
+               '<a href="%s" target="_blank" rel="noopener">Watch the full recording<span class="ev-sr"> (opens in a new tab)</span></a>.</p></div>' % E(full))
+    out.append('<script defer src="/assets/events/highlights.js"></script>')
+    return "\n".join(out)
 
 
 def build(cfg, today, stamp, ec=None):
@@ -675,6 +768,23 @@ def build(cfg, today, stamp, ec=None):
                   % "".join('<a href="/around-town/%s/">%s</a>' % (s2, E(l2)) for s2, l2 in others))
         render(title, desc, "/around-town/%s/" % slug, label, crumb, subnav, built_marker + body, ld_for.get(slug, []))
     print("around town: wrote hub and %d subpages" % len(pages))
+
+    hl_path = ROOT / "data" / "highlights-planning-board-2026-12-15.json"
+    if hl_path.is_file():
+        hl = json.loads(hl_path.read_text(encoding="utf-8"))
+        pb = next((e for e in data["events"] if e["id"] == "planning-board-hearing-wolfeboro-2026-12-15"), None)
+        agenda = pb["url"] if pb else None
+        body = highlights_html(hl, agenda)
+        crumb = ('    <nav class="at-crumb" aria-label="Breadcrumb"><a href="/around-town/">Around Town</a>'
+                 '<span aria-hidden="true"> / </span><a href="/around-town/past-meetings/">Past Meetings</a>'
+                 '<span aria-hidden="true"> / </span><span aria-current="page">Planning Board highlights, Dec 15</span></nav>\n')
+        subnav = ('<nav class="at-subnav" aria-label="Around Town pages"><a class="at-back" href="/around-town/past-meetings/">Back to Past Meetings</a>'
+                  '<a href="/around-town/meetings/">Town Meetings</a></nav>')
+        render("Wolfeboro Planning Board Highlights, Dec 15, 2026",
+               "Short clips from the Dec 15, 2026 Wolfeboro Planning Board meeting and public hearings, grouped by topic, with speakers and timestamps in the full WACM recording.",
+               "/around-town/past-meetings/planning-board-2026-12-15/", "Planning Board highlights, Dec 15", crumb, subnav,
+               built_marker + body, [])
+        print("around town: wrote highlights page (%d clips)" % len(hl["clips"]))
 
     feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic" and not started(e, now)])
     (ROOT / "town-meetings.ics").write_bytes(feed.encode("utf-8"))
