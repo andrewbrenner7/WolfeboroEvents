@@ -11,13 +11,13 @@
     gtag('js', new Date());
     gtag('config', 'G-45168SST43', { linker: { domains: ['wolfeboroevents.com'] } });
   </script>
-  <title>Around Town in Wolfeboro: Town Meetings, Classes and Programs</title>
-  <meta name="description" content="Wolfeboro town board meetings, Makers Mill classes for adults and kids, library programs, rec and sports info, meeting recordings and town links." />
-  <link rel="canonical" href="https://wolfeboroevents.com/around-town/" />
-  <meta property="og:title" content="Around Town in Wolfeboro: Town Meetings, Classes and Programs" />
-  <meta property="og:description" content="Wolfeboro town board meetings, Makers Mill classes for adults and kids, library programs, rec and sports info, meeting recordings and town links." />
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <meta property="og:title" content="{{TITLE}}" />
+  <meta property="og:description" content="{{DESCRIPTION}}" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://wolfeboroevents.com/around-town/" />
+  <meta property="og:url" content="{{CANONICAL}}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -345,7 +345,7 @@
 {{JSONLD}}
   </script>
   <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Around Town in Wolfeboro: Town Meetings, Classes and Programs", "description": "Wolfeboro town board meetings, Makers Mill classes for adults and kids, library programs, rec and sports info, meeting recordings and town links.", "url": "https://wolfeboroevents.com/around-town/", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Wolfeboro Events", "url": "https://wolfeboroevents.com/"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "{{TITLE}}", "description": "{{DESCRIPTION}}", "url": "{{CANONICAL}}", "inLanguage": "en-US", "isPartOf": {"@type": "WebSite", "name": "Wolfeboro Events", "url": "https://wolfeboroevents.com/"}}
   </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#c2410c" />
@@ -360,10 +360,10 @@
   <main>
   <section class="page-head"><div class="wrap narrow">
     <p class="eyebrow">Wolfeboro, New Hampshire</p>
-    <h1>Around Town</h1>
+{{CRUMB}}    <h1>{{H1}}</h1>
     <p class="sub">{{UPDATED}}</p>
     <p class="ev-intro">Town meetings, classes, library programs and rec info for people who live here.</p>
-    <p class="toc"><a href="#this-week">This week</a> · <a href="#town-meetings">Town meetings</a> · <a href="#past-meetings">Past meetings</a> · <a href="#classes">Classes</a> · <a href="#rec">Rec and sports</a> · <a href="#library">Library</a> · <a href="#town-links">Town links</a></p>
+{{TOC}}
   </div></section>
 {{AROUND_TOWN}}
 <section class="guide-sec"><div class="wrap narrow"><p class="footnote">We check these dates against the organizer's page, but plans change, so check their link before you go. Concerts, markets and the big community events are on the <a href="/#coming-up">Events page</a>.</p>

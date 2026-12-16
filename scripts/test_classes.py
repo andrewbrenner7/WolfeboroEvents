@@ -17,7 +17,7 @@ _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
 import testlib  # noqa: E402
 
 page = (ROOT / "index.html").read_text(encoding="utf-8")
-at_page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+at_page = (ROOT / "around-town" / "classes" / "index.html").read_text(encoding="utf-8")
 feed = (ROOT / "calendar.ics").read_text(encoding="utf-8").replace("\n ", "")
 data_path = ROOT / "data" / "events.json"
 legacy_path = ROOT / "events" / "events-wolfeboro-v2.json"

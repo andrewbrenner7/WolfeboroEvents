@@ -22,7 +22,7 @@ import sys as _s, pathlib as _p
 _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
 import testlib  # noqa: E402
 TODAY = testlib.today()
-page = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+page = (ROOT / "around-town" / "past-meetings" / "index.html").read_text(encoding="utf-8")
 _m = __import__("re").search(r'data-built-at="([^"]+)"', page)
 NOW = dt.datetime.fromisoformat(_m.group(1)) if _m else dt.datetime.combine(TODAY, dt.time(0, 0))
 data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))

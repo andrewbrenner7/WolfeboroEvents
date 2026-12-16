@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert current.read_bytes() == legacy.read_bytes()
 
 # Events page plus Around Town (meetings, classes, library, rec live there).
-page = (ROOT / "index.html").read_text(encoding="utf-8") + (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+page = (ROOT / "index.html").read_text(encoding="utf-8") + testlib.around_town_all()
 today = testlib.today().isoformat()
 at_cats = {"civic", "classes", "library", "rec"}
 missing = []

@@ -52,3 +52,17 @@ def has_started(ev, now=None):
         return False
     st = ev.get("start_time")
     return bool(st) and st <= now.strftime("%H:%M")
+
+
+def around_town_pages(root=ROOT):
+    """Around Town was split (Dec 16, 2026) into a hub plus 5 subpages. Returns {path: html}."""
+    base = pathlib.Path(root) / "around-town"
+    out = {"/around-town/": (base / "index.html").read_text(encoding="utf-8")}
+    for slug in ("meetings", "past-meetings", "classes", "library", "rec"):
+        out["/around-town/%s/" % slug] = (base / slug / "index.html").read_text(encoding="utf-8")
+    return out
+
+
+def around_town_all(root=ROOT):
+    """All Around Town pages joined, for checks that used to read the single page."""
+    return "\n".join(around_town_pages(root).values())

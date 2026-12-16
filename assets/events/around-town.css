@@ -19,3 +19,25 @@
 .at-sec .ev-chip .ev-n{margin-left:6px}
 .ev-body{min-width:0}
 .ev-meta,.ev-sum{overflow-wrap:anywhere}
+/* Around Town hub and subpages (split, Dec 2026) */
+.at-crumb{font-size:.95rem;margin:0 0 .5rem}
+.at-crumb a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.at-subnav{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:1rem}
+.at-subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--ev-line,#d8d2c4);border-radius:999px;text-decoration:none;font-weight:600;background:#fff}
+.at-subnav a.at-back{background:transparent}
+.at-tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.at-tile{min-width:0}
+.at-tile-link{display:flex;flex-direction:column;gap:6px;height:100%;min-height:44px;padding:16px;border:1px solid var(--ev-line,#d8d2c4);border-radius:12px;background:#fff;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+.at-tile-link:hover{border-color:var(--ev-link,#2f4a3c)}
+.at-tile-title{font-size:1.2rem;font-weight:700;color:var(--ev-link,#2f4a3c);text-decoration:underline;text-underline-offset:.15em}
+.at-tile-line{font-size:.98rem}
+.at-tile-meta{font-size:.92rem;color:var(--ev-muted,#4f5d55);font-weight:600}
+.at-xlink{margin:18px auto}
+.at-btn{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--ev-line,#d8d2c4);border-radius:10px;background:#fff;font-weight:700;text-decoration:none}
+@media (max-width:600px){.at-tiles{grid-template-columns:1fr}}
+/* Phone tap targets and wrapping filters on the Around Town pages */
+.at-filters.ev-row{flex-wrap:wrap;overflow:visible}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.at-week a,.at-recs a,.ev-body h4 a,.ev-meta a,.ev-sub a,.footnote a,.suggest a,footer a,.at-feed a,.at-info a{display:inline-flex;align-items:center;min-height:44px}
+.ev-fine a,.at-info h3 a{display:inline-flex;align-items:center;min-height:44px}
