@@ -67,11 +67,12 @@ for c in cards:
     w = re.search(r'<p class="ev-watch">(.*?)</p>', c, re.S)
     labels = re.findall(r'<a href="[^"]+"[^>]*>([A-Za-z ]+)<', w.group(1)) if w else []
     assert labels or re.search(r"<h4><a href=", c), "past card with no link"
-    assert labels == [l for l in ("Watch the recording", "Agenda", "Minutes") if l in labels], "link order: %s" % labels
+    assert labels == [l for l in ("Watch the recording", "Agenda", "Minutes", "Highlights") if l in labels], "link order: %s" % labels
     assert "pending" not in c.lower()
     for u in re.findall(r'<a href="([^"]+)"', c):
         u = html.unescape(u)
-        assert u.startswith(ALLOWED), "unexpected link host: %s" % u
+        # official links, or an internal Highlights page under /around-town/
+        assert u.startswith(ALLOWED) or (u.startswith("/around-town/") and ">Highlights<" in c), "unexpected link host: %s" % u
     if 'data-chips="school-board"' in c:
         assert "Agenda" not in labels and "Minutes" not in labels, "GWRSD cards have the recording only"
 for r in rows:
