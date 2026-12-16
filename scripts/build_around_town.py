@@ -455,13 +455,26 @@ HL_TOPICS = [
     ("short-term-rentals", "Short-term rentals", lambda t: t.startswith("Short-term rental")),
     ("minutes", "Meeting minutes", lambda t: t.startswith("Meeting minutes")),
 ]
+# Display wording reviewed by Copy Humanizer (Dec 16, 2026); "Whitten Neck" follows the Dec 15 agenda spelling.
+HL_TITLES = {
+    6: "Question about the immediate neighborhood impact criterion",
+    10: "Board discusses AI-transcribed November 10 minutes",
+}
 HL_SUMMARIES = {
-    9: "After a motion to approve the short-term rental application, the motion is amended to require code enforcement officer and fire safety approvals, and the chair calls for the vote. The vote is in the recording, and the outcome will be confirmed when the minutes are posted.",
+    1: "Resident Scott Isabelle speaks against the proposed demolition review ordinance, saying it is overly broad. He says it would cover almost everything built before 1976, which he puts at about a third of residential properties.",
+    2: "A board member asks whether the proposed demolition review committee would have regulatory authority. The Select Board would appoint the committee, and it would include Heritage Commission members. The board member notes that a 2016 warrant article said the Heritage Commission has no regulatory authority.",
+    3: "The board talks about when to revise the ordinance. It proposes a joint meeting with the Heritage Commission on January 5, if that date works, and a public hearing on January 19. Board members' notes will go to the Heritage Commission.",
+    4: "Resident Peter Schneider tells the board that the Whitten Neck Farms Homeowners Association voted unanimously at its annual meeting to tell the board it opposes the short-term rental application for 108 Whitten Neck Rd.",
+    5: "Resident Lori Porter says short-term rentals are appearing across neighborhoods and asks whether Wolfeboro has decided on a cap.",
+    6: "A resident asks which neighborhood the immediate neighborhood impact criterion was meant to protect, citing opposition from associations representing about 150 houses. A board member replies that it protects all neighborhoods, but neighbors don't vote on how a property is used in zoning matters.",
+    7: "A board member asks whether to raise a minimum stay with the applicant. An audience member asks how that would be fair to earlier applicants. The chair says the public hearing is done and the time to speak is over.",
+    9: "After a motion to approve the short-term rental application, the motion is amended to require code enforcement officer and fire safety approvals, and the chair calls for the vote. The vote is in the recording, and the minutes will confirm the result once they're posted.",
+    10: "Reviewing the November 10 minutes, board members say parts don't make sense, and one says they're not in favor of AI transcription. The board moves to table those minutes to the next meeting.",
 }
 HL_SPEAKERS = {
-    1: "Scott Isabelle, resident of 41 Pleasant Street",
+    1: "Resident",
     4: "Peter Schneider, resident",
-    5: "Lori Porter, resident of Witten Neck",
+    5: "Lori Porter, resident of Whitten Neck",
     2: "Planning Board members; names not stated",
     3: "Planning Board members; names not stated",
     9: "Planning Board members and Planning Board chair; names not stated",
@@ -479,12 +492,12 @@ def highlights_html(hl, agenda):
     vid = hl["video_id"]
     full = "https://www.youtube.com/watch?v=" + vid
     top = ['<section class="ev-sec at-sec hl-top" id="highlights" aria-labelledby="highlights-h"><div class="ev-wrap">',
-           '<h2 class="section-title" id="highlights-h">Planning Board meeting and public hearings, Dec 15, 2026</h2>',
-           '<p class="ev-sub">Tuesday, December 15, 2026, 7 p.m., Wolfeboro Town Hall. These are short clips from the WACM recording, grouped by topic.</p>',
+           '<h2 class="section-title" id="highlights-h">Meeting and public hearings</h2>',
+           '<p class="ev-sub">Tuesday, December 15, 2026, 7 p.m., Wolfeboro Town Hall. Short clips from the WACM recording, grouped by topic.</p>',
            '<p class="hl-links"><a class="at-btn" href="%s" target="_blank" rel="noopener">Watch the full recording<span class="ev-sr"> (opens in a new tab)</span></a>' % E(full)]
     if agenda:
         top.append('<a class="at-btn" href="%s">Agenda</a>' % E(agenda))
-    top.append('</p><p class="hl-note">Clip times are approximate and may be off by a few seconds.</p>')
+    top.append('</p><p class="hl-note">Clip times can be off by a few seconds.</p>')
     groups = {k: [] for k, _l, _f in HL_TOPICS}
     for c in hl["clips"]:
         for k, _l, f in HL_TOPICS:
@@ -504,7 +517,7 @@ def highlights_html(hl, agenda):
         cards = []
         for c in groups[k]:
             n, st, en = c["number"], int(c["start_seconds"]), int(c["end_seconds"])
-            title = c["title"]
+            title = HL_TITLES.get(n, c["title"])
             summary = HL_SUMMARIES.get(n, c["summary"])
             speaker = HL_SPEAKERS.get(n, c["speaker"])
             t = hl_time(st)
@@ -767,7 +780,7 @@ def build(cfg, today, stamp, ec=None):
                  '<span aria-hidden="true"> / </span><span aria-current="page">Planning Board highlights, Dec 15</span></nav>\n')
         subnav = ('<nav class="at-subnav" aria-label="Around Town pages"><a class="at-back" href="/around-town/past-meetings/">Back to Past Meetings</a>'
                   '<a href="/around-town/meetings/">Town Meetings</a></nav>')
-        render("Planning Board Highlights, Dec 15, 2026: Wolfeboro Public Hearing Clips",
+        render("Wolfeboro Planning Board Highlights, Dec 15, 2026",
                "Short clips from the Dec 15, 2026 Wolfeboro Planning Board meeting and public hearings, grouped by topic, with speakers and timestamps in the full WACM recording.",
                "/around-town/past-meetings/planning-board-2026-12-15/", "Planning Board highlights, Dec 15", crumb, subnav,
                built_marker + body, [])
