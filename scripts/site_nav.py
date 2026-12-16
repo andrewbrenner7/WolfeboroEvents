@@ -82,6 +82,12 @@ NAV_DD_CSS = """<style id="nav-dd-css">
 .nav-dd-btn{min-width:44px;min-height:44px;margin-left:2px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:8px}
 .nav-dd-btn[aria-expanded="true"] span{display:inline-block;transform:rotate(180deg)}
 .nav-dd-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+/* nav fix 2026-12-16: keep the arrow toggle the same height and baseline as the other nav links, and compact so the menu wraps consistently */
+.nav-links{align-items:center}
+.nav-dd,.nav-dd-top{align-items:center}
+.nav-dd-top>a{min-height:0}
+.nav-dd-btn{position:relative;min-width:0;min-height:0;width:1.4em;height:auto;margin-left:1px;padding:0;border:0;background:transparent;font:inherit;font-size:1em;line-height:inherit;vertical-align:baseline;align-self:center}
+.nav-dd-btn::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 .nav-dd-menu{position:absolute;top:100%;left:0;z-index:30;min-width:13rem;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid rgba(31,52,41,.18);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .nav-dd-menu[hidden]{display:none}
 .nav-dd-menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:6px;white-space:nowrap}
@@ -164,7 +170,10 @@ for rel, here in cfg["pages"].items():
         text = re.sub(r'<nav class="nav-links" aria-label="Site">.*?</nav>', nav_html, text)
         notes.append("nav")
     if subs and "nav-dd-btn" in text:
-        if 'id="nav-dd-css"' not in text:
+        if 'id="nav-dd-css"' in text:
+            # refresh the dropdown styles so CSS changes reach pages that already carry the block
+            text = re.sub(r'<style id="nav-dd-css">.*?</style>', lambda m: NAV_DD_CSS, text, count=1, flags=re.S)
+        else:
             text = text.replace("</head>", NAV_DD_CSS + "</head>", 1)
         if 'id="nav-dd-js"' not in text:
             text = text.replace("</body>", NAV_DD_JS + "</body>", 1)
