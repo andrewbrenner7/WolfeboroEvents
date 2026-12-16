@@ -569,33 +569,113 @@ def build(cfg, today, stamp, ec=None):
                 item["organizer"] = {"@type": "Organization", "name": ev["organizer"]}
             ld.append(item)
 
-    secs = [
-        section("this-week", "This week", "The next 7 days of meetings, classes and programs.", week_body),
-        section("town-meetings", "Town meetings", "Every Wolfeboro board and committee meeting we know of, with the agenda link. WACM streams many of them live.", meet_body, True),
-        past_html,
-        section("classes", "Classes", "Hands-on classes at Makers Mill, for adults and for kids and teens.", class_body, True),
-        section("rec", "Rec and sports", "Skiing, skating and rec programs around town.", rec_body),
-        section("library", "Library and programs", "Talks, storytimes and book clubs at Wolfeboro Public Library.", lib_body, True),
-        section("town-links", "Useful town links", "", useful_body),
-    ]
     checked = ec.latest_checked_date({"last_checked": at["verified_on"], "events": entries})
     updated = "Updated %s %d. Dates checked against each organizer's page on %s." % (ec.MONTHS[checked.month - 1], checked.year, ec.mon_d(checked))
     tpl = (ROOT / "scripts" / "around_town_template.html").read_text(encoding="utf-8")
-    out = (tpl.replace("{{UPDATED}}", E(updated))
-              .replace("{{AROUND_TOWN}}", "\n".join(secs))
-              .replace("{{JSONLD}}", json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")))
-    if "{{" in out:
-        raise ec.DataError("around town template still has an unfilled {{placeholder}}")
-    for d in DASHES:
-        if d in out:
-            raise ec.DataError("an em or en dash slipped into the Around Town page; please reword the data")
-    visible_text = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?<\/script>", " ", out, flags=re.S))
-    for pat in BANNED:
-        if pat.search(html.unescape(visible_text)):
-            raise ec.DataError("banned wording on the Around Town page: %s" % pat.pattern)
-    dest = ROOT / "around-town" / "index.html"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(out, encoding="utf-8")
+    site_url = "https://" + DOMAIN
+
+    def render(title, desc, path, h1, crumb, toc, body, ld_items):
+        out = (tpl.replace("{{TITLE}}", E(title))
+                  .replace("{{DESCRIPTION}}", E(desc))
+                  .replace("{{CANONICAL}}", site_url + path)
+                  .replace("{{H1}}", E(h1))
+                  .replace("{{CRUMB}}", crumb)
+                  .replace("{{TOC}}", toc)
+                  .replace("{{UPDATED}}", E(updated))
+                  .replace("{{AROUND_TOWN}}", body)
+                  .replace("{{JSONLD}}", json.dumps(ld_items, ensure_ascii=False, indent=1).replace("</", "<\\/")))
+        if "{{" in out:
+            raise ec.DataError("around town template still has an unfilled {{placeholder}}")
+        for dch in DASHES:
+            if dch in out:
+                raise ec.DataError("an em or en dash slipped into an Around Town page; please reword the data")
+        visible_text = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>", " ", out, flags=re.S))
+        for pat in BANNED:
+            if pat.search(html.unescape(visible_text)):
+                raise ec.DataError("banned wording on an Around Town page: %s" % pat.pattern)
+        dest = ROOT / path.strip("/") / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(out, encoding="utf-8")
+
+    built_marker = '<div hidden data-built-at="%s"></div>' % now.strftime("%Y-%m-%dT%H:%M")
+    meet_sec = section("town-meetings", "Town meetings", "Every Wolfeboro board and committee meeting we know of, with the agenda link. WACM streams many of them live.", meet_body, True)
+    cls_sec = section("classes", "Classes", "Hands-on classes at Makers Mill, for adults and for kids and teens.", class_body, True)
+    rec_sec = section("rec", "Rec and sports", "Skiing, skating and rec programs around town.", rec_body)
+    lib_sec = section("library", "Library and programs", "Talks, storytimes and book clubs at Wolfeboro Public Library.", lib_body, True)
+    links_sec = section("town-links", "Useful town links", "", useful_body)
+    week_sec = section("this-week", "This week", "The next 7 days of meetings, classes and programs.", week_body)
+
+    def first_date(evs):
+        ds = [d for ev in evs for d, _s, _e in dates_ahead(ec, ev, today) if d >= today]
+        return min(ds) if ds else None
+
+    def plural(n, one, many):
+        return "%d %s" % (n, one if n == 1 else many)
+
+    def tile_meta(evs, one, many, empty):
+        fd = first_date(evs)
+        if not evs or not fd:
+            return empty
+        return "%s, next on %s %s" % (plural(len(evs), one, many), ec.WD[fd.weekday()], ec.mon_d(fd))
+
+    tiles = [
+        ("meetings", "Town Meetings", "Upcoming board and committee meetings, with agenda and WACM links.",
+         tile_meta(civic, "meeting", "meetings", "No town meetings are posted yet.")),
+        ("past-meetings", "Past Meetings", "Recordings, agendas and minutes for the last 12 months.",
+         plural(len(past_rows), "past meeting", "past meetings")),
+        ("classes", "Classes", "Makers Mill classes for adults and for kids and teens.",
+         tile_meta(classes, "class", "classes", "No classes are posted right now.")),
+        ("library", "Library", "Library programs, weekly groups and library hours.",
+         tile_meta(library, "program", "programs", "Programs and hours at Wolfeboro Public Library.")),
+        ("rec", "Rec and Town Info", "Skating, skiing, leagues, Parks and Rec, plus useful town links.",
+         "Rec and sports info, hours and town links"),
+    ]
+    tiles_html = ('<section class="ev-sec at-sec at-hub" id="around-town-pages" aria-labelledby="around-town-pages-h"><div class="ev-wrap">'
+                  '<h2 class="section-title" id="around-town-pages-h">Around Town pages</h2><ul class="at-tiles">%s</ul></div></section>'
+                  % "".join('<li class="at-tile"><a class="at-tile-link" href="/around-town/%s/"><span class="at-tile-title">%s</span>'
+                            '<span class="at-tile-line">%s</span><span class="at-tile-meta">%s</span></a></li>'
+                            % (slug, E(t), E(line), E(meta)) for slug, t, line, meta in tiles))
+    hub_toc = ('<nav class="at-subnav" aria-label="Around Town pages"><a href="#this-week">This week</a>%s</nav>'
+               % "".join('<a href="/around-town/%s/">%s</a>' % (slug, E(t)) for slug, t, _l, _m in tiles))
+    redirect_map = {"#town-meetings": "/around-town/meetings/", "#past-meetings": "/around-town/past-meetings/",
+                    "#classes": "/around-town/classes/", "#library": "/around-town/library/", "#rec": "/around-town/rec/",
+                    "#town-links": "/around-town/rec/#town-links", "#rec-and-sports": "/around-town/rec/",
+                    "#library-and-programs": "/around-town/library/", "#useful-town-links": "/around-town/rec/#town-links"}
+    redirect = ('<script>(function(){var m=%s,h=location.hash;if(m[h])location.replace(m[h]+location.search)})();</script>'
+                % json.dumps(redirect_map))
+    hub_body = built_marker + "\n".join([week_sec, tiles_html]) + "\n" + redirect
+    render("Around Town in Wolfeboro: Town Meetings, Classes and Programs",
+           "Wolfeboro town board meetings, Makers Mill classes for adults and kids, library programs, rec and sports info, meeting recordings and town links.",
+           "/around-town/", "Around Town", "", hub_toc, hub_body, [])
+
+    pages = [
+        ("meetings", "Town Meetings", "Town Meetings in Wolfeboro: Upcoming Board and Committee Meetings",
+         "Upcoming Wolfeboro town board and committee meetings, with agendas, WACM live links and a town meetings calendar feed.",
+         meet_sec + '\n<div class="ev-wrap at-xlink"><a class="at-btn" href="/around-town/past-meetings/">Past meetings: recordings, agendas and minutes</a></div>'),
+        ("past-meetings", "Past Meetings", "Past Town Meetings in Wolfeboro: Recordings, Agendas and Minutes",
+         "Recordings, agendas and minutes from Wolfeboro town board meetings over the last 12 months, filterable by board.",
+         past_html + '\n<div class="ev-wrap at-xlink"><a class="at-btn" href="/around-town/meetings/">Upcoming town meetings</a></div>'),
+        ("classes", "Classes", "Classes in Wolfeboro: Makers Mill Classes for Adults and Kids",
+         "Hands-on classes at Makers Mill in Wolfeboro, for adults and for kids and teens.", cls_sec),
+        ("library", "Library", "Wolfeboro Public Library: Programs, Weekly Groups and Hours",
+         "Talks, storytimes and book clubs at Wolfeboro Public Library, plus weekly groups and library hours.", lib_sec),
+        ("rec", "Rec and Town Info", "Rec, Sports and Town Info in Wolfeboro",
+         "Skating, skiing, leagues and Parks and Rec programs in Wolfeboro, plus senior programs, transfer station hours and town links.",
+         rec_sec + "\n" + links_sec),
+    ]
+    names = lambda evs: {ec.clean_title(e["title"]) for e in evs}
+    ld_for = {"classes": [x for x in ld if x["name"] in names(classes)],
+              "library": [x for x in ld if x["name"] in names(library)],
+              "rec": [x for x in ld if x["name"] in names(rec)]}
+    for slug, label, title, desc, body in pages:
+        crumb = ('    <nav class="at-crumb" aria-label="Breadcrumb"><a href="/around-town/">Around Town</a>'
+                 '<span aria-hidden="true"> / </span><span aria-current="page">%s</span></nav>\n' % E(label))
+        others = [(s2, l2) for s2, l2, _t, _d, _b in pages if s2 != slug]
+        subnav = ('<nav class="at-subnav" aria-label="Other Around Town pages"><a class="at-back" href="/around-town/">Back to Around Town</a>%s</nav>'
+                  % "".join('<a href="/around-town/%s/">%s</a>' % (s2, E(l2)) for s2, l2 in others))
+        render(title, desc, "/around-town/%s/" % slug, label, crumb, subnav, built_marker + body, ld_for.get(slug, []))
+    print("around town: wrote hub and %d subpages" % len(pages))
+
     feed, feed_ids = town_feed(ec, data, today, [e for e in entries if e["category"] == "civic" and not started(e, now)])
     (ROOT / "town-meetings.ics").write_bytes(feed.encode("utf-8"))
     print("around town: wrote around-town/index.html (%d meetings %s, %d classes %s, %d library, %d rec, %d info blocks, %d links, %d this week)"
