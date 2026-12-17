@@ -937,10 +937,10 @@
    "category": "civic",
    "tier": 3,
    "summary": "Wolfeboro Budget Committee meeting. The agenda and any changes are on the town calendar page.",
-   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1151",
+   "url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12172026-479",
    "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1151",
    "status": "confirmed",
-   "verified_on": "2026-12-04",
+   "verified_on": "2026-12-17",
    "organizer": "Town of Wolfeboro",
    "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
@@ -2634,6 +2634,103 @@
    "verified_on": "2026-12-14",
    "organizer": "Town of Wolfeboro",
    "in_feed": false
+  },
+  {
+   "id": "makers-mill-get-hooked-crocheting-2027-01-19",
+   "title": "Get Hooked! Let's Start Crocheting, 3-Part Class",
+   "start": "2027-01-19",
+   "end": "2027-02-02",
+   "time": "4 to 6 p.m.",
+   "start_time": "16:00",
+   "end_time": "18:00",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A three-part beginner class on basic crochet stitches, starting a project and working in spaces to make simple granny squares. Adults and youth 14 and up. Registration $65, members and youth $60, plus a $12 materials fee.",
+   "url": "https://www.makersmill.org/events/?eid=14670",
+   "source_url": "https://www.makersmill.org/events/?eid=14670",
+   "status": "confirmed",
+   "verified_on": "2026-12-17",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "occurrences": [
+    {
+     "date": "2027-01-19",
+     "start_time": "16:00",
+     "end_time": "18:00"
+    },
+    {
+     "date": "2027-01-26",
+     "start_time": "16:00",
+     "end_time": "18:00"
+    },
+    {
+     "date": "2027-02-02",
+     "start_time": "16:00",
+     "end_time": "18:00"
+    }
+   ],
+   "audience": "all-ages"
+  },
+  {
+   "id": "makers-mill-hats-headbands-crocheting-102-2027-01-13",
+   "title": "Hats and Headbands: Crocheting 102",
+   "start": "2027-01-13",
+   "end": "2027-01-27",
+   "time": "1:30 to 3:30 p.m.",
+   "start_time": "13:30",
+   "end_time": "15:30",
+   "venue": "Makers Mill, 23 Bay St",
+   "venue_url": "https://www.makersmill.org/",
+   "town": "Wolfeboro",
+   "category": "classes",
+   "tier": 3,
+   "summary": "A three-part crochet class on new stitches and working in the round, making a headband and a hat. Participants should know basic single and double crochet. Adults and youth 12 and up. Registration $60, members $54.",
+   "url": "https://www.makersmill.org/events/?eid=14671",
+   "source_url": "https://www.makersmill.org/events/?eid=14671",
+   "status": "confirmed",
+   "verified_on": "2026-12-17",
+   "organizer": "Makers Mill",
+   "in_feed": false,
+   "occurrences": [
+    {
+     "date": "2027-01-13",
+     "start_time": "13:30",
+     "end_time": "15:30"
+    },
+    {
+     "date": "2027-01-20",
+     "start_time": "13:30",
+     "end_time": "15:30"
+    },
+    {
+     "date": "2027-01-27",
+     "start_time": "13:30",
+     "end_time": "15:30"
+    }
+   ],
+   "audience": "all-ages"
+  },
+  {
+   "id": "wfom-eureka-shoes-9-horses-2027-04-17",
+   "title": "Double Bill: Eureka Shoes and 9 Horses (Wolfeboro Friends of Music)",
+   "start": "2027-04-17",
+   "end": "2027-04-17",
+   "time": "7 p.m.",
+   "venue": "First Congregational Church, 115 South Main St",
+   "venue_url": "https://www.wolfeboroucc.org/",
+   "town": "Wolfeboro",
+   "category": "music",
+   "tier": 3,
+   "summary": "Wolfeboro Friends of Music concert with Eureka Shoes and 9 Horses.",
+   "url": "https://www.wolfeborofriendsofmusic.org/eureka-shoes-and-9-horses",
+   "source_url": "https://www.wolfeborofriendsofmusic.org/eureka-shoes-and-9-horses",
+   "status": "confirmed",
+   "verified_on": "2026-12-17",
+   "start_time": "19:00",
+   "organizer": "Wolfeboro Friends of Music"
   }
  ],
  "annual": [
@@ -2728,6 +2825,14 @@
    "next_confirmed": "not posted",
    "tier": 2,
    "source_url": "https://www.nhbm.org/alton-bay-boat-show/"
+  },
+  {
+   "title": "Wolfeboro Area Restaurant Week",
+   "typical": "mid to late April, about nine days",
+   "next_confirmed": "2027-04-16 to 2027-04-24",
+   "tier": 2,
+   "source_url": "https://www.wolfeborochamber.com/events/wolfeboro-area-restaurant-week-3",
+   "next_text": "Next: Apr 16 to 24, 2027 (details to come)"
   }
  ],
  "timezone": "America/New_York",
