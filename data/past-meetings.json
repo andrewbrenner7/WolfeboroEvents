@@ -1666,7 +1666,7 @@
    "was_live_stream": false,
    "live_url_if_different": null,
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12012026-436",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12012026-436",
    "agenda_title": "Budget Committee Meeting",
    "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
   },
@@ -1706,7 +1706,7 @@
    "was_live_stream": true,
    "live_url_if_different": null,
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12022026-458",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12022026-458",
    "agenda_title": "Select Board Meeting",
    "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
   },
@@ -1767,6 +1767,58 @@
    "time": "4 p.m.",
    "start_time": "16:00",
    "venue": "Training Room, Public Safety Building"
+  },
+  {
+   "board": "budget-committee",
+   "date": "2026-12-14",
+   "title": "14 December 2026 Wolfeboro Budget Committee Meeting",
+   "recording_url": "https://www.youtube.com/watch?v=jKiMf5ziqJk",
+   "video_id": "jKiMf5ziqJk",
+   "was_live_stream": false,
+   "live_url_if_different": null,
+   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-476",
+   "minutes_url": null,
+   "agenda_title": "Budget Committee Meeting",
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
+  },
+  {
+   "board": "budget-committee",
+   "date": "2026-12-08",
+   "title": "8 December 2026 Wolfeboro Budget Committee Meeting",
+   "recording_url": "https://www.youtube.com/watch?v=j0AqUnTxAIQ",
+   "video_id": "j0AqUnTxAIQ",
+   "was_live_stream": false,
+   "live_url_if_different": null,
+   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12082026-460",
+   "minutes_url": null,
+   "agenda_title": "Budget Committee Meeting",
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
+  },
+  {
+   "board": "gwrsd",
+   "date": "2026-12-07",
+   "title": "7 December 2026 Governor Wentworth Regional School District (GWRSD) School Board Meeting",
+   "recording_url": "https://www.youtube.com/watch?v=aUG41Z19BiM",
+   "video_id": "aUG41Z19BiM",
+   "was_live_stream": false,
+   "live_url_if_different": null,
+   "agenda_url": null,
+   "minutes_url": null,
+   "agenda_title": null,
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
+  },
+  {
+   "board": "select-board",
+   "date": "2026-11-30",
+   "title": "30 November 2026 Wolfeboro Select Board Meeting",
+   "recording_url": null,
+   "video_id": null,
+   "was_live_stream": false,
+   "live_url_if_different": null,
+   "agenda_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_11302026-454",
+   "agenda_title": "Select Board Meeting",
+   "source_url": "https://www.wolfeboronh.us/AgendaCenter"
   }
  ],
  "agenda_only": [
