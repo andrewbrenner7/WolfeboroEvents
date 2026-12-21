@@ -2731,6 +2731,28 @@
    "verified_on": "2026-12-17",
    "start_time": "19:00",
    "organizer": "Wolfeboro Friends of Music"
+  },
+  {
+   "id": "zba-wolfeboro-2027-01-25",
+   "title": "Zoning Board of Adjustment meeting",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "time": "6 to 9 p.m.",
+   "start_time": "18:00",
+   "end_time": "21:00",
+   "venue": "Great Hall, Wolfeboro Town Hall, 84 South Main St",
+   "town": "Wolfeboro",
+   "category": "civic",
+   "tier": 3,
+   "summary": "Wolfeboro Zoning Board of Adjustment meeting. The agenda and any changes are on the town calendar page.",
+   "url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1317",
+   "source_url": "https://www.wolfeboronh.us/Calendar.aspx?EID=1317",
+   "status": "confirmed",
+   "verified_on": "2026-12-21",
+   "organizer": "Town of Wolfeboro",
+   "in_feed": false,
+   "watch_url": "https://wacm-nh.org/",
+   "board": "zba"
   }
  ],
  "annual": [
