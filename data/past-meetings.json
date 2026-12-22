@@ -1761,7 +1761,7 @@
    "was_live_stream": true,
    "live_url_if_different": null,
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12092026-465",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12092026-465",
    "agenda_title": "Police Commission Meeting",
    "source_url": "https://www.youtube.com/@WACM-Wolfeboro",
    "time": "4 p.m.",
@@ -1777,7 +1777,7 @@
    "was_live_stream": false,
    "live_url_if_different": null,
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-476",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12142026-476",
    "agenda_title": "Budget Committee Meeting",
    "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
   },
@@ -1790,7 +1790,7 @@
    "was_live_stream": false,
    "live_url_if_different": null,
    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12082026-460",
-   "minutes_url": null,
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12082026-460",
    "agenda_title": "Budget Committee Meeting",
    "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
   },
@@ -1819,6 +1819,19 @@
    "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_11302026-454",
    "agenda_title": "Select Board Meeting",
    "source_url": "https://www.wolfeboronh.us/AgendaCenter"
+  },
+  {
+   "board": "zba",
+   "date": "2026-12-14",
+   "title": "14 December 2026 Wolfeboro Zoning Board of Adjustment (ZBA) Meeting",
+   "recording_url": "https://www.youtube.com/watch?v=G2Gg4aqLoMQ",
+   "video_id": "G2Gg4aqLoMQ",
+   "was_live_stream": true,
+   "live_url_if_different": null,
+   "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-473",
+   "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12142026-473",
+   "agenda_title": "ZBA Meeting",
+   "source_url": "https://www.youtube.com/@WACM-Wolfeboro"
   }
  ],
  "agenda_only": [
