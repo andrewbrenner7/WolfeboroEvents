@@ -64,3 +64,9 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /around-town/past-meetings/budget-committee-2026-12-08
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted GWRSD School Board Dec 7 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/gwrsd-2026-12-07/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/gwrsd-2026-12-07
+  X-Robots-Tag: noindex, nofollow, noarchive
