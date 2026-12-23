@@ -488,38 +488,40 @@ def hl_time(sec):
     return "%d:%02d:%02d" % (h, m, s) if h else "%d:%02d" % (m, s)
 
 
-def highlights_html(hl, agenda):
+def highlights_html(hl, agenda, heading="Meeting and public hearings", sub=None, topics=None, pb_wording=True):
     vid = hl["video_id"]
     full = "https://www.youtube.com/watch?v=" + vid
+    topics = topics or HL_TOPICS
+    sub = sub or "Tuesday, December 15, 2026, 7 p.m., Wolfeboro Town Hall. Short clips from the WACM recording, grouped by topic."
     top = ['<section class="ev-sec at-sec hl-top" id="highlights" aria-labelledby="highlights-h"><div class="ev-wrap">',
-           '<h2 class="section-title" id="highlights-h">Meeting and public hearings</h2>',
-           '<p class="ev-sub">Tuesday, December 15, 2026, 7 p.m., Wolfeboro Town Hall. Short clips from the WACM recording, grouped by topic.</p>',
+           '<h2 class="section-title" id="highlights-h">%s</h2>' % E(heading),
+           '<p class="ev-sub">%s</p>' % E(sub),
            '<p class="hl-links"><a class="at-btn" href="%s" target="_blank" rel="noopener">Watch the full recording<span class="ev-sr"> (opens in a new tab)</span></a>' % E(full)]
     if agenda:
         top.append('<a class="at-btn" href="%s">Agenda</a>' % E(agenda))
     top.append('</p><p class="hl-note">Clip times can be off by a few seconds.</p>')
-    groups = {k: [] for k, _l, _f in HL_TOPICS}
+    groups = {k: [] for k, _l, _f in topics}
     for c in hl["clips"]:
-        for k, _l, f in HL_TOPICS:
+        for k, _l, f in topics:
             if f(c["topic"]):
                 groups[k].append(c)
                 break
         else:
             raise ValueError("highlight clip %s has no topic group: %s" % (c["number"], c["topic"]))
     chips = "".join('<a class="ev-chip hl-chip" href="#%s">%s<span class="ev-n">%d</span></a>' % (k, E(l), len(groups[k]))
-                    for k, l, _f in HL_TOPICS if groups[k])
+                    for k, l, _f in topics if groups[k])
     top.append('<nav class="hl-topics" aria-label="Jump to a topic">%s</nav></div></section>' % chips)
     out = ["".join(top)]
     thumb = "https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid
-    for k, label, _f in HL_TOPICS:
+    for k, label, _f in topics:
         if not groups[k]:
             continue
         cards = []
         for c in groups[k]:
             n, st, en = c["number"], int(c["start_seconds"]), int(c["end_seconds"])
-            title = HL_TITLES.get(n, c["title"])
-            summary = HL_SUMMARIES.get(n, c["summary"])
-            speaker = HL_SPEAKERS.get(n, c["speaker"])
+            title = HL_TITLES.get(n, c["title"]) if pb_wording else c["title"]
+            summary = HL_SUMMARIES.get(n, c["summary"]) if pb_wording else c["summary"]
+            speaker = HL_SPEAKERS.get(n, c["speaker"]) if pb_wording else c["speaker"]
             t = hl_time(st)
             embed = "https://www.youtube-nocookie.com/embed/%s?start=%d&amp;end=%d&amp;autoplay=1" % (vid, st, en)
             cards.append(
@@ -769,24 +771,36 @@ def build(cfg, today, stamp, ec=None):
         render(title, desc, "/around-town/%s/" % slug, label, crumb, subnav, built_marker + body, ld_for.get(slug, []))
     print("around town: wrote hub and %d subpages" % len(pages))
 
-    hl_path = ROOT / "data" / "highlights-planning-board-2026-12-15.json"
-    if hl_path.is_file():
+    # Highlights pages: one data file per meeting, data/highlights-<slug>.json. The Planning Board Dec 15 page
+    # keeps its built-in wording and topic groups; any other file carries a "page" block (slug, title, description,
+    # h1, heading, sub, agenda_url, topics as [{key, label, prefixes}]). Every highlights page is unlisted.
+    for hl_path in sorted((ROOT / "data").glob("highlights-*.json")):
+        slug = hl_path.stem[len("highlights-"):]
         hl = json.loads(hl_path.read_text(encoding="utf-8"))
-        pb = next((e for e in data["events"] if e["id"] == "planning-board-hearing-wolfeboro-2026-12-15"), None)
-        agenda = pb["url"] if pb else None
-        body = highlights_html(hl, agenda)
+        if slug == "planning-board-2026-12-15":
+            pb = next((e for e in data["events"] if e["id"] == "planning-board-hearing-wolfeboro-2026-12-15"), None)
+            agenda = pb["url"] if pb else None
+            body = highlights_html(hl, agenda)
+            title = "Wolfeboro Planning Board Highlights, Dec 15, 2026"
+            desc = "Short clips from the Dec 15, 2026 Wolfeboro Planning Board meeting and public hearings, grouped by topic, with speakers and timestamps in the full WACM recording."
+            h1 = "Planning Board highlights, Dec 15"
+        else:
+            pg = hl["page"]
+            if pg["slug"] != slug:
+                raise ec.DataError("highlights file %s: page.slug is %s" % (hl_path.name, pg["slug"]))
+            topics = [(t["key"], t["label"], (lambda t: (lambda s: any(s.startswith(p) for p in t["prefixes"])))(t)) for t in pg["topics"]]
+            body = highlights_html(hl, pg.get("agenda_url"), pg["heading"], pg["sub"], topics, pb_wording=False)
+            title, desc, h1 = pg["title"], pg["description"], pg["h1"]
         crumb = ('    <nav class="at-crumb" aria-label="Breadcrumb"><a href="/around-town/">Around Town</a>'
                  '<span aria-hidden="true"> / </span><a href="/around-town/past-meetings/">Past Meetings</a>'
-                 '<span aria-hidden="true"> / </span><span aria-current="page">Planning Board highlights, Dec 15</span></nav>\n')
+                 '<span aria-hidden="true"> / </span><span aria-current="page">%s</span></nav>\n' % E(h1))
         subnav = ('<nav class="at-subnav" aria-label="Around Town pages"><a class="at-back" href="/around-town/past-meetings/">Back to Past Meetings</a>'
                   '<a href="/around-town/meetings/">Town Meetings</a></nav>')
-        render("Wolfeboro Planning Board Highlights, Dec 15, 2026",
-               "Short clips from the Dec 15, 2026 Wolfeboro Planning Board meeting and public hearings, grouped by topic, with speakers and timestamps in the full WACM recording.",
-               "/around-town/past-meetings/planning-board-2026-12-15/", "Planning Board highlights, Dec 15", crumb, subnav,
+        render(title, desc, "/around-town/past-meetings/%s/" % slug, h1, crumb, subnav,
                built_marker + body, [])
-        print("around town: wrote highlights page (%d clips)" % len(hl["clips"]))
+        print("around town: wrote highlights page %s (%d clips)" % (slug, len(hl["clips"])))
         # Unlisted (Andrew, Dec 16, 2026): the highlights page stays live but is hidden from search engines.
-        hp = ROOT / "around-town" / "past-meetings" / "planning-board-2026-12-15" / "index.html"
+        hp = ROOT / "around-town" / "past-meetings" / slug / "index.html"
         ht = hp.read_text(encoding="utf-8")
         if 'name="robots"' not in ht:
             ht = ht.replace("</title>", '</title>\n  <meta name="robots" content="noindex, nofollow, noarchive" />', 1)

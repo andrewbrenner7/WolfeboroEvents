@@ -146,6 +146,9 @@ NAV_DD_JS = """<script id="nav-dd-js">
 """
 tags = share_tags()
 
+# Highlights pages (data/highlights-<slug>.json) get the shared nav too, so a new meeting only adds its data file.
+for _hl in sorted((ROOT / "data").glob("highlights-*.json")):
+    cfg["pages"].setdefault("around-town/past-meetings/%s/index.html" % _hl.stem[len("highlights-"):], "/around-town/past-meetings/")
 for rel, here in cfg["pages"].items():
     page = ROOT / rel
     if not page.exists():
