@@ -433,14 +433,20 @@ def past_meetings_html(ec, rows, pm, now=None):
                 out.append("</ul></div>")
             out.append('<div class="at-month"><h3 class="ev-month-h">%s %d</h3><ul class="ev-list">' % (ec.MONTHS[d.month - 1], d.year))
             cur = ym
-        out.append('<li class="ev k-civic ev-past" data-key="%s" data-chips="%s"><div class="ev-date"><time datetime="%s"><span class="ev-mo">%s</span>'
+        has_rec = ' data-has-recording="1"' if r.get("recording_url") else ""
+        out.append('<li class="ev k-civic ev-past" data-key="%s" data-chips="%s"%s><div class="ev-date"><time datetime="%s"><span class="ev-mo">%s</span>'
                    '<span class="ev-d">%d</span><span class="ev-wd">%s</span></time></div><div class="ev-body"><h4>%s</h4>%s'
                    '<div class="ev-tags"><span class="ev-cat">Town and civic</span></div>%s</div></li>'
-                   % (E("|".join(past_key(r))), chip, d.isoformat(), ec.ABBR[d.month - 1], d.day, ec.WD[d.weekday()], (('<a href="%s">%s</a>' % (E(r["official_url"]), E(r["title"]))) if r.get("official_url") else E(r["title"])),
+                   % (E("|".join(past_key(r))), chip, has_rec, d.isoformat(), ec.ABBR[d.month - 1], d.day, ec.WD[d.weekday()], (('<a href="%s">%s</a>' % (E(r["official_url"]), E(r["title"]))) if r.get("official_url") else E(r["title"])),
                       ('<p class="ev-meta">%s</p>' % " · ".join(bits)) if bits else "", ('<p class="ev-watch">%s</p>' % "".join(links)) if links else ""))
     if cur:
         out.append("</ul></div>")
+    rec_count = sum(1 for r in rows if r.get("recording_url"))
+    rec_bar = ('<div class="ev-filters ev-row at-rec-filter" role="group" aria-label="Filter past meetings by recording" hidden>'
+               '<button type="button" class="ev-chip ev-fchip at-rec-toggle" aria-pressed="false" data-rec-toggle="1">Has recording<span class="ev-n">%d</span></button>'
+               '</div>' % rec_count)
     body = (chip_bar("past", "Show past meetings by board", [("all", "All boards")] + [(k, l) for k, l, _b in PAST_BOARD_CHIPS] + [("other", "Other boards")], counts)
+            + rec_bar
             + ("".join(out) if rows else '<p class="ev-empty">No past meetings to show yet.</p>')
             + '<p class="at-feed">Older meetings are on <a href="%s" target="_blank" rel="noopener">WACM&#x27;s YouTube channel<span class="ev-sr"> (opens in a new tab)</span></a>.</p>'
             % E(pm.get("channel", "https://www.youtube.com/@WACM-Wolfeboro")))
