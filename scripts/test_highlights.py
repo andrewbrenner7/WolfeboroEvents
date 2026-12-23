@@ -91,8 +91,7 @@ for src_path in others:
     assert "%s</loc>" % slug not in (ROOT / "sitemap.xml").read_text(), "unlisted: not in sitemap: %s" % slug
     assert 'name="robots" content="noindex, nofollow, noarchive"' in pghtml, "noindex meta: %s" % slug
     explicit = "/around-town/past-meetings/%s/\n  X-Robots-Tag: noindex, nofollow, noarchive" % slug in hdr
-    wildcard = "/around-town/past-meetings/*\n  X-Robots-Tag: noindex, nofollow, noarchive" in hdr
-    assert explicit or wildcard, "X-Robots-Tag header: %s" % slug
+    assert explicit, "X-Robots-Tag header: %s" % slug
     assert slug not in (ROOT / "robots.txt").read_text(), "no robots.txt Disallow: %s" % slug
     assert '<a href="/around-town/">Around Town</a>' in pghtml and '<a href="/around-town/past-meetings/">Past Meetings</a>' in pghtml, "breadcrumb %s" % slug
     assert 'class="nav-links"' in pghtml, "shared nav %s" % slug
@@ -134,3 +133,7 @@ for src_path in others:
     checked += 1
 print("ok: %d other highlights page(s) checked (clips, embeds, topics, unlisted, noindex, no links, not in sitemap)" % checked)
 
+
+# The Past Meetings index must stay indexable: no splat rule may put noindex on it.
+assert not re.search(r"^/around-town/past-meetings/\*\s*$", hdr, re.M), "splat header rule would noindex the Past Meetings index"
+assert not re.search(r"^/\*\s*$", hdr, re.M), "sitewide header rule"

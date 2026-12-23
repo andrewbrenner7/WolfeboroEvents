@@ -22,7 +22,9 @@
 /around-town/past-meetings/planning-board-2026-12-15
   X-Robots-Tag: noindex, nofollow, noarchive
 
-# Unlisted highlights pages (data/highlights-<slug>.json): keep them out of search engines (no robots.txt Disallow, so crawlers can see this).
-# The Planning Board Dec 15 rules above stay as they are; this covers every highlights page under Past Meetings.
-/around-town/past-meetings/*
+# Unlisted Select Board highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+# Use explicit paths for each highlights page: a /around-town/past-meetings/* rule also matches the Past Meetings index itself.
+/around-town/past-meetings/select-board-2026-12-16/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/select-board-2026-12-16
   X-Robots-Tag: noindex, nofollow, noarchive
