@@ -109,6 +109,13 @@ for key, _l, n in chips:
     assert got == int(n), "chip %s says %s, cards %d" % (key, n, got)
 assert '<a href="https://www.youtube.com/@WACM-Wolfeboro" target="_blank" rel="noopener">WACM&#x27;s YouTube channel' in sec
 
+# recording filter toggle: attribute and count match the cards
+rec_rows = sum(1 for r in rows if r.get("recording_url"))
+rec_cards = sum(1 for c in cards if 'data-has-recording="1"' in c)
+assert rec_cards == rec_rows, "data-has-recording=%d, expected %d" % (rec_cards, rec_rows)
+rm = re.search(r'data-rec-toggle="1">Has recording<span class="ev-n">(\d+)</span>', sec)
+assert rm and int(rm.group(1)) == rec_rows, "Has recording toggle count mismatch: %s vs %d" % (rm and rm.group(1), rec_rows)
+
 # skipped boards and copy rules
 for skip in ("Technical Review", "Joint Loss", "Reading of the Warrant"):
     assert skip not in sec

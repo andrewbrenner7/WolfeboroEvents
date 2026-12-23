@@ -64,3 +64,6 @@
 .hl-speaker{display:block}
 .hl-time{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .hl-topic{scroll-margin-top:90px}
+/* Past Meetings recording filter toggle (Dec 2026) */
+.at-rec-filter.ev-row{flex-wrap:wrap;overflow:visible;margin-top:8px}
+.at-sec .ev-chip[aria-pressed=true] .ev-n{color:#fff}
