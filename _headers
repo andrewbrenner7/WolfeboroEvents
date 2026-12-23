@@ -76,3 +76,9 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /around-town/past-meetings/select-board-2026-12-02
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted Select Board special meeting Dec 2 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/select-board-special-2026-12-02/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/select-board-special-2026-12-02
+  X-Robots-Tag: noindex, nofollow, noarchive
