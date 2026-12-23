@@ -82,3 +82,9 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /around-town/past-meetings/select-board-special-2026-12-02
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted Budget Committee Dec 1 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/budget-committee-2026-12-01/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/budget-committee-2026-12-01
+  X-Robots-Tag: noindex, nofollow, noarchive
