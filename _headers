@@ -46,3 +46,9 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /around-town/past-meetings/select-board-2026-12-09
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted Police Commission highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/police-commission-2026-12-09/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/police-commission-2026-12-09
+  X-Robots-Tag: noindex, nofollow, noarchive
