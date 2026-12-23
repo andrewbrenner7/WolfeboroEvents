@@ -1,0 +1,241 @@
+{
+  "meeting": "Wolfeboro Zoning Board of Adjustment meeting",
+  "date": "Monday, December 14, 2026, 6 PM, Great Hall, 84 South Main Street, Wolfeboro",
+  "source_url": "https://www.youtube.com/watch?v=G2Gg4aqLoMQ",
+  "video_id": "G2Gg4aqLoMQ",
+  "duration": "3:36:25",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. Speaker names, case details and vote results were checked against the official minutes.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "November 9 minutes tabled 3-2 after completeness concerns",
+      "start_seconds": 1643,
+      "end_seconds": 1710,
+      "start_hms": "00:27:23",
+      "end_hms": "00:28:30",
+      "duration_seconds": 67,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=1643&end=1710",
+      "summary": "After a board member asked that the November 9 minutes be sent back to the recording secretary because important arguments were left out, the planning director notes that recent minutes were an attempt to use a new AI program. The member repeats that entire 20-minute segments were not mentioned. The chair calls for a vote on the motion to table, and the result is 3 to 2 to table. The minutes record the same 3-2-0 vote.",
+      "speaker": "ZBA members; the minutes identify the member raising the concern as Nancy (Sabet) Stroman, but the captions do not name speakers in this span",
+      "topic": "Approval of minutes; November 9, 2026 minutes",
+      "why_it_matters": "Minutes are part of the public record, and the board noted this case could end up in court."
+    },
+    {
+      "number": 2,
+      "title": "Abutter's attorney argues second-floor overhang counts toward the 25% limit",
+      "start_seconds": 2258,
+      "end_seconds": 2400,
+      "start_hms": "00:37:38",
+      "end_hms": "00:40:00",
+      "duration_seconds": 142,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=2258&end=2400",
+      "summary": "Rachel Hampy of McLane Middleton, representing abutters Andrew and Irene Jay, says the project at 56 Hopewell exceeds the 25% expansion allowed for a special exception. She argues the ordinance refers to cumulative expansion, so the part of the second floor that hangs over into the setback should be counted, and that leaving it out would let upper floors extend further into setbacks than ground floors can.",
+      "speaker": "Rachel Hampy, attorney for abutters Andrew and Irene Jay (name as written in the minutes)",
+      "topic": "Wilson rehearing, special exception, 56 Hopewell, Case 2026-SE-006",
+      "why_it_matters": "How the 25% expansion limit is measured affects what lakefront owners can rebuild on nonconforming lots and how close neighbors' buildings can come."
+    },
+    {
+      "number": 3,
+      "title": "Board explains that \"cumulative\" means expansion over time, not volume",
+      "start_seconds": 2983,
+      "end_seconds": 3070,
+      "start_hms": "00:49:43",
+      "end_hms": "00:51:10",
+      "duration_seconds": 87,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=2983&end=3070",
+      "summary": "A board member clarifies the board's interpretation that cumulative means a property can expand in steps over time, such as 15% one year and 10% later, up to a total of 25%, rather than counting volume. The abutter's attorney disagrees, saying the ordinance has no time limit and refers to the total expansion, including space that hangs further into the setbacks.",
+      "speaker": "ZBA member and Rachel Hampy, attorney for the abutters; the minutes identify the board member as Charles (Chuck) Sumner",
+      "topic": "Wilson rehearing, special exception, 56 Hopewell, Case 2026-SE-006; interpretation of cumulative expansion",
+      "why_it_matters": "The meaning of cumulative expansion decides whether upper floors that overhang into a setback count against the 25% limit."
+    },
+    {
+      "number": 4,
+      "title": "Applicant at 490 Sewall Road withdraws variance request",
+      "start_seconds": 6321,
+      "end_seconds": 6420,
+      "start_hms": "01:45:21",
+      "end_hms": "01:47:00",
+      "duration_seconds": 99,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=6321&end=6420",
+      "summary": "After discussion about whether a variance was needed for a replacement house that is slightly smaller within the shoreline setback, the applicant's representative says the variance does not apply to what they are doing and withdraws the variance application. There had been talk of continuing the hearing instead so the applicant would not lose its place, but the board asked for a decision. The chair notes for the record that the applicant has withdrawn.",
+      "speaker": "Applicant's representative and ZBA chair; the minutes name the architect as Rob Bramhall and the chair as Suzanne Ryan",
+      "topic": "Variance (continued), 490 Sewall Road, Case 2026-V-008",
+      "why_it_matters": "It shows the board steering a lakefront owner toward a possible by-right building permit instead of a variance."
+    },
+    {
+      "number": 5,
+      "title": "Board finds sewer line special exception is outside its jurisdiction",
+      "start_seconds": 6527,
+      "end_seconds": 6588,
+      "start_hms": "01:48:47",
+      "end_hms": "01:49:48",
+      "duration_seconds": 61,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=6527&end=6588",
+      "summary": "The chair says the special exception for an underground sewer line and grinder pump in the wetland buffer is outside the board's jurisdiction because it needs a special use permit, and moves that the board does not have jurisdiction because it requires a special use permit from the Planning Board. The minutes record that the motion passed 5-0-0. Afterward, the applicant is told to go to the Planning Board and, the chair believes, the Conservation Commission.",
+      "speaker": "ZBA chair; the minutes identify the chair as Suzanne Ryan",
+      "topic": "Special exception (continued), 490 Sewall Road, Case 2026-SE-008",
+      "why_it_matters": "It tells applicants which board handles sewer line work in wetland buffers."
+    },
+    {
+      "number": 6,
+      "title": "Planning Board vice chair objects to rehearing the Taylor appeal on the merits",
+      "start_seconds": 6793,
+      "end_seconds": 6860,
+      "start_hms": "01:53:13",
+      "end_hms": "01:54:20",
+      "duration_seconds": 67,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=6793&end=6860",
+      "summary": "Roger Murray, vice chair of the Planning Board, objects to going forward with a hearing on the merits of the Taylor Community appeal. He says a rehearing can be based on a technical error or on new evidence, and that there is no demonstration of new evidence here. He suggests the board correct the technical error, the lack of a final written notice of decision with findings, which would give Taylor time to respond and then seek a rehearing if it chose.",
+      "speaker": "Roger Murray, Vice Chair of the Wolfeboro Planning Board (name as written in the minutes)",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing)",
+      "why_it_matters": "The dispute is about whether the board should hear the appeal again in full or only fix its missing written decision."
+    },
+    {
+      "number": 7,
+      "title": "Taylor's attorney asks three board members to recuse themselves",
+      "start_seconds": 7190,
+      "end_seconds": 7315,
+      "start_hms": "01:59:50",
+      "end_hms": "02:01:55",
+      "duration_seconds": 125,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=7190&end=7315",
+      "summary": "Attorney Brian Bouchard, representing Taylor Community, asks the chair, Nancy (Sabet) Stroman and Jody Persson to recuse themselves, saying he has an obligation to his client to make the request. He says the chair read pre-written denials at an earlier hearing and acknowledged writing them before the hearing, which he calls prejudgment, while noting that writing out questions or concerns is understandable. He then turns to the other two members, saying they applied a hardship standard that has not been the law in New Hampshire for over 20 years.",
+      "speaker": "Brian Bouchard, attorney for Taylor Community (name as written in the minutes)",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); recusal request",
+      "why_it_matters": "Recusal requests go to whether applicants get an impartial hearing, and they can become issues if a case goes to court."
+    },
+    {
+      "number": 8,
+      "title": "Chair responds to the recusal request",
+      "start_seconds": 7411,
+      "end_seconds": 7487,
+      "start_hms": "02:03:31",
+      "end_hms": "02:04:47",
+      "duration_seconds": 76,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=7411&end=7487",
+      "summary": "The chair responds that recusal would leave two members and an alternate who has not sat on a case, and that there was a quorum at the site visits and no law requiring a member to attend a site visit to sit on an application. She says the attorney made his point for the record, and that the person asked to step aside does not have to. The minutes record that all three members later said they did not wish to recuse themselves.",
+      "speaker": "ZBA chair; the minutes identify the chair as Suzanne Ryan",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); recusal request",
+      "why_it_matters": "It shows how the board handled a challenge to its members' impartiality."
+    },
+    {
+      "number": 9,
+      "title": "Taylor's attorney argues the Bay Street district has no one-duplex-per-lot limit",
+      "start_seconds": 7690,
+      "end_seconds": 7800,
+      "start_hms": "02:08:10",
+      "end_hms": "02:10:00",
+      "duration_seconds": 110,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=7690&end=7800",
+      "summary": "Attorney Bouchard argues that the Planning Board wrongly read a limit of one duplex per lot into the Bay Street Limited Business District. He says several other districts expressly limit density to one duplex dwelling per lot, while the four mixed-use districts, including Bay Street, do not contain that language, and that the missing language should be treated as intentional.",
+      "speaker": "Brian Bouchard, attorney for Taylor Community",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); density interpretation",
+      "why_it_matters": "Whether four duplexes can go on one lot in the Bay Street district affects housing density and, the Planning Board argued, nearby waters."
+    },
+    {
+      "number": 10,
+      "title": "Planning Board vice chair defends one duplex per lot",
+      "start_seconds": 8212,
+      "end_seconds": 8330,
+      "start_hms": "02:16:52",
+      "end_hms": "02:18:50",
+      "duration_seconds": 118,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=8212&end=8330",
+      "summary": "Roger Murray says the Planning Board believes it correctly interpreted the ordinance to allow only one duplex per lot in the Bay Street Limited Business District. He says the ZBA steps into the Planning Board's shoes and must decide based strictly on what the ordinance says, not on views about the applicant, and that upholding the appeal would overturn density requirements in a number of districts.",
+      "speaker": "Roger Murray, Vice Chair of the Wolfeboro Planning Board",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); density interpretation",
+      "why_it_matters": "The Planning Board warned that a broader reading could remove density limits in several districts."
+    },
+    {
+      "number": 11,
+      "title": "Board denies the Taylor appeal 3-2 and upholds the Planning Board",
+      "start_seconds": 11399,
+      "end_seconds": 11540,
+      "start_hms": "03:09:59",
+      "end_hms": "03:12:20",
+      "duration_seconds": 141,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=11399&end=11540",
+      "summary": "The chair moves to deny the appeal and uphold the Planning Board's decision, reading findings that the Bay Street Limited Business District permits one principal duplex building per conforming lot, that the greater restriction controls, and that grouping four duplex buildings on one parcel creates an unpermitted cluster-style layout. She says the applicant failed to prove the Planning Board made a legal error. The minutes record that the motion passed 3-2-0, with Brodie Deshaies and Chuck Sumner voting no.",
+      "speaker": "ZBA chair; the minutes identify the chair as Suzanne Ryan",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); motion",
+      "why_it_matters": "This is the board's decision on a contested proposal for four duplexes on one lot."
+    },
+    {
+      "number": 12,
+      "title": "Roll call and result on the Taylor appeal",
+      "start_seconds": 11809,
+      "end_seconds": 11840,
+      "start_hms": "03:16:49",
+      "end_hms": "03:17:20",
+      "duration_seconds": 31,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=11809&end=11840",
+      "summary": "The chair calls for the vote and the result is announced as 3 to 2. The chair says the motion passes and that the applicant has the right to appeal to Superior Court. Not every individual vote is clear in the captions; the minutes list the vote as 3-2-0, with Brodie Deshaies and Chuck Sumner voting no.",
+      "speaker": "ZBA chair and members",
+      "topic": "Taylor Community rehearing, administrative appeal, Bay Street, Case 2026-AA-001 (Rehearing); vote",
+      "why_it_matters": "It records the outcome of the Taylor Community appeal."
+    },
+    {
+      "number": 13,
+      "title": "Board member objects to third-Monday meeting schedule",
+      "start_seconds": 12240,
+      "end_seconds": 12360,
+      "start_hms": "03:24:00",
+      "end_hms": "03:26:00",
+      "duration_seconds": 120,
+      "embed_url": "https://www.youtube.com/embed/G2Gg4aqLoMQ?start=12240&end=12360",
+      "summary": "During review of the 2027 meeting calendar, a board member objects to meeting on the third Monday of each month, saying it is unfair to the public and confusing when dates are juggled, and suggests the first Monday as the regular meeting day. The minutes identify the member as Nancy (Sabet) Stroman and record that the board voted 5-0-0 to accept the calendar as presented, with a work session proposed to review policies and the calendar after the new year.",
+      "speaker": "ZBA member; the minutes identify the member as Nancy (Sabet) Stroman",
+      "topic": "Other business; 2027 meeting calendar review",
+      "why_it_matters": "Meeting dates affect when residents can attend and when application deadlines fall."
+    }
+  ],
+  "page": {
+    "slug": "zba-2026-12-14",
+    "title": "Wolfeboro Zoning Board Highlights, Dec 14, 2026",
+    "description": "Short clips from the Dec 14, 2026 Wolfeboro Zoning Board of Adjustment meeting, grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "Zoning Board highlights, Dec 14",
+    "heading": "Zoning Board of Adjustment meeting",
+    "sub": "Monday, December 14, 2026, 6 p.m., Great Hall, Wolfeboro Town Hall. Short clips from the WACM recording, grouped by topic.",
+    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12142026-473",
+    "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12142026-473",
+    "topics": [
+      {
+        "key": "minutes",
+        "label": "Approval of minutes",
+        "prefixes": [
+          "Approval of minutes"
+        ]
+      },
+      {
+        "key": "wilson-rehearing",
+        "label": "Wilson rehearing, 56 Hopewell",
+        "prefixes": [
+          "Wilson rehearing"
+        ]
+      },
+      {
+        "key": "sewall-road",
+        "label": "490 Sewall Road variance and special exception",
+        "prefixes": [
+          "Variance (continued), 490 Sewall",
+          "Special exception (continued), 490 Sewall"
+        ]
+      },
+      {
+        "key": "taylor-appeal",
+        "label": "Taylor Community rehearing, Bay Street",
+        "prefixes": [
+          "Taylor Community rehearing"
+        ]
+      },
+      {
+        "key": "other-business",
+        "label": "Other business",
+        "prefixes": [
+          "Other business"
+        ]
+      }
+    ]
+  }
+}
