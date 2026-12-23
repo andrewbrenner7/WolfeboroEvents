@@ -494,7 +494,7 @@ def hl_time(sec):
     return "%d:%02d:%02d" % (h, m, s) if h else "%d:%02d" % (m, s)
 
 
-def highlights_html(hl, agenda, heading="Meeting and public hearings", sub=None, topics=None, pb_wording=True, minutes=None):
+def highlights_html(hl, agenda, heading="Meeting and public hearings", sub=None, topics=None, pb_wording=True, minutes=None, timing_note=None):
     vid = hl["video_id"]
     full = "https://www.youtube.com/watch?v=" + vid
     topics = topics or HL_TOPICS
@@ -507,7 +507,7 @@ def highlights_html(hl, agenda, heading="Meeting and public hearings", sub=None,
         top.append('<a class="at-btn" href="%s">Agenda</a>' % E(agenda))
     if minutes:
         top.append('<a class="at-btn" href="%s">Minutes</a>' % E(minutes))
-    top.append('</p><p class="hl-note">Clip times can be off by a few seconds.</p>')
+    top.append('</p><p class="hl-note">%s</p>' % E(timing_note or "Clip times can be off by a few seconds."))
     groups = {k: [] for k, _l, _f in topics}
     for c in hl["clips"]:
         for k, _l, f in topics:
@@ -797,7 +797,7 @@ def build(cfg, today, stamp, ec=None):
             if pg["slug"] != slug:
                 raise ec.DataError("highlights file %s: page.slug is %s" % (hl_path.name, pg["slug"]))
             topics = [(t["key"], t["label"], (lambda t: (lambda s: any(s.startswith(p) for p in t["prefixes"])))(t)) for t in pg["topics"]]
-            body = highlights_html(hl, pg.get("agenda_url"), pg["heading"], pg["sub"], topics, pb_wording=False, minutes=pg.get("minutes_url"))
+            body = highlights_html(hl, pg.get("agenda_url"), pg["heading"], pg["sub"], topics, pb_wording=False, minutes=pg.get("minutes_url"), timing_note=hl.get("timing_note"))
             title, desc, h1 = pg["title"], pg["description"], pg["h1"]
         crumb = ('    <nav class="at-crumb" aria-label="Breadcrumb"><a href="/around-town/">Around Town</a>'
                  '<span aria-hidden="true"> / </span><a href="/around-town/past-meetings/">Past Meetings</a>'
