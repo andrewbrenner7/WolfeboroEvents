@@ -1,0 +1,162 @@
+{
+  "meeting": "Wolfeboro Select Board Special Meeting",
+  "date": "Wednesday, December 2, 2026, 5:00 PM, Great Hall, 84 South Main Street, Wolfeboro, NH",
+  "source_url": "https://www.youtube.com/watch?v=OiXd2HzfdMc",
+  "video_id": "OiXd2HzfdMc",
+  "duration": "1:03:00",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. The captions begin at about 3:42, after the start of the recording, and have a gap of about 48 seconds from about 3:44 to 4:32. No official minutes were available, so speaker names, dollar figures, motions and vote outcomes come from the agenda and the captions.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "Town manager presents a new tax rate projection tool",
+      "start_seconds": 335,
+      "end_seconds": 438,
+      "start_hms": "00:05:35",
+      "end_hms": "00:07:18",
+      "duration_seconds": 103,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=335&end=438",
+      "summary": "The town manager shows the board a new tax rate projection tool, with a paper copy in front of members. He says the 2026 tax rate is still projected because the school's figures are not final: the school's financial information has gone to the Department of Revenue Administration and is waiting for final approval from the Department of Education, which the school hopes will come within a couple of days. He says last year's numbers are being used for 2026 for now, and that the tool is meant to show the effect of changes in capital and operating spending. He stresses that the results are projections and could end up different.",
+      "speaker": "Town Manager; Select Board members",
+      "topic": "Discussion: Tax Rate; tax rate projection tool",
+      "why_it_matters": "The tool is how the town estimates the tax rate and the effect of budget choices before the rate is set."
+    },
+    {
+      "number": 2,
+      "title": "Board finds a petition warrant article on keeping the unassigned fund balance at no more than 10%",
+      "start_seconds": 1109,
+      "end_seconds": 1176,
+      "start_hms": "00:18:29",
+      "end_hms": "00:19:36",
+      "duration_seconds": 67,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=1109&end=1176",
+      "summary": "While discussing how much of the unassigned fund balance to use to reduce the tax rate, board members look for an earlier warrant article about keeping no more than 10%. A member reports that 2024 was the reaffirmation and that the article first came in 2022. The article, read aloud as Warrant Article 16, surplus policy, says that each year the town shall reduce the surplus general fund unassigned fund balance carried over from the prior year to an amount no greater than 10% of the operating budget, by applying the excess to reduce taxes, and that the amount shall be affirmed, disclosed and voted by the Select Board at a regular board meeting. A member notes that it was a petition warrant article.",
+      "speaker": "Select Board members",
+      "topic": "Discussion: Tax Rate; unassigned fund balance and petition warrant article",
+      "why_it_matters": "The article affects how much of the town's surplus can be used to reduce taxes and how much is kept in reserve."
+    },
+    {
+      "number": 3,
+      "title": "Board member raises concerns about potholes and washed-out road shoulders",
+      "start_seconds": 1775,
+      "end_seconds": 1835,
+      "start_hms": "00:29:35",
+      "end_hms": "00:30:35",
+      "duration_seconds": 60,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=1775&end=1835",
+      "summary": "A board member says he does not want to put more money toward projects and wants the roads the town already has to be fixed. He mentions a pothole at the end of Bay Street that he says has been there since May, a broken shoulder on Womback Road, and broken pavement on College Road. He says people have asked him what is going on with the roads and that the sides of the roads are washed out. He says fixing existing roads now would keep them from deteriorating further and costing much more later.",
+      "speaker": "Select Board member John Thurston",
+      "topic": "Discussion: Draft Warrant Articles; road maintenance",
+      "why_it_matters": "Road conditions affect drivers and future repair costs, and the board is weighing road repair against other spending."
+    },
+    {
+      "number": 4,
+      "title": "Public works director explains that road repair money and paving money come from different funds",
+      "start_seconds": 2055,
+      "end_seconds": 2105,
+      "start_hms": "00:34:15",
+      "end_hms": "00:35:05",
+      "duration_seconds": 50,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=2055&end=2105",
+      "summary": "The public works director says the road money and the operating budget are two different funds. He says shouldering and maintenance work on roads such as College Road and Womback Road has to come out of his operating budget, which he says was cut, and that paving is paid for with warrant article money. He says he cannot move money from one pot to the other, and that if the board wants more maintenance work, more money would need to go into the operating budget.",
+      "speaker": "Director of Public Works",
+      "topic": "Discussion: Draft Warrant Articles; road maintenance funding",
+      "why_it_matters": "Knowing which fund pays for road maintenance helps residents understand why some road repairs may not get done."
+    },
+    {
+      "number": 5,
+      "title": "Public works director suggests moving $100,000 from equipment savings to highway maintenance",
+      "start_seconds": 2321,
+      "end_seconds": 2398,
+      "start_hms": "00:38:41",
+      "end_hms": "00:39:58",
+      "duration_seconds": 77,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=2321&end=2398",
+      "summary": "Asked what he recommends, the public works director suggests taking the $100,000 for the solid waste roll off truck and putting it back into his operating budget, while leaving the $1 million for roads alone. He says the public works vehicle equipment capital reserve was $400,000 and was raised to $500,000, and suggests reducing it back to $400,000 and moving the $100,000 into the highway maintenance budget. Another member restates the suggestion for the board.",
+      "speaker": "Director of Public Works; Select Board members",
+      "topic": "Discussion: Draft Warrant Articles; public works equipment and highway maintenance",
+      "why_it_matters": "The suggestion shifts money from saving for equipment toward maintaining existing roads."
+    },
+    {
+      "number": 6,
+      "title": "Board votes to move $100,000 from the public works equipment reserve to streets and highways",
+      "start_seconds": 2730,
+      "end_seconds": 2789,
+      "start_hms": "00:45:30",
+      "end_hms": "00:46:29",
+      "duration_seconds": 59,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=2730&end=2789",
+      "summary": "A board member moves to reduce the Public Works Vehicle Equipment Capital Reserve Fund to the $400,000 level and move $100,000 into the public works operating budget, and the motion is seconded. The motion is amended to say streets and highways. On a roll call, the chair says the motion is unanimous, with one member absent. Members note that the change has no effect on the overall tax rate but will affect the operating budget, and that it needs to be communicated to the Budget Committee.",
+      "speaker": "Select Board member John Thurston; Select Board Chair; Select Board members",
+      "topic": "Discussion: Draft Warrant Articles; public works equipment and highway maintenance",
+      "why_it_matters": "The vote puts more money toward road maintenance and less into savings for public works equipment."
+    },
+    {
+      "number": 7,
+      "title": "Board member moves to use $2.567 million of fund balance to offset taxes",
+      "start_seconds": 3214,
+      "end_seconds": 3300,
+      "start_hms": "00:53:34",
+      "end_hms": "00:55:00",
+      "duration_seconds": 86,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=3214&end=3300",
+      "summary": "A board member asks whether the estimated unrestricted fund balance is $6,494,541 and suggests subtracting the 10% retained amount and using the difference to offset the tax rate. The member moves that approach, and it is seconded. Restating the motion, the member says the estimated unrestricted fund balance of $6,494,541 minus the 10% retained amount of $3,926,667 would be used to offset taxes. Another member moves to table. The chair says the difference is $2.567 million.",
+      "speaker": "Select Board members; Select Board Chair",
+      "topic": "Discussion: Tax Rate; tax rate buy down",
+      "why_it_matters": "The amount of fund balance used to offset taxes affects this year's tax rate and how much the town keeps in reserve."
+    },
+    {
+      "number": 8,
+      "title": "Finance director urges caution on using unaudited fund balance to buy down the tax rate",
+      "start_seconds": 3418,
+      "end_seconds": 3500,
+      "start_hms": "00:56:58",
+      "end_hms": "00:58:20",
+      "duration_seconds": 82,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=3418&end=3500",
+      "summary": "The finance director says he is confident in the numbers presented but that they are unaudited. He says he did not know about the 10% warrant article until that night and would not have suggested buying down the tax rate by that much. He says he spoke with the auditors, who would not give guidance on how much to buy down the tax rate because that is a Select Board decision, but who expressed caution about using unaudited fund balance numbers to significantly buy down the tax rate. A board member says he is very uncomfortable because it is a lot of money and there is no audit, and that he does not think the town has ever bought the tax rate down by that amount.",
+      "speaker": "Finance director; Select Board members",
+      "topic": "Discussion: Tax Rate; tax rate buy down",
+      "why_it_matters": "Using surplus funds to lower the tax rate now can affect the town's reserves and future tax rates."
+    },
+    {
+      "number": 9,
+      "title": "Board votes to buy down the tax rate with $2.3 million of unassigned fund balance",
+      "start_seconds": 3500,
+      "end_seconds": 3603,
+      "start_hms": "00:58:20",
+      "end_hms": "01:00:03",
+      "duration_seconds": 103,
+      "embed_url": "https://www.youtube.com/embed/OiXd2HzfdMc?start=3500&end=3603",
+      "summary": "A board member says that using fund balance to buy down the tax rate means paying for projects with money the town already has. Another member says he would be more comfortable with a slightly smaller amount, and a member says the figure he worked out was between $2.2 and $2.3 million. The motion is changed to buy down the tax rate with $2.3 million of the unassigned fund balance. On a roll call, the chair is recorded as voting no, and the chair says the motion passes. The captions do not clearly record the other members' votes.",
+      "speaker": "Select Board members; Select Board Chair",
+      "topic": "Discussion: Tax Rate; tax rate buy down",
+      "why_it_matters": "The buy down amount affects the tax rate residents will pay and the town's reserves."
+    }
+  ],
+  "page": {
+    "slug": "select-board-special-2026-12-02",
+    "title": "Wolfeboro Select Board special meeting highlights, Dec 2, 2026",
+    "description": "Short clips from the Dec 2, 2026 Wolfeboro Select Board special meeting (5 p.m.), grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "Select Board special meeting highlights, Dec 2",
+    "heading": "Select Board special meeting",
+    "sub": "Wednesday, December 2, 2026, 5:00 PM, Great Hall, 84 South Main Street. Short clips from the WACM recording, grouped by topic.",
+    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12022026-457",
+    "topics": [
+      {
+        "key": "tax-rate",
+        "label": "Tax rate and unassigned fund balance",
+        "prefixes": [
+          "Discussion: Tax Rate"
+        ]
+      },
+      {
+        "key": "warrant-articles",
+        "label": "Draft warrant articles",
+        "prefixes": [
+          "Discussion: Draft Warrant Articles"
+        ]
+      }
+    ]
+  }
+}
