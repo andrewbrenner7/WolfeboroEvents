@@ -135,7 +135,14 @@ def card_nohours(r):
     parts = ['<li class="rs" id="%s" data-cats="%s" data-status="%s" data-nohours="1" data-hours="{}" data-search="%s" style="border-left-color:%s"%s>'
              % (r["id"], " ".join(r["categories"]), r["status"],
                 E((r["name"] + " " + " ".join(CAT[c] for c in r["categories"]) + " " + " ".join(r.get("tags", []))).lower()), COLORS[r["categories"][0]], geo_attrs(r))]
-    parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div></div>' % (name, cats))
+    badge = ""
+    if r["status"] != "open":
+        status_txt = {"closed_for_season":"Closed for the season","temporarily_closed":"Temporarily closed","preorder_only":"Pre-order only"}[r["status"]]
+        badge_cls = "rs-b-closed" if "closed" in r["status"] else "rs-b-unknown"
+        badge = '<span class="rs-badge rs-state %s">%s</span>' % (badge_cls, E(status_txt))
+    parts.append('<div class="rs-top"><div><h3>%s</h3><div class="rs-cats">%s</div></div>%s</div>' % (name, cats, badge))
+    if r.get("season_note"):
+        parts.append('<p class="rs-note"><span class="rs-badge rs-b-season">Seasonal</span> %s</p>' % E(r["season_note"]) if r.get("seasonal") else '<p class="rs-note">%s</p>' % E(r["season_note"]))
     parts.append('<p class="rs-note">%s</p>' % E(r["description"]))
     parts.append('<p class="rs-addr"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(maps_href(r)), E(addr)))
     links = []
