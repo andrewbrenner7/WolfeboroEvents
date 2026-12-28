@@ -1283,7 +1283,8 @@
    "verified_on": "2026-12-08",
    "organizer": "Makers Mill",
    "in_feed": false,
-   "audience": "all-ages"
+   "audience": "all-ages",
+   "sold_out": true
   },
   {
    "id": "makers-mill-womens-workshop-plumbing-2027-01-13",
@@ -2037,7 +2038,8 @@
    "verified_on": "2026-12-09",
    "organizer": "Makers Mill",
    "audience": "kids",
-   "in_feed": false
+   "in_feed": false,
+   "sold_out": true
   },
   {
    "id": "makers-mill-youth-winter-vacation-painting-animals-2026-12-29",
@@ -2081,7 +2083,8 @@
    "verified_on": "2026-12-09",
    "organizer": "Makers Mill",
    "audience": "kids",
-   "in_feed": false
+   "in_feed": false,
+   "sold_out": true
   },
   {
    "id": "makers-mill-metalshop-youth-homeschoolers-2027-01-06",

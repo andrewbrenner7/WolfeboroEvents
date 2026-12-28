@@ -142,6 +142,8 @@ def card(c, ev, chips, tags, show_summary=True):
         tag_html += '<span class="ev-status">Tentative</span>'
     if status == "canceled":
         tag_html += '<span class="ev-status ev-cxl">Canceled</span>'
+    if ev.get("sold_out") is True:
+        tag_html += '<span class="ev-status ev-soldout">Sold Out</span>'
     inner = []
     if status != "canceled":
         if ec.cal_eligible(ev):
@@ -649,7 +651,8 @@ def build(cfg, today, stamp, ec=None):
             wk.append(((d, st or dt.time(0, 0), ev["title"]),
                        '<li data-end="%s"><time datetime="%s">%s %s</time> <a href="%s">%s</a>%s</li>'
                        % (d.isoformat(), d.isoformat(), ec.WD[d.weekday()], ec.mon_d(d), E(ev["url"]), E(ec.clean_title(ev["title"])),
-                          (" · " + " · ".join(bits)) if bits else "")))
+                          (' <span class="ev-status ev-soldout">Sold Out</span>' if ev.get("sold_out") is True else "")
+                          + ((" · " + " · ".join(bits)) if bits else ""))))
     wk.sort(key=lambda x: x[0])
     week_body = ('<ul class="at-week">%s</ul>' % "".join(h for _, h in wk)) if wk else '<p class="ev-empty">Nothing on the list for the next 7 days.</p>'
 
