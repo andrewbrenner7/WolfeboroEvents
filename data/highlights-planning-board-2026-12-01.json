@@ -1,0 +1,283 @@
+{
+  "meeting": "Wolfeboro Planning Board meeting",
+  "date": "Tuesday, December 1, 2026, 7:00 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street, Wolfeboro, NH",
+  "source_url": "https://www.youtube.com/watch?v=pb0o0OiRvBg",
+  "video_id": "pb0o0OiRvBg",
+  "duration": "35:15",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. Speaker names, motions and vote results were checked against the official minutes.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "Chair opens the meeting and reports the afternoon site visit at 108 Whitten Neck Rd",
+      "start_seconds": 70,
+      "end_seconds": 116,
+      "start_hms": "00:01:10",
+      "end_hms": "00:01:56",
+      "duration_seconds": 46,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=70&end=116",
+      "summary": "The chair opens the Planning Board meeting and public hearings and says he, Roger Murray and Doug Breskin did a site visit that afternoon, which the board will talk about during the public hearing. He introduces the planning director and the board members. The minutes record that Chair Steve Webster called the meeting to order at 7:00 PM and announced the site visit at 108 Whitten Neck Road attended by Roger Murray, Doug Breskin and himself.",
+      "speaker": "Chair Steve Webster",
+      "topic": "Opening; call to order, site visit and introductions",
+      "why_it_matters": "The site visit matters later in the meeting, when a resident questions whether a majority of the board viewed the property together."
+    },
+    {
+      "number": 2,
+      "title": "Planning director says the town is trying AI-drafted minutes",
+      "start_seconds": 116,
+      "end_seconds": 250,
+      "start_hms": "00:01:56",
+      "end_hms": "00:04:10",
+      "duration_seconds": 134,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=116&end=250",
+      "summary": "Asked about minutes, the planning director says the board will have a batch of minutes at its next meeting on the 15th. He says the town is trying a new program where AI drafts the minutes and the recording secretary, Suzanne, cleans them up afterward, and that the coming minutes are cleaner than the version the board saw the week before. He says the recording secretary told him minutes for a long meeting such as a Zoning Board meeting used to take her about 10 hours and now take about two, and that the program identifies who is speaking. The minutes for this meeting list a Minutes item on the agenda but do not record this update.",
+      "speaker": "Planning Director Jeffrey Hinderliter; Chair Steve Webster; Planning Board members",
+      "topic": "Minutes; update on AI-drafted minutes",
+      "why_it_matters": "It explains how the town's meeting minutes are now being prepared and when the board expects to review the next batch."
+    },
+    {
+      "number": 3,
+      "title": "Applicant updates the board on the septic, a local contact and parking for 108 Whitten Neck Rd",
+      "start_seconds": 250,
+      "end_seconds": 498,
+      "start_hms": "00:04:10",
+      "end_hms": "00:08:18",
+      "duration_seconds": 248,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=250&end=498",
+      "summary": "The chair opens the public hearing on the conditional use application for a short-term rental at 108 Whitten Neck Rd (Case 2026-STR-003) and notes the floor plan added to the packet. Applicant Caroline Long says Kent Septic told her the existing septic is listed and was inspected as a four bedroom and that the earlier paperwork had a clerical error. She says a local handyman will respond if she is unavailable and has been added to the application, and that she changed three pull-in parking spaces to one parallel space, added a pull-in spot at the barn and used the two garage spaces. She says she will correct an error in a box she checked on the application. The chair asks whether the Building Department has visited; she says no, and he says that will be added as a condition. The minutes record the same updates.",
+      "speaker": "Chair Steve Webster; Caroline Long, applicant",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; applicant updates",
+      "why_it_matters": "These are the changes the applicant made after the board's earlier pre-consultation, including the septic bedroom count that affects how many renters are allowed."
+    },
+    {
+      "number": 4,
+      "title": "Neighbor Peter Schneider opposes the short-term rental, citing the farm's history",
+      "start_seconds": 498,
+      "end_seconds": 664,
+      "start_hms": "00:08:18",
+      "end_hms": "00:11:04",
+      "duration_seconds": 166,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=498&end=664",
+      "summary": "Peter Schneider of 31 Interlakes Way says he is not a direct abutter but lives nearby, and speaks against the application. He asks the board to consider the nature of the property and its history as a farm since the 1700s, and says renters using the property would degrade what he describes as a pastoral, rural neighborhood. He says he only learned about the application the day before and that the homeowners association was not notified because its members are not technical abutters. The minutes record his concern about the potential for 7 to 10 renters at a time and their impact on the neighborhood.",
+      "speaker": "Peter Schneider, 31 Interlakes Way",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; public comment",
+      "why_it_matters": "Neighbors' concerns about the character of the neighborhood are part of what the board hears before deciding on a short-term rental."
+    },
+    {
+      "number": 5,
+      "title": "Neighbor Tom Linko raises septic, parking and safety concerns",
+      "start_seconds": 664,
+      "end_seconds": 835,
+      "start_hms": "00:11:04",
+      "end_hms": "00:13:55",
+      "duration_seconds": 171,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=664&end=835",
+      "summary": "Tom Linko of 15 Interlakes Way describes the neighborhood as a mix of single-family homes with retirees, empty nesters and families with school children, and says he is concerned about how the rental could change its character. He says the septic is a concern because the property is in a sensitive watershed between the two lakes, and notes the question of whether it is a three or four bedroom system. He says the house is on a dead-end street, raises parking and access, and questions how parking in the garage could be enforced. The minutes spell his name Tom Linko and record the same concerns.",
+      "speaker": "Tom Linko, 15 Interlakes Way",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; public comment",
+      "why_it_matters": "Septic capacity and parking are requirements the board checks under the short-term rental ordinance."
+    },
+    {
+      "number": 6,
+      "title": "Applicant Caroline Long describes her family's plans for the property",
+      "start_seconds": 835,
+      "end_seconds": 1006,
+      "start_hms": "00:13:55",
+      "end_hms": "00:16:46",
+      "duration_seconds": 171,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=835&end=1006",
+      "summary": "Caroline Long says she is a pediatrician and that her family has been in Wolfeboro for 50 years. She says they plan to retire in the house but are about a decade away, and that they do not plan a high turnover rental and will be very selective about renters. She says there is room for plenty of parking on the driveway and that her husband has plans to turn the property back into a working farm someday. The minutes record the same response.",
+      "speaker": "Caroline Long, applicant",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; applicant response",
+      "why_it_matters": "The applicant's plans came up again when neighbors asked whether good intentions would be written into any approval."
+    },
+    {
+      "number": 7,
+      "title": "Peter Schneider says good intentions would not limit a future owner",
+      "start_seconds": 1006,
+      "end_seconds": 1082,
+      "start_hms": "00:16:46",
+      "end_hms": "00:18:02",
+      "duration_seconds": 76,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1006&end=1082",
+      "summary": "Peter Schneider says he takes the applicant's good intentions at face value but that they are somewhat irrelevant, because once a conditional use permit is granted nothing would stop the property from being rented to the full extent of the permit. He says that, as he understands it, the permit would allow 10 people, and that restrictions would need to be written into the permit. The minutes record him saying an intent cannot prevent anything once the conditional use permit is allowed unless there are restrictions.",
+      "speaker": "Peter Schneider, 31 Interlakes Way",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; public comment",
+      "why_it_matters": "It raises the question of whether a short-term rental approval should carry limits beyond the ordinance."
+    },
+    {
+      "number": 8,
+      "title": "Board member Nancy Wiley asks the applicant about time at the property and rental plans",
+      "start_seconds": 1082,
+      "end_seconds": 1237,
+      "start_hms": "00:18:02",
+      "end_hms": "00:20:37",
+      "duration_seconds": 155,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1082&end=1237",
+      "summary": "Nancy Wiley asks Caroline Long whether she and her family plan to spend time at the property over the next decade. Ms. Long says they spend about three weeks in the summer and holidays there. Ms. Wiley says Ms. Long has a vested interest in the home, and asks whether she plans to rent it for party weekends or for longer stays such as a week at a time. Ms. Long says they will be very selective and that the rental is meant for families spending a week. The minutes record the same exchange.",
+      "speaker": "Nancy Wiley, Planning Board member; Caroline Long, applicant",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; board questions",
+      "why_it_matters": "How often and to whom a property is rented was one of the neighbors' main concerns."
+    },
+    {
+      "number": 9,
+      "title": "Vice chair reviews the septic approval, parking and the occupancy limit",
+      "start_seconds": 1237,
+      "end_seconds": 1307,
+      "start_hms": "00:20:37",
+      "end_hms": "00:21:47",
+      "duration_seconds": 70,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1237&end=1307",
+      "summary": "Roger Murray says the board has an approval for construction of a four-bedroom septic system dated October 28, 2026, in case there is an issue with the existing system, and an inspection report from a licensed septic installer. He says all parking must be on site under the ordinance and that the parcel is 5.89 acres. He says the ordinance allows two occupants per bedroom plus two, which would allow 10 people. The chair says part of the reason for the ordinance was to put limits on short-term rentals and that life safety is involved. The minutes record Mr. Murray's comments.",
+      "speaker": "Vice Chair Roger Murray; Chair Steve Webster",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; board questions",
+      "why_it_matters": "These are the septic, parking and occupancy rules the board applies to short-term rental applications."
+    },
+    {
+      "number": 10,
+      "title": "Peter Schneider asks for enforceable conditions and cites neighborhood impact",
+      "start_seconds": 1307,
+      "end_seconds": 1374,
+      "start_hms": "00:21:47",
+      "end_hms": "00:22:54",
+      "duration_seconds": 67,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1307&end=1374",
+      "summary": "Peter Schneider asks how the applicant's good intentions would be reflected in the final order, and says he would like to see commitments such as minimum stays or limits on the number of people made enforceable rather than left as statements of goodwill. Roger Murray says the board is bound by the terms of the ordinance in evaluating the application. Mr. Schneider replies that one of those terms is the impact on the neighborhood. The minutes record the same exchange.",
+      "speaker": "Peter Schneider, 31 Interlakes Way; Vice Chair Roger Murray",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; public comment",
+      "why_it_matters": "It shows a disagreement over how far the board can go beyond the written ordinance."
+    },
+    {
+      "number": 11,
+      "title": "Select Board representative says the board should stay within the ordinance",
+      "start_seconds": 1381,
+      "end_seconds": 1514,
+      "start_hms": "00:23:01",
+      "end_hms": "00:25:14",
+      "duration_seconds": 133,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1381&end=1514",
+      "summary": "Paul O'Brien says he understands people wanting structure in an approval, but that this leaves a wide range of what that structure could be. He says the ordinance as written is about as far as the board can go, and lists the septic, bedrooms and parking requirements. He says the impact on the neighborhood is always a worry, but that he does not think it is the board's job to judge who can rent a property or for how long. The minutes record the same comments.",
+      "speaker": "Paul O'Brien, Select Board representative to the Planning Board",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; board discussion",
+      "why_it_matters": "It explains one board member's view of what the short-term rental ordinance allows the board to require."
+    },
+    {
+      "number": 12,
+      "title": "Board member Doug Breskin questions how stricter rental rules could be enforced",
+      "start_seconds": 1514,
+      "end_seconds": 1552,
+      "start_hms": "00:25:14",
+      "end_hms": "00:25:52",
+      "duration_seconds": 38,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1514&end=1552",
+      "summary": "Doug Breskin says that if the board put stricter rules on who could rent and when, he does not know how they could practically be enforced given the town's staff. Another member says such rules could invite a different set of conversations. The minutes record Mr. Breskin's comment about enforcement.",
+      "speaker": "Doug Breskin, Planning Board member",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; board discussion",
+      "why_it_matters": "Enforcement is a practical limit on any conditions the board might add to a short-term rental approval."
+    },
+    {
+      "number": 13,
+      "title": "Alternate Julie Jacobs notes the house sits far from the road and neighbors",
+      "start_seconds": 1552,
+      "end_seconds": 1615,
+      "start_hms": "00:25:52",
+      "end_hms": "00:26:55",
+      "duration_seconds": 63,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1552&end=1615",
+      "summary": "Julie Jacobs says the house is 271 feet from the street, compared with setbacks of 20 or 30 feet elsewhere in town, and 500 feet from the other houses being discussed, with trees and a small hill in between. She says she does not think neighbors would hear much unless there was a loud party. The minutes record that she noted the home is 271 feet back from the road and 500 feet from the other homes with trees in between.",
+      "speaker": "Julie Jacobs, Planning Board alternate",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; board discussion",
+      "why_it_matters": "Distance and screening between the house and its neighbors bear on the neighborhood impact question."
+    },
+    {
+      "number": 14,
+      "title": "Peter Schneider asks whether a majority of the board viewed the property together",
+      "start_seconds": 1615,
+      "end_seconds": 1777,
+      "start_hms": "00:26:55",
+      "end_hms": "00:29:37",
+      "duration_seconds": 162,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1615&end=1777",
+      "summary": "Peter Schneider asks whether it is on the record that a majority of the board viewed the property. He reads from the conditional use permit criteria, section 175-215, which says that before reaching a decision a majority of the board shall have viewed jointly the subject area and that the viewing shall be noted in its records. He says that if this is not affirmed, he believes a grant would be improper. A board member says she did not go that day but knows the property, and Mr. Schneider says that in his view this does not meet the requirement, since three members viewed it jointly. The minutes record the exchange and cite article 31, section 175-215.",
+      "speaker": "Peter Schneider, 31 Interlakes Way; Planning Board members",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; site visit requirement",
+      "why_it_matters": "The question led the board to continue the hearing so more members could view the property together."
+    },
+    {
+      "number": 15,
+      "title": "Vice chair agrees and the board moves to continue the hearing so a majority can view the property",
+      "start_seconds": 1777,
+      "end_seconds": 1981,
+      "start_hms": "00:29:37",
+      "end_hms": "00:33:01",
+      "duration_seconds": 204,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1777&end=1981",
+      "summary": "Roger Murray says he agrees with Mr. Schneider's interpretation and suggests continuing the hearing to a date certain so a majority of the board can jointly view the property. The motion is seconded and carries. Members then check calendars and notice requirements, and settle on a site visit at 4:00 on December 15 with four members. The minutes record that Roger Murray moved to continue the public hearing to a date certain so a majority of the Planning Board can jointly view the property, that Paul O'Brien seconded, and that the motion carried 7-0-0. They also record that the board scheduled the site visit for 4 PM on December 15, 2026, and said it will be publicly noticed.",
+      "speaker": "Vice Chair Roger Murray; Chair Steve Webster; Planning Board members",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; continuance and site visit",
+      "why_it_matters": "No decision was made on the application, and a new site visit was set before the next hearing."
+    },
+    {
+      "number": 16,
+      "title": "Board continues the short-term rental hearing to December 15",
+      "start_seconds": 1981,
+      "end_seconds": 2036,
+      "start_hms": "00:33:01",
+      "end_hms": "00:33:56",
+      "duration_seconds": 55,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=1981&end=2036",
+      "summary": "Roger Murray moves to continue the hearing on the application to December 15 at 7:00 p.m. in the Great Hall, the motion is seconded, and the board votes in favor. The chair says the board will do another walk-through at 4:00 on the 15th and meet that evening. The minutes record that Roger Murray moved to continue the public hearing for Case 2026-STR-003 to December 15, 2026 so a majority of the Planning Board can jointly view the property, that Doug Breskin seconded, and that the motion carried 7-0-0.",
+      "speaker": "Vice Chair Roger Murray; Chair Steve Webster; Planning Board members",
+      "topic": "Short-term rental, 108 Whitten Neck Rd; continuance and site visit",
+      "why_it_matters": "Residents following the application would find it on the December 15 Planning Board agenda."
+    },
+    {
+      "number": 17,
+      "title": "Board adjourns with no other business",
+      "start_seconds": 2036,
+      "end_seconds": 2054,
+      "start_hms": "00:33:56",
+      "end_hms": "00:34:14",
+      "duration_seconds": 18,
+      "embed_url": "https://www.youtube.com/embed/pb0o0OiRvBg?start=2036&end=2054",
+      "summary": "The chair asks if there is any other business. There is none, and the board votes to adjourn. The minutes record that Chair Steve Webster moved to adjourn at approximately 7:33 PM, that Doug Breskin seconded, and that all were in favor.",
+      "speaker": "Chair Steve Webster; Planning Board members",
+      "topic": "Other business and adjournment",
+      "why_it_matters": "It marks the end of the meeting."
+    }
+  ],
+  "page": {
+    "slug": "planning-board-2026-12-01",
+    "title": "Wolfeboro Planning Board highlights, Dec 1, 2026",
+    "description": "Short clips from the Dec 1, 2026 Wolfeboro Planning Board meeting and public hearing, grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "Planning Board highlights, Dec 1",
+    "heading": "Planning Board meeting",
+    "sub": "Tuesday, December 1, 2026, 7:00 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street. Short clips from the WACM recording, grouped by topic.",
+    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_12012026-456",
+    "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_12012026-456",
+    "topics": [
+      {
+        "key": "opening",
+        "label": "Call to order and minutes",
+        "prefixes": [
+          "Opening",
+          "Minutes"
+        ]
+      },
+      {
+        "key": "short-term-rental",
+        "label": "Short-term rental, 108 Whitten Neck Rd",
+        "prefixes": [
+          "Short-term rental, 108 Whitten Neck Rd"
+        ]
+      },
+      {
+        "key": "other-business",
+        "label": "Other business and adjournment",
+        "prefixes": [
+          "Other business"
+        ]
+      }
+    ]
+  }
+}
