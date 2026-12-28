@@ -1,0 +1,291 @@
+{
+  "meeting": "Wolfeboro Planning Board meeting and public hearings",
+  "date": "Tuesday, November 10, 2026, 7:00 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street, Wolfeboro, NH",
+  "source_url": "https://www.youtube.com/watch?v=537BNvhAf34",
+  "video_id": "537BNvhAf34",
+  "duration": "1:43:23",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. The captions begin at about 0:28. Speaker names, figures, motions and vote results were checked against the official minutes for this meeting.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "Chair opens the meeting and introduces the board",
+      "start_seconds": 28,
+      "end_seconds": 91,
+      "start_hms": "00:00:28",
+      "end_hms": "00:01:31",
+      "duration_seconds": 63,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=28&end=91",
+      "summary": "The chair opens the Planning Board meeting and public hearings for Tuesday, November 10, 2026, at 7 p.m. in the Great Hall at Town Hall, and notes there were no site visits. He introduces the board members, the Select Board representative, the town planner and the recording secretary, and moves to general public comment. The minutes record that Chair Steve Webster called the meeting to order at 7:00 PM and declared a quorum present.",
+      "speaker": "Chair Steve Webster",
+      "topic": "Opening; call to order and introductions",
+      "why_it_matters": "It shows who was at the table for the evening's hearings and discussions."
+    },
+    {
+      "number": 2,
+      "title": "Conservation Commission presents the updated Natural Resources Inventory",
+      "start_seconds": 91,
+      "end_seconds": 424,
+      "start_hms": "00:01:31",
+      "end_hms": "00:07:04",
+      "duration_seconds": 333,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=91&end=424",
+      "summary": "Lenore Clark, chair of the Wolfeboro Conservation Commission, introduces member Brenda Jorett and presents the updated Natural Resources Inventory, a joint project with the Planning Board that began in 2023. She says it describes natural elements tied to the town's geography, including surface waters, groundwater aquifers, important forest and agricultural soils, steep slopes and wildlife habitat, and that it is a core responsibility in the law that created conservation commissions. She says it also covers cultural resources such as recreational resources and scenic vistas, and offers recommendations for conservation, land use planning and ordinances. The maps and narrative report are on the town website, and the report includes all 18 maps. Asked about displaying maps, she says she would like to print key maps for display in the library or Town Hall. The town planner says he uses the maps almost every day for wetland determinations in code enforcement and permit review. The chair then appoints Julie Jacobs to sit as a voting member for Rhonda Martin.",
+      "speaker": "Lenore Clark, Conservation Commission chair; Town Planner Jeffrey Hinderliter; Planning Board members",
+      "topic": "General public comment; Natural Resources Inventory",
+      "why_it_matters": "The inventory maps are used in permit review and are meant to guide conservation and land use decisions."
+    },
+    {
+      "number": 3,
+      "title": "Heritage Commission introduces a draft warrant article on preserving historic character",
+      "start_seconds": 424,
+      "end_seconds": 751,
+      "start_hms": "00:07:04",
+      "end_hms": "00:12:31",
+      "duration_seconds": 327,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=424&end=751",
+      "summary": "Dave Bolduc, chair of the Heritage Commission, describes the Commission's partnership with the Planning Board and a recent public forum and survey. He says 94 percent of survey respondents were highly interested in preserving landmarks and key properties. He introduces a draft warrant article for the 2027 deliberative session that would authorize the Heritage Commission to explore options for preserving Wolfeboro's historic character and make recommendations to the Planning Board for warrant articles in 2028. A member asks that copies be handed out, and the Select Board representative notes the draft was not in the packet. A member asks whether the article would include a yes or no question for voters, and Mr. Bolduc says it is a draft to build on with the board. The chair says this is an update during public comment and that the demolition delay ordinance will be discussed later.",
+      "speaker": "Dave Bolduc, Heritage Commission chair; Chair Steve Webster; Planning Board members",
+      "topic": "General public comment; Heritage Commission draft warrant article",
+      "why_it_matters": "The draft could lead to a question for voters in 2027 about protecting historic buildings."
+    },
+    {
+      "number": 4,
+      "title": "Board approves the October 6 minutes with corrections",
+      "start_seconds": 751,
+      "end_seconds": 1124,
+      "start_hms": "00:12:31",
+      "end_hms": "00:18:44",
+      "duration_seconds": 373,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=751&end=1124",
+      "summary": "The board reviews the minutes of the October 6, 2026 meeting. Members offer corrections for typographical errors, names and legal wording, including changing a name on line 48, correcting the spelling of Jacobs on line 309, changing statue to statute on line 541, and adding Commission after Lakes Region Planning on line 762. The board votes to approve the minutes with those changes. The minutes record that on a motion by Roger Murray, seconded by Doug Breskin, the board voted unanimously to approve the minutes with those changes (6-0-0).",
+      "speaker": "Planning Board members",
+      "topic": "Minutes; October 6 minutes approved",
+      "why_it_matters": "The corrections fix names and wording in the official record of the October 6 meeting."
+    },
+    {
+      "number": 5,
+      "title": "Surveyor presents the River Street boundary line adjustment",
+      "start_seconds": 1155,
+      "end_seconds": 1581,
+      "start_hms": "00:19:15",
+      "end_hms": "00:26:21",
+      "duration_seconds": 426,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=1155&end=1581",
+      "summary": "The board takes up Case 2026-SUB-006, a boundary line adjustment for 109 and 110 River Street in the Shorefront Residential zone. Randy Tetrault of Norway Plains Associates presents the application for the owners. He says just under 15,000 square feet, about 0.3 acres, would be added to the Perkins lot, including a little over 150 feet of lake frontage, and that the change does not add to any acreage nonconformity. He requests waivers for soils, wetlands and topography, noting no development is proposed and the lots are served by municipal water and sewer. He says the lots are nonconforming by frontage, not lot size, and that frontage stays the same on both lots. Members ask about lot numbers on the maps, which changed after an earlier resubdivision.",
+      "speaker": "Randy Tetrault, Norway Plains Associates; Planning Board members",
+      "topic": "River Street boundary line adjustment; presentation",
+      "why_it_matters": "The adjustment moves land and lake frontage between two neighboring lots on River Street."
+    },
+    {
+      "number": 6,
+      "title": "Board approves the waivers and accepts the River Street plan as complete",
+      "start_seconds": 1581,
+      "end_seconds": 1733,
+      "start_hms": "00:26:21",
+      "end_hms": "00:28:53",
+      "duration_seconds": 152,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=1581&end=1733",
+      "summary": "Members ask about a shed that slightly encroaches over a property line, which the surveyor says was discovered during the survey and is being discussed between the owner and the neighbor, and about tracks shown on the plan, which he says are old paths and not easements. A member moves to approve the waivers to the extent necessary, and the motion carries. The minutes record that on a motion by Roger Murray, seconded by Doug Breskin, the board voted unanimously to approve the waivers to the extent it's necessary (6-0-0). The board then votes to accept the plan as complete. The minutes record that the board voted unanimously to accept the plan as complete (6-0-0).",
+      "speaker": "Randy Tetrault, Norway Plains Associates; Planning Board members",
+      "topic": "River Street boundary line adjustment; waivers and completeness",
+      "why_it_matters": "Approving the waivers and accepting the plan let the board move on to the public hearing."
+    },
+    {
+      "number": 7,
+      "title": "Board approves the River Street adjustment with existing setbacks kept",
+      "start_seconds": 1733,
+      "end_seconds": 1945,
+      "start_hms": "00:28:53",
+      "end_hms": "00:32:25",
+      "duration_seconds": 212,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=1733&end=1945",
+      "summary": "The chair opens the public hearing, and with no public comment he closes it. A member suggests that, as a reconfiguration of nonconforming lots, the board keep the setbacks as they are: 30 feet from the water, 30 feet from the road, and 25 feet for the side and rear. The board votes that approval is conditional on keeping the setbacks as they currently are across the lot. The minutes record that the board voted unanimously that approval of this application is conditional upon keeping the setbacks as they currently are across the lot (6-0-0). A member then states findings of fact, noting the lots meet acreage and frontage requirements and will continue to do so, comply with the zoning ordinance other than road frontage, and meet Section 175-55 for reconfiguration of nonconforming lots. The standard condition that monuments be set is confirmed.",
+      "speaker": "Chair Steve Webster; Roger Murray; Planning Board members",
+      "topic": "River Street boundary line adjustment; conditional approval",
+      "why_it_matters": "The approval keeps the current setbacks on the two lots."
+    },
+    {
+      "number": 8,
+      "title": "Board approves the 2027-2035 Capital Improvements Program",
+      "start_seconds": 1945,
+      "end_seconds": 2128,
+      "start_hms": "00:32:25",
+      "end_hms": "00:35:28",
+      "duration_seconds": 183,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=1945&end=2128",
+      "summary": "The chair praises the Capital Improvements Program committee, noting efforts to smooth expenditures to be more tax friendly, larger figures for road improvements raised by the public, and a streamlined scoring program. He thanks the town planner for his first year handling the CIP. The board votes to approve the Capital Improvement Program as presented. The minutes record that on a motion by Doug Breskin, seconded by Roger Murray, the board voted unanimously to approve the Capital Improvement Program as presented (6-0-0).",
+      "speaker": "Chair Steve Webster; Town Planner Jeffrey Hinderliter; Planning Board members",
+      "topic": "Capital Improvements Program; approval",
+      "why_it_matters": "The approved 10-year capital plan goes to the Select Board for budget discussions."
+    },
+    {
+      "number": 9,
+      "title": "Members praise the shorter CIP format and flag the downtown sewer project",
+      "start_seconds": 2128,
+      "end_seconds": 2400,
+      "start_hms": "00:35:28",
+      "end_hms": "00:40:00",
+      "duration_seconds": 272,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=2128&end=2400",
+      "summary": "Members commend the new format, saying it is more helpful than the earlier document of about 190 pages. The Select Board representative says the streamlined document will help the Select Board prepare for department discussions on capital spending. The town planner says he rewrote the document from the perspective of someone new to the CIP. The Select Board representative flags the downtown sewer project as the hardest item, citing tax rate impacts and construction timing, and notes the town manager's comment that digging up the downtown corridor in summer is undesirable while the old sewer system could fail. A member adds that the format is easier for the public to digest.",
+      "speaker": "Paul O'Brien, Select Board representative; Town Planner Jeffrey Hinderliter; Planning Board members",
+      "topic": "Capital Improvements Program; format and downtown sewer",
+      "why_it_matters": "The downtown sewer project is one of the largest capital decisions ahead for taxpayers."
+    },
+    {
+      "number": 10,
+      "title": "Planner explains why a demolition delay ordinance is proposed for 2027",
+      "start_seconds": 2400,
+      "end_seconds": 2835,
+      "start_hms": "00:40:00",
+      "end_hms": "00:47:15",
+      "duration_seconds": 435,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=2400&end=2835",
+      "summary": "The board turns to ordinance preparation for the 2027 warrant, starting with a demolition delay ordinance. The town planner says there was not enough time to properly create heritage districts for this warrant, so a demolition delay was seen as a practical starting point that keeps momentum from the summer workshops. The Heritage Commission chair says it would apply to structures over 50 years old that are visible from a public right-of-way or waterway. He says the ordinance does not take away an owner's right to tear a building down, and that at most it would delay demolition by 60 days. He describes the building inspector screening applications and a review committee meeting with owners to present alternatives, and says similar demolition review is used in over a dozen New Hampshire towns.",
+      "speaker": "Town Planner Jeffrey Hinderliter; Dave Bolduc, Heritage Commission chair; Planning Board members",
+      "topic": "2027 warrant preparation; demolition delay ordinance overview",
+      "why_it_matters": "A demolition delay ordinance could slow the demolition of older buildings visible from roads or the water."
+    },
+    {
+      "number": 11,
+      "title": "Members ask how many buildings the demolition delay would cover",
+      "start_seconds": 2835,
+      "end_seconds": 3445,
+      "start_hms": "00:47:15",
+      "end_hms": "00:57:25",
+      "duration_seconds": 610,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=2835&end=3445",
+      "summary": "A member asks for the names of the towns with demolition delay ordinances. Members discuss whether an owner could refuse to take part, and the Heritage Commission chair says the process is essentially a 60-day delay, after which the owner can proceed. Asked how many buildings would be involved, Ginger Hankins of the Heritage Commission points to the town-wide historic resources survey funded by taxpayers and says the number is in the hundreds. Members question who would decide which buildings matter, and why visibility from the street should matter if a building has historic value. The Heritage Commission chair says the intent is to preserve the view the public gets from roads, not every historic building.",
+      "speaker": "Ginger Hankins, Heritage Commission; Dave Bolduc, Heritage Commission chair; Planning Board members",
+      "topic": "2027 warrant preparation; demolition delay scope",
+      "why_it_matters": "How many properties the ordinance covers, and which ones, affects owners across town."
+    },
+    {
+      "number": 12,
+      "title": "Heritage Commission and board debate a general warrant article versus a concrete ordinance",
+      "start_seconds": 3445,
+      "end_seconds": 4032,
+      "start_hms": "00:57:25",
+      "end_hms": "01:07:12",
+      "duration_seconds": 587,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=3445&end=4032",
+      "summary": "A member recalls earlier discussion of a yes or no warrant article so the whole town, not just people who attended forums, could say whether it supports protections. Andrea Dudley of 74 Moose Point Road, Heritage Commission vice chair, says the earlier draft was called a demolition review ordinance, and mentions a possible 75-year window instead of 50 years. She says a recent survey found 92 percent of respondents would support additional protections, and describes the draft article asking voters to authorize the Heritage Commission to explore options and recommend next steps for 2028. A member questions whether voters can authorize the commission, and another says a vague article is a waste of time and the board should move ahead with a concrete ordinance. The Select Board representative calls the draft vague and suggests spending time on the demolition review discussion instead.",
+      "speaker": "Andrea Dudley, Heritage Commission vice chair; Paul O'Brien, Select Board representative; Planning Board members",
+      "topic": "2027 warrant preparation; demolition delay warrant article options",
+      "why_it_matters": "The board and Heritage Commission were weighing whether to ask voters a general question or propose a specific ordinance in 2027."
+    },
+    {
+      "number": 13,
+      "title": "Members raise legal questions about who would administer a demolition review",
+      "start_seconds": 4032,
+      "end_seconds": 4866,
+      "start_hms": "01:07:12",
+      "end_hms": "01:21:06",
+      "duration_seconds": 834,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=4032&end=4866",
+      "summary": "A member says at least two members seem to prefer moving forward with something concrete, such as a demolition review ordinance put forth by the Planning Board for 2027. Another member says the ordinance has not been reviewed and questions the authority for it, since it seems to be administered by the code officer and the Heritage Commission, which is advisory under the statute. The town planner says he agrees the statutes, the commission's bylaws and existing ordinance language about a historic district commission need to be checked. A member suggests innovative zoning under RSA 674:21 might be the authority, and says a legal opinion may be needed, along with a look at how much time is left. Members discuss whether the review could be added to the technical review committee process.",
+      "speaker": "Roger Murray; Town Planner Jeffrey Hinderliter; Planning Board members",
+      "topic": "2027 warrant preparation; demolition delay legal questions",
+      "why_it_matters": "Legal questions about authority and appeals would need answers before an ordinance goes to voters."
+    },
+    {
+      "number": 14,
+      "title": "Planner outlines the schedule, and the Heritage Commission asks to keep working on the ordinance",
+      "start_seconds": 4866,
+      "end_seconds": 5395,
+      "start_hms": "01:21:06",
+      "end_hms": "01:29:55",
+      "duration_seconds": 529,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=4866&end=5395",
+      "summary": "Members discuss how the code enforcement officer would follow the ordinance, and the Heritage Commission says the draft was adapted from Stratham's ordinance. The Select Board representative asks what happens to an owner at the end of the process, and is told the owner gets the permit after 60 days if there is no resolution. He suggests identifying important buildings up front and offering owners help such as grants. The town planner says he plans to bring draft ordinance language to the November 24 workshop, and that the first public hearing must be held by January 11, 2027, so work needs to be ready to post by the end of December. Members discuss posting of demolition and building permits. A Heritage Commission member asks whether there is time to keep working on the demolition review ordinance so the Planning Board can consider it for the 2027 warrant, and the planner says yes. Members agree to gather names of other towns that use such ordinances.",
+      "speaker": "Town Planner Jeffrey Hinderliter; Paul O'Brien, Select Board representative; Heritage Commission members; Planning Board members",
+      "topic": "2027 warrant preparation; demolition delay schedule",
+      "why_it_matters": "The ordinance would need to be finished by the end of December to be considered for the 2027 warrant."
+    },
+    {
+      "number": 15,
+      "title": "ADU ordinance set for November 24, and members raise shoreland enforcement concerns",
+      "start_seconds": 5395,
+      "end_seconds": 5921,
+      "start_hms": "01:29:55",
+      "end_hms": "01:38:41",
+      "duration_seconds": 526,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=5395&end=5921",
+      "summary": "The town planner says the accessory dwelling unit ordinance was not ready but will be presented on November 24. He says he has backed away from redefining nonconforming structures and the definition of structure, which affects every property in town, because it needs more thought, and he mentions discoveries made with the new code enforcement officer, Michelle Fichtner. A member raises concerns about the shoreland ordinance and shifting interpretations, saying enforcement treats lot redevelopments like raw lots. The planner agrees the nonconforming structure standard within the 50-foot shoreland needs a large discussion but is not ready for 2027. On the state ADU law, a member says the legislature made the problem worse rather than fixing it, and members note the town must follow the state statute while there are a couple of choices the town can make. The Select Board representative says ADUs are coming and the town must be prepared.",
+      "speaker": "Town Planner Jeffrey Hinderliter; Vaune Dugan; Roger Murray; Paul O'Brien; Planning Board members",
+      "topic": "2027 warrant preparation; other ordinances, ADUs and shoreland",
+      "why_it_matters": "ADU rules and shoreland enforcement affect property owners, and both are still being worked out."
+    },
+    {
+      "number": 16,
+      "title": "Chair reports on the Scenic Road Committee and the Brewster gate on Green Street",
+      "start_seconds": 5921,
+      "end_seconds": 6082,
+      "start_hms": "01:38:41",
+      "end_hms": "01:41:22",
+      "duration_seconds": 161,
+      "embed_url": "https://www.youtube.com/embed/537BNvhAf34?start=5921&end=6082",
+      "summary": "The chair reports that he attended the first Scenic Road Committee meeting, that the group set up its leaders and will meet regularly. He gives an update on the Green Street and Brewster gate concern raised at the October 6 meeting. He says he wrote to and later spoke with the concerned resident, and that traffic was greatly reduced after the gate became active. He says the second gate was set back so the Department of Public Works could turn around, and that the problem appears resolved for now. The board then votes to adjourn. The minutes record that on a motion by Steve Webster, seconded by Roger Murray, the board voted unanimously to adjourn (6-0-0), at approximately 8:41 PM.",
+      "speaker": "Chair Steve Webster; Planning Board members",
+      "topic": "Other business; Scenic Road Committee and Green Street gate",
+      "why_it_matters": "The gate concern raised by a resident appears to be resolved."
+    }
+  ],
+  "page": {
+    "slug": "planning-board-2026-11-10",
+    "title": "Wolfeboro Planning Board highlights, Nov 10, 2026",
+    "description": "Short clips from the Nov 10, 2026 Wolfeboro Planning Board meeting, grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "Planning Board highlights, Nov 10",
+    "heading": "Planning Board meeting",
+    "sub": "Tuesday, November 10, 2026, 7:00 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street. Short clips from the WACM recording, grouped by topic.",
+    "agenda_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_11102026-427",
+    "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_11102026-427",
+    "topics": [
+      {
+        "key": "opening",
+        "label": "Opening and public comment",
+        "prefixes": [
+          "Opening",
+          "General public comment"
+        ]
+      },
+      {
+        "key": "minutes",
+        "label": "October 6 minutes",
+        "prefixes": [
+          "Minutes"
+        ]
+      },
+      {
+        "key": "river-street",
+        "label": "River Street boundary line adjustment",
+        "prefixes": [
+          "River Street boundary line adjustment"
+        ]
+      },
+      {
+        "key": "cip",
+        "label": "Capital Improvements Program",
+        "prefixes": [
+          "Capital Improvements Program"
+        ]
+      },
+      {
+        "key": "demolition",
+        "label": "Demolition delay ordinance",
+        "prefixes": [
+          "2027 warrant preparation; demolition"
+        ]
+      },
+      {
+        "key": "ordinances",
+        "label": "Other 2027 ordinances and other business",
+        "prefixes": [
+          "2027 warrant preparation; other ordinances",
+          "Other business"
+        ]
+      }
+    ]
+  }
+}
