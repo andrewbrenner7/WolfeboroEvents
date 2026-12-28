@@ -1,0 +1,345 @@
+{
+  "meeting": "Wolfeboro Zoning Board of Adjustment meeting",
+  "date": "Monday, November 9, 2026, 6:05 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street, Wolfeboro, NH",
+  "source_url": "https://www.youtube.com/watch?v=hjWCVFLjTCM",
+  "video_id": "hjWCVFLjTCM",
+  "duration": "3:13:07",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. The captions begin at about 0:49, with a long hold from about 1:24:02 to 1:27:40 during a recess and another from about 1:37:55 to 1:39:05 during a remote-connection pause. Speaker names, case numbers and vote results were checked against the unapproved draft minutes posted on the town website; the Board later tabled the November 9 minutes on November 16 and December 14, and the Agenda Center's agenda slot for this date also holds a draft minutes file rather than an agenda, so no agenda link is listed.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "Board opens a packed agenda and continues 490 Sewall Road to November 16",
+      "start_seconds": 49,
+      "end_seconds": 526,
+      "start_hms": "00:00:49",
+      "end_hms": "00:08:46",
+      "duration_seconds": 477,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=49&end=526",
+      "summary": "Chair Suzanne Ryan opens the meeting with two members participating remotely and warns the audience that the agenda is full, offering applicants the option to continue to November 16 without paying to re-advertise. The representative for 112 Oakwood Road stays in case there is time later. The architect for 490 Sewall Road (Cases 2026-V-008 and 2026-SE-008) agrees to continue so the cases can be heard earlier next week. Vice Chair Chuck Sumner asks that the new building location be clearly staked for another site visit because no one was present and there were no markers at the last one. The Board votes unanimously by roll call (5-0) to continue both 490 Sewall Road cases to November 16.",
+      "speaker": "Chair Suzanne Ryan; Vice Chair Charles (Chuck) Sumner; Rob Bramhall; Zoning Board of Adjustment members",
+      "topic": "Opening; call to order and 490 Sewall Road continuance",
+      "why_it_matters": "Continuing 490 Sewall Road cleared the front of the agenda for the Taylor Community hearings and set up a staked site visit."
+    },
+    {
+      "number": 2,
+      "title": "Board approves the September 21 minutes",
+      "start_seconds": 526,
+      "end_seconds": 619,
+      "start_hms": "00:08:46",
+      "end_hms": "00:10:19",
+      "duration_seconds": 93,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=526&end=619",
+      "summary": "The Board reviews the September 21, 2026 minutes with no corrections. On a motion seconded and voted by roll call, all five members vote in favor of accepting the minutes as written.",
+      "speaker": "Chair Suzanne Ryan; Vice Chair Charles (Chuck) Sumner; Zoning Board of Adjustment members",
+      "topic": "Opening; September 21 minutes",
+      "why_it_matters": "The Board approved the record of its September 21 meeting."
+    },
+    {
+      "number": 3,
+      "title": "Vice chair reads the Bay Street variance notice and Foss Field site visit report",
+      "start_seconds": 619,
+      "end_seconds": 806,
+      "start_hms": "00:10:19",
+      "end_hms": "00:13:26",
+      "duration_seconds": 187,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=619&end=806",
+      "summary": "The Board opens Case 2026-V-007, Taylor Community's variance request under sections 175-104 through 175-106 to build four duplex buildings on one merged lot on Bay Street in the Bay Street Limited Business District. Vice Chair Chuck Sumner reads the legal notice and the site visit report from Foss Field across Back Bay, where members met with Taylor Community representatives to view the site from the water. Chair Ryan reads the purpose of the Bay Street Limited Business District and opens the public hearing.",
+      "speaker": "Vice Chair Charles (Chuck) Sumner; Chair Suzanne Ryan",
+      "topic": "Taylor Community; variance notice and site visit",
+      "why_it_matters": "The site visit from Foss Field framed the later debate over how the buildings would look from Back Bay."
+    },
+    {
+      "number": 4,
+      "title": "Taylor Community attorney argues four duplexes on a merged lot meet the variance test",
+      "start_seconds": 806,
+      "end_seconds": 1740,
+      "start_hms": "00:13:26",
+      "end_hms": "00:29:00",
+      "duration_seconds": 934,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=806&end=1740",
+      "summary": "Attorney Brian Bouchard objects at the outset that not all five Board members attended the site visit, arguing under the bylaws that the observations should not be considered; Chair Ryan says a quorum was present. Presenting the variance for four duplexes on one merged lot of about 4.01 acres, he argues the project keeps the same density as building four duplexes on four separate lots, avoids multiple driveways and docks, fits the neighborhood across from Taylor's main campus, and is supported by an appraisal report showing no drop in surrounding property values. He says the waterfront parcel shapes and the Board's earlier one-duplex-per-lot ruling create a hardship.",
+      "speaker": "Attorney Brian Bouchard, for Taylor Community; Chair Suzanne Ryan",
+      "topic": "Taylor Community; variance presentation",
+      "why_it_matters": "Taylor Community's case rests on the argument that merging four lots keeps the same density while improving site layout."
+    },
+    {
+      "number": 5,
+      "title": "Two speakers support the Bay Street proposal",
+      "start_seconds": 1740,
+      "end_seconds": 1936,
+      "start_hms": "00:29:00",
+      "end_hms": "00:32:16",
+      "duration_seconds": 196,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=1740&end=1936",
+      "summary": "Two speakers address the Board in favor of Taylor Community's variance request. One says the plan makes abundant good sense, and an abutter says the open field will not stay empty forever and calls it a good project.",
+      "speaker": "Members of the public",
+      "topic": "Taylor Community; variance public support",
+      "why_it_matters": "Nearby residents and abutters weighed in on how the Bay Street parcel should be developed."
+    },
+    {
+      "number": 6,
+      "title": "Resident Audrey Cline opposes the variance and cites waterfront permits",
+      "start_seconds": 1936,
+      "end_seconds": 2679,
+      "start_hms": "00:32:16",
+      "end_hms": "00:44:39",
+      "duration_seconds": 743,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=1936&end=2679",
+      "summary": "Resident Audrey Cline speaks against the variance and hands materials to the Board. She argues the downtown waterfront should remain a community asset rather than an extension of single-family residential uses, warns of losing shared enjoyment of public waters, and says Taylor's ownership of the campus across the street is not a hardship. She also reviews existing state Department of Environmental Services permits for the site, including dock dimensions, arguing they were not intended for eight residential units.",
+      "speaker": "Audrey Cline, resident",
+      "topic": "Taylor Community; variance public opposition",
+      "why_it_matters": "Opponents focused on the waterfront viewshed, public character of Bay Street and existing shoreland permits."
+    },
+    {
+      "number": 7,
+      "title": "Taylor Community rebuts the opposition and questions standing",
+      "start_seconds": 2679,
+      "end_seconds": 3150,
+      "start_hms": "00:44:39",
+      "end_hms": "00:52:30",
+      "duration_seconds": 471,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=2679&end=3150",
+      "summary": "Attorney Brian Bouchard objects to entering Audrey Cline's handouts into the record because she is not an abutter, and reiterates that duplexes are allowed in the district and the only issue is density on a merged lot. Michael Flaherty of Taylor Community says the property has only been used for residents kayaking and Taylor has no plans to bus people to the site. Seth McClellan shows the rear elevation of the proposed buildings. Ms. Cline replies that she is making public comment, not filing an appeal, and asks that her comments stay in the record.",
+      "speaker": "Attorney Brian Bouchard; Michael Flaherty; Seth McClellan; Audrey Cline",
+      "topic": "Taylor Community; variance rebuttal",
+      "why_it_matters": "Taylor Community sought to address concerns about waterfront use and building appearance."
+    },
+    {
+      "number": 8,
+      "title": "Board questions Taylor on lot merger, alternatives and reads a support letter",
+      "start_seconds": 3150,
+      "end_seconds": 4183,
+      "start_hms": "00:52:30",
+      "end_hms": "01:09:43",
+      "duration_seconds": 1033,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=3150&end=4183",
+      "summary": "Board members question Attorney Bouchard on how the four parcels would be merged, why the lots could not be reconfigured to fit duplexes without a variance, and how the proposal meets the fair and substantial relationship test for hardship. He replies that approval can be conditioned on a lot merger and that coordinated development is better than four separate lots at the same density. Vice Chair Sumner reads a letter of support from neighboring owners who appreciated that the plan was cut from five duplexes to four. The Board then votes unanimously (5-0) to close the public hearing.",
+      "speaker": "Attorney Brian Bouchard; Vice Chair Charles (Chuck) Sumner; Zoning Board of Adjustment members",
+      "topic": "Taylor Community; variance board questions",
+      "why_it_matters": "Members pressed the applicant on whether the land could be developed without a variance before closing the hearing."
+    },
+    {
+      "number": 9,
+      "title": "Members split on neighborhood character and Bay Street traffic before a recess",
+      "start_seconds": 4183,
+      "end_seconds": 5033,
+      "start_hms": "01:09:43",
+      "end_hms": "01:23:53",
+      "duration_seconds": 850,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=4183&end=5033",
+      "summary": "Beginning deliberations on the first two variance criteria, Chair Ryan says the massing would alter the essential visual character and harmony of the waterfront. Member Brodie Deshaies disagrees, saying duplexes are allowed in the district and the plan does not harm health, safety or welfare. Vice Chair Sumner says four duplexes provide a good transition from commercial to residential uses. Member Sabet Stroman says the project does not fit the vision of a vibrant, walkable street, and Member Jody Persson notes eight units would bring more traffic than one duplex on a lot. The Board then takes a short break to address technical issues.",
+      "speaker": "Zoning Board of Adjustment members",
+      "topic": "Taylor Community; variance deliberation, character and spirit",
+      "why_it_matters": "The opening deliberation showed the Board divided 3-2 on the visual and neighborhood impact of the project."
+    },
+    {
+      "number": 10,
+      "title": "After remote-audio troubles, Board weighs property values and site-visit rules",
+      "start_seconds": 5325,
+      "end_seconds": 6443,
+      "start_hms": "01:28:45",
+      "end_hms": "01:47:23",
+      "duration_seconds": 1118,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=5325&end=6443",
+      "summary": "Resuming after the recess, members troubleshoot remote audio connections for the two remote members and briefly discuss whether all members had to attend the site visit under the bylaws. Turning to the remaining variance criteria, Chair Ryan says the project would degrade a public viewshed, while Member Deshaies cites the applicant's expert opinion that surrounding property values would not be diminished.",
+      "speaker": "Zoning Board of Adjustment members",
+      "topic": "Taylor Community; variance deliberation, property values",
+      "why_it_matters": "Members weighed the expert appraisal against concerns about the public view across Back Bay."
+    },
+    {
+      "number": 11,
+      "title": "Three members say four existing lots mean there is no unnecessary hardship",
+      "start_seconds": 6443,
+      "end_seconds": 7004,
+      "start_hms": "01:47:23",
+      "end_hms": "01:56:44",
+      "duration_seconds": 561,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=6443&end=7004",
+      "summary": "On the hardship criterion, Chair Ryan says the property already contains four legally approved building lots that can be developed under the ordinance, calling the claimed hardship a corporate preference to cluster density rather than a physical condition of the land. Members Stroman and Persson agree it is a design preference rather than a hardship. Member Deshaies disagrees, saying the lot shapes support a hardship finding and strictly applying the ordinance does not serve its intent.",
+      "speaker": "Zoning Board of Adjustment members",
+      "topic": "Taylor Community; variance deliberation, hardship",
+      "why_it_matters": "Whether Taylor Community proved unnecessary hardship decided the variance."
+    },
+    {
+      "number": 12,
+      "title": "Board votes 3-2 to deny the Bay Street variance",
+      "start_seconds": 7004,
+      "end_seconds": 7162,
+      "start_hms": "01:56:44",
+      "end_hms": "01:59:22",
+      "duration_seconds": 158,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=7004&end=7162",
+      "summary": "Chair Ryan moves to deny the dimensional variance for Case 2026-V-007 on the ground that the applicant failed to show unnecessary hardship under RSA 674:33 because the land already contains four legally approved building lots and the claimed hardship is a corporate preference rather than a physical condition of the land. The motion is seconded, and on a roll call vote it passes 3-2, with Ryan, Stroman and Persson voting yes to deny and Deshaies and Sumner voting no. The chair notes the 30-day appeal window.",
+      "speaker": "Chair Suzanne Ryan; Zoning Board of Adjustment members",
+      "topic": "Taylor Community; variance vote",
+      "why_it_matters": "The 3-2 vote denied Taylor Community's variance for four duplexes on one merged lot."
+    },
+    {
+      "number": 13,
+      "title": "Taylor attorney moves to recuse three members, accusing the chair of pre-written remarks",
+      "start_seconds": 7162,
+      "end_seconds": 7566,
+      "start_hms": "01:59:22",
+      "end_hms": "02:06:06",
+      "duration_seconds": 404,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=7162&end=7566",
+      "summary": "Immediately after the vote, Attorney Brian Bouchard asks to address a procedural matter and accuses the Board of bad faith, moving to recuse Chair Ryan, Member Stroman and Member Persson. He says Chair Ryan read pre-written, pre-judged statements captured on video and his phone, and accuses Stroman and Persson of refusing to apply the statutory hardship standard. Chair Ryan says pre-written notes are allowed, tells him he is out of order and says he can take it to court or the Housing Appeals Board. Member Persson objects to being lectured. No vote is taken on the recusal requests.",
+      "speaker": "Attorney Brian Bouchard; Chair Suzanne Ryan; Jody Persson",
+      "topic": "Taylor Community; recusal motions",
+      "why_it_matters": "The recusal challenge put Taylor Community's claim of bias on the record for any appeal."
+    },
+    {
+      "number": 14,
+      "title": "Taylor presents the elderly housing special exception rehearing",
+      "start_seconds": 7566,
+      "end_seconds": 8589,
+      "start_hms": "02:06:06",
+      "end_hms": "02:23:09",
+      "duration_seconds": 1023,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=7566&end=8589",
+      "summary": "The Board turns to Case 2026-SE-005, a rehearing of Taylor Community's special exception request under section 175-107 for an elderly housing use of four duplexes totaling eight units, granted because no notice of decision had been issued earlier. Attorney Bouchard argues Taylor meets the three-part definition of elderly housing for residents 55 and older with barrier-free design and state licensing, and walks through the eight special exception criteria, citing minimal traffic, adequate parking, no impact on schools, the property value report and support in the master plan for continuing care retirement communities.",
+      "speaker": "Attorney Brian Bouchard, for Taylor Community; Chair Suzanne Ryan",
+      "topic": "Taylor Community; elderly housing presentation",
+      "why_it_matters": "The special exception offered a second path for Taylor Community to build the four duplexes on Bay Street."
+    },
+    {
+      "number": 15,
+      "title": "Audrey Cline and Taylor clash over permissive zoning and on-site nursing",
+      "start_seconds": 8589,
+      "end_seconds": 9236,
+      "start_hms": "02:23:09",
+      "end_hms": "02:33:56",
+      "duration_seconds": 647,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=8589&end=9236",
+      "summary": "Audrey Cline argues that under New Hampshire's permissive zoning, the proposal does not meet the ordinance's definition of elderly housing because the duplexes have no on-site nursing facility. Attorney Bouchard objects to her materials and argues that the three categories in the ordinance are illustrative examples, not mandatory requirements, so Taylor only needs to meet the three-part definition. Michael Flaherty adds that Taylor has a full-service nursing facility on its main campus across the street, and Attorney Bouchard says the Bay Street site would be an extension of that campus.",
+      "speaker": "Audrey Cline; Attorney Brian Bouchard; Michael Flaherty",
+      "topic": "Taylor Community; elderly housing opposition and rebuttal",
+      "why_it_matters": "The case hinged on whether the ordinance's listed types of elderly housing are required or only examples."
+    },
+    {
+      "number": 16,
+      "title": "Board questions whether the proposal fits the elderly housing definition",
+      "start_seconds": 9236,
+      "end_seconds": 10227,
+      "start_hms": "02:33:56",
+      "end_hms": "02:50:27",
+      "duration_seconds": 991,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=9236&end=10227",
+      "summary": "Board members press Taylor on how the ordinance defines elderly housing and whether an off-site nursing facility across the street qualifies. Member Deshaies says the ordinance appears to require meeting one of the three listed types and notes there is no on-site nursing in the duplexes, and also questions how four duplexes would meet density limits. Member Stroman agrees none of the three categories fit, and Chair Ryan says the applicant is trying to redefine the ordinance. Seth McClellan says Taylor is a life plan community contractually obligated to provide nursing care. The Board closes the public hearing.",
+      "speaker": "Seth McClellan; Attorney Brian Bouchard; Zoning Board of Adjustment members",
+      "topic": "Taylor Community; elderly housing board questions",
+      "why_it_matters": "Most members were unconvinced that the Bay Street duplexes fit the town's definition of elderly housing."
+    },
+    {
+      "number": 17,
+      "title": "Board votes 4-1 to deny the elderly housing special exception",
+      "start_seconds": 10227,
+      "end_seconds": 10446,
+      "start_hms": "02:50:27",
+      "end_hms": "02:54:06",
+      "duration_seconds": 219,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=10227&end=10446",
+      "summary": "Chair Ryan moves to deny the special exception because the proposal does not meet the ordinance's definition of elderly housing under permissive zoning and the Board cannot waive or alter its definitions. Member Deshaies agrees, adding that even if approved it would allow only one duplex, not four. On a roll call vote, the motion to deny passes 4-1, with Deshaies, Ryan, Stroman and Persson voting yes to deny and Vice Chair Sumner voting no.",
+      "speaker": "Chair Suzanne Ryan; Brodie Deshaies; Zoning Board of Adjustment members",
+      "topic": "Taylor Community; elderly housing vote",
+      "why_it_matters": "The 4-1 vote denied Taylor Community's second request for the Bay Street project."
+    },
+    {
+      "number": 18,
+      "title": "Board votes 5-0 to grant a rehearing on Taylor's administrative appeal",
+      "start_seconds": 10446,
+      "end_seconds": 10917,
+      "start_hms": "02:54:06",
+      "end_hms": "03:01:57",
+      "duration_seconds": 471,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=10446&end=10917",
+      "summary": "The Board takes up Taylor Community's motion for rehearing of the August 17, 2026 decision denying its administrative appeal of the Planning Board's lot merger and site plan ruling (Case 2026-AA-001). Members review the filing and confirm that the Board did not issue written findings of fact and rationale as required under RSA 676:3. Member Deshaies moves to grant a rehearing strictly on procedural grounds to correct that mistake, scheduled for the Board's first December meeting. The motion passes 5-0 by roll call. Attorney Bouchard asks that all members' notes be preserved for the record.",
+      "speaker": "Brodie Deshaies; Chair Suzanne Ryan; Director Jeffrey Hinderliter; Attorney Brian Bouchard; Zoning Board of Adjustment members",
+      "topic": "Taylor Community; administrative appeal rehearing vote",
+      "why_it_matters": "Because no written findings of fact were issued in August, the Board had to rehear the administrative appeal in December."
+    },
+    {
+      "number": 19,
+      "title": "Board continues Wilson, Babson and St. Brendan's Shore cases to November 16",
+      "start_seconds": 10917,
+      "end_seconds": 11227,
+      "start_hms": "03:01:57",
+      "end_hms": "03:07:07",
+      "duration_seconds": 310,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=10917&end=11227",
+      "summary": "With the meeting past three hours and remote audio struggling, the Board votes to continue the remaining three cases to Monday, November 16 at 6:00 PM at Town Hall. Applicant Warren Wilson of 56 Hopewell Point (Case 2026-SE-006) asks to be heard first next week because it is his fifth or sixth continuance after more than a year; the Board votes 4-1 to continue his case, with Deshaies voting no. The Board then votes 5-0 to continue Kristen Babson's special exception at 112 Oakwood Road (Case 2026-SE-007) and 5-0 to continue St. Brendan's Shore's motion for rehearing (Case 2026-SE-004).",
+      "speaker": "Chair Suzanne Ryan; Warren Wilson; Zoning Board of Adjustment members",
+      "topic": "Other cases; continuances to November 16",
+      "why_it_matters": "All three remaining hearings were pushed one week to the November 16 meeting."
+    },
+    {
+      "number": 20,
+      "title": "Board appoints Ginger Hankins as an alternate, moves December meeting to Dec 14 and adjourns",
+      "start_seconds": 11227,
+      "end_seconds": 11473,
+      "start_hms": "03:07:07",
+      "end_hms": "03:11:13",
+      "duration_seconds": 246,
+      "embed_url": "https://www.youtube.com/embed/hjWCVFLjTCM?start=11227&end=11473",
+      "summary": "Under other business, Chair Ryan notes the Board urgently needs an alternate and moves to appoint Ginger Hankins to a three-year alternate position; the motion passes 5-0 by roll call, with a reminder that she must be sworn in before sitting. Member Stroman asks to move the December 21 meeting up a week because it is close to Christmas, and Director Hinderliter confirms the Great Hall is open on December 14. The Board agrees by consensus to meet on December 14 and votes to adjourn.",
+      "speaker": "Chair Suzanne Ryan; Nancy (Sabet) Stroman; Director Jeffrey Hinderliter; Zoning Board of Adjustment members",
+      "topic": "Other business; alternate appointment and December meeting",
+      "why_it_matters": "Adding an alternate helps the Board avoid quorum shortages, and moving the meeting sets the December 14 hearing date."
+    }
+  ],
+  "page": {
+    "slug": "zba-2026-11-09",
+    "title": "Wolfeboro Zoning Board of Adjustment highlights, Nov 9, 2026",
+    "description": "Short clips from the Nov 9, 2026 Wolfeboro Zoning Board of Adjustment meeting, grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "Zoning Board of Adjustment highlights, Nov 9",
+    "heading": "Zoning Board of Adjustment meeting",
+    "sub": "Monday, November 9, 2026, 6:05 PM, Great Hall at Wolfeboro Town Hall, 84 South Main Street. Short clips from the WACM recording, grouped by topic.",
+    "minutes_url": "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Minutes/_11092026-426",
+    "topics": [
+      {
+        "key": "opening",
+        "label": "Opening, continuances and minutes",
+        "prefixes": [
+          "Opening"
+        ]
+      },
+      {
+        "key": "taylor-variance",
+        "label": "Taylor Community Bay Street variance (Case 2026-V-007)",
+        "prefixes": [
+          "Taylor Community; variance"
+        ]
+      },
+      {
+        "key": "recusal",
+        "label": "Recusal motions after the variance vote",
+        "prefixes": [
+          "Taylor Community; recusal"
+        ]
+      },
+      {
+        "key": "taylor-se",
+        "label": "Taylor Community elderly housing rehearing (Case 2026-SE-005)",
+        "prefixes": [
+          "Taylor Community; elderly housing"
+        ]
+      },
+      {
+        "key": "taylor-aa",
+        "label": "Taylor Community administrative appeal rehearing (Case 2026-AA-001)",
+        "prefixes": [
+          "Taylor Community; administrative appeal"
+        ]
+      },
+      {
+        "key": "continuances-other",
+        "label": "Other continuances, alternate appointment and December date",
+        "prefixes": [
+          "Other cases",
+          "Other business"
+        ]
+      }
+    ]
+  }
+}
