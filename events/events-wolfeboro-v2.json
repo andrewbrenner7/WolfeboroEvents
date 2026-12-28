@@ -3070,6 +3070,38 @@
    "status": "confirmed",
    "verified_on": "2026-12-22",
    "organizer": "Wolfeboro Friends of Music"
+  },
+  {
+   "id": "brewster-spring-student-showcase-2027-04-23",
+   "title": "Brewster Academy Spring Student Showcase",
+   "start": "2027-04-23",
+   "end": "2027-04-24",
+   "venue": "Brewster Academy, 80 Academy Dr",
+   "town": "Wolfeboro",
+   "category": "community",
+   "tier": 2,
+   "summary": "Brewster Academy's annual Spring Student Showcase weekend with special campus events and programming.",
+   "url": "https://www.brewsteracademy.org/calendar",
+   "source_url": "https://www.brewsteracademy.org/calendar",
+   "status": "confirmed",
+   "verified_on": "2026-12-27",
+   "organizer": "Brewster Academy"
+  },
+  {
+   "id": "brewster-commencement-2027-05-29",
+   "title": "Brewster Academy Commencement",
+   "start": "2027-05-29",
+   "end": "2027-05-29",
+   "venue": "Brewster Academy, 80 Academy Dr",
+   "town": "Wolfeboro",
+   "category": "community",
+   "tier": 1,
+   "summary": "Brewster Academy's 2027 Commencement ceremony in Wolfeboro.",
+   "url": "https://www.brewsteracademy.org/calendar",
+   "source_url": "https://www.brewsteracademy.org/calendar",
+   "status": "confirmed",
+   "verified_on": "2026-12-27",
+   "organizer": "Brewster Academy"
   }
  ],
  "annual": [
@@ -3092,9 +3124,9 @@
   {
    "title": "Brewster Academy Commencement",
    "typical": "late May",
-   "next_confirmed": "not posted",
+   "next_confirmed": "2027-05-29",
    "tier": 1,
-   "source_url": "https://www.brewsteracademy.org/events/commencement-2025"
+   "source_url": "https://www.brewsteracademy.org/calendar"
   },
   {
    "title": "New England Pond Hockey Classic",
