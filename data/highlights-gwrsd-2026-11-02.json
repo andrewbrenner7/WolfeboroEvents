@@ -1,0 +1,327 @@
+{
+  "meeting": "Governor Wentworth Regional School District (GWRSD) School Board meeting",
+  "date": "Monday, November 2, 2026, 7:10 PM, Ossipee Central School",
+  "source_url": "https://www.youtube.com/watch?v=5tf3GUdq50w",
+  "video_id": "5tf3GUdq50w",
+  "duration": "3:13:42",
+  "timing_note": "Start and end times come from YouTube's automatic English captions and have not been checked against the video. The captions have gaps with little or no speech from about 10:58 to 12:10, 12:20 to 14:13 and 14:29 to 16:12, during the student presentation. No official agenda or minutes could be retrieved from the GWRSD website, and past-meetings.json lists none for this meeting, so speaker names, dollar figures and vote outcomes come only from the captions, and some names may be misspelled in the captions.",
+  "playback_note": "Clips are meant to be played as YouTube embeds limited to each start-to-end span; no MP4 files or poster stills were produced.",
+  "clips": [
+    {
+      "number": 1,
+      "title": "Board opens the public session and moves up the superintendent search",
+      "start_seconds": 9,
+      "end_seconds": 112,
+      "start_hms": "00:00:09",
+      "end_hms": "00:01:52",
+      "duration_seconds": 103,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=9&end=112",
+      "summary": "The chair opens the public portion of the meeting at 7:10, apologizing for the late start after a longer non-public session than expected, and the Pledge of Allegiance follows. During agenda review, the chair moves the superintendent search item from the chairman's report to right after public input, so the search consultants and visitors are not kept waiting.",
+      "speaker": "Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Opening; call to order and agenda review",
+      "why_it_matters": "Moving the search item let the visiting consultants present earlier in the evening."
+    },
+    {
+      "number": 2,
+      "title": "Ossipee Central School students present on local wildlife and the Saco River",
+      "start_seconds": 112,
+      "end_seconds": 1002,
+      "start_hms": "00:01:52",
+      "end_hms": "00:16:42",
+      "duration_seconds": 890,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=112&end=1002",
+      "summary": "Ossipee Central School staff welcome the Board and say enrollment stands at 310 students in preschool through grade 6. They describe the new playground made possible by a private donor, the school's work on the science of reading, Eureka Squared math and universal design for learning, and community events such as family conferences. Teachers Lisa Wheeler and Samantha Moral then introduce a collaborative project between first and fourth grade classrooms and the Friends of Constitution Park Ossipee, and students present what they learned about porcupines, red foxes, deer, moose, the Saco River and the Abenaki. The Board thanks the students, teachers and families.",
+      "speaker": "Ossipee Central School staff and students; Lisa Wheeler; Samantha Moral; GWRSD School Board members",
+      "topic": "Ossipee Central School; student presentation",
+      "why_it_matters": "The host school's presentation showed its programs and a community partnership project."
+    },
+    {
+      "number": 3,
+      "title": "Board approves earlier minutes and a $5.27 million manifest",
+      "start_seconds": 1062,
+      "end_seconds": 1437,
+      "start_hms": "00:17:42",
+      "end_hms": "00:23:57",
+      "duration_seconds": 375,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=1062&end=1437",
+      "summary": "The Board adds a youth risk behavior survey item to the superintendent's report. It approves the September 14 finance committee minutes, which could not be acted on the month before for lack of a quorum, 3-0-2, and the September 29 school board minutes, 7-0-2. It approves the September 30 buildings and maintenance committee minutes and the October 5 board minutes with two edits, 5-0-4. The Board then approves the manifest, totaling $5,277,229.62, unanimously.",
+      "speaker": "Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Opening; minutes and manifest",
+      "why_it_matters": "The Board cleared several sets of minutes and approved the bills in the manifest."
+    },
+    {
+      "number": 4,
+      "title": "Superintendent addresses a Kingswood incident, and Effingham selectman raises Freedom tuitioning",
+      "start_seconds": 1467,
+      "end_seconds": 1802,
+      "start_hms": "00:24:27",
+      "end_hms": "00:30:02",
+      "duration_seconds": 335,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=1467&end=1802",
+      "summary": "Before public input, the chair says the Board is aware of a student matter and has received regular updates, including in non-public session, and cannot comment while an investigation is ongoing. Superintendent Scott Laliberte thanks community members for their support after a difficult few days for Kingswood Regional High School students and staff, says the investigation is substantive, and says the district will keep offering counseling and outside support. Effingham Selectman Christopher Seamans says Freedom officials asked for help arranging a meeting with GWRSD about tuitioning their K through 6 students, and the chair says he has not heard from the Freedom school board and offers to talk further.",
+      "speaker": "Board Chair Brodie Deshaies; Superintendent Scott Laliberte; Christopher Seamans, Effingham selectman",
+      "topic": "Public input; Kingswood incident and Freedom tuitioning",
+      "why_it_matters": "The superintendent addressed support for Kingswood students, and a neighboring town raised the idea of tuitioning elementary students."
+    },
+    {
+      "number": 5,
+      "title": "NESDEC explains how it would run the superintendent search",
+      "start_seconds": 1863,
+      "end_seconds": 3686,
+      "start_hms": "00:31:03",
+      "end_hms": "01:01:26",
+      "duration_seconds": 1823,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=1863&end=3686",
+      "summary": "Dr. David Brucy, executive director of NESDEC, and consultant Winifred Faneberg describe how NESDEC would run a superintendent search. They outline national and regional advertising, a board liaison, an application letter, focus groups and an anonymous online survey to build a candidate profile, and a screening committee of about 9 to 15 people that reviews applications and interviews candidates before sending finalists to the Board. They say most searches run about 120 days, working backward from the desired hire date, and describe a warranty if a hire leaves within a set window. A board member says the Board has committed to including its three labor unions in the screening process.",
+      "speaker": "Dr. David Brucy, NESDEC; Winifred Faneberg, NESDEC; GWRSD School Board members",
+      "topic": "Superintendent search; NESDEC presentation",
+      "why_it_matters": "The presentation laid out the timeline and process for hiring the next superintendent."
+    },
+    {
+      "number": 6,
+      "title": "Board votes 9-0 to hire NESDEC and names two liaisons",
+      "start_seconds": 3686,
+      "end_seconds": 3988,
+      "start_hms": "01:01:26",
+      "end_hms": "01:06:28",
+      "duration_seconds": 302,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=3686&end=3988",
+      "summary": "A board member notes the fixed cost of $13,760 and confirms that the focus groups and survey are included. The chair notes that interim Superintendent Laliberte plans to return to retirement on July 1. The Board votes 9-0 to allow the chair to sign the contract with NESDEC and to name Dana House and the chair as liaisons. The consultants say they hope to get the application letter out before Thanksgiving and suggest the Board could decide on the screening committee at its December meeting.",
+      "speaker": "Board Chair Brodie Deshaies; Dr. David Brucy, NESDEC; GWRSD School Board members",
+      "topic": "Superintendent search; contract vote",
+      "why_it_matters": "The vote started the search for a permanent superintendent to begin after the interim superintendent leaves."
+    },
+    {
+      "number": 7,
+      "title": "Student representative reports on interim exams, vaping and fall sports",
+      "start_seconds": 4020,
+      "end_seconds": 4389,
+      "start_hms": "01:07:00",
+      "end_hms": "01:13:09",
+      "duration_seconds": 369,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=4020&end=4389",
+      "summary": "The student representative says Kingswood's interim midterm evaluations are being given this week. They say routine behavior issues have stayed near baseline, but reports a large increase in vaping and marijuana use in high school bathrooms, which has burdened custodial staff and led to some bathroom closures. They say earbuds are seen more often than phones under the bell-to-bell device rules. They report that fall sports are wrapping up, previews the theater production on the 20th, 21st and 22nd, and mentions college visits, upcoming field trips and the National Honor Society induction.",
+      "speaker": "Student representative; GWRSD School Board members",
+      "topic": "Student representative report; school life and behavior",
+      "why_it_matters": "The report flagged a rise in vaping in school bathrooms alongside routine student activities."
+    },
+    {
+      "number": 8,
+      "title": "Curriculum director presents assessment results and how teachers are responding",
+      "start_seconds": 4389,
+      "end_seconds": 7062,
+      "start_hms": "01:13:09",
+      "end_hms": "01:57:42",
+      "duration_seconds": 2673,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=4389&end=7062",
+      "summary": "Curriculum director Danny Harvey presents 2025-2026 assessment data, focusing on what the district is doing with the results. He says 53 percent of students in grades 3 through 8 are proficient in ELA, and that grade 3 ELA rose from 42 percent to 50 percent, close to the state average of 51 percent, while grade 4 ELA dropped to 44 percent. In math, five of six tested grades improved, with grade 3 at 59 percent and grade 6 at 57 percent, while grades 5 and 7 remain priorities. He says grade 5 science was 41 percent proficient, above the state, while grade 11 science fell to 19 percent, partly because participation was only 85 percent and students who did not test count against the result. He reports SAT results and says matched students gained from the PSAT to the SAT, and the district is adding the PSAT 9. Board members discuss participation rules, whether the data work is sustainable for teachers, the limits of standardized testing, and what proficiency means.",
+      "speaker": "Danny Harvey, curriculum director; GWRSD School Board members",
+      "topic": "Assessment data; results and response",
+      "why_it_matters": "The presentation showed gains in several grades and explained why some high school results look low."
+    },
+    {
+      "number": 9,
+      "title": "Superintendent reports on preschool planning, enrollment and a $486,500 grant",
+      "start_seconds": 7062,
+      "end_seconds": 7473,
+      "start_hms": "01:57:42",
+      "end_hms": "02:04:33",
+      "duration_seconds": 411,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=7062&end=7473",
+      "summary": "Superintendent Laliberte says the preschool steering committee is not recommending starting a pre-K program at Carpenter School next fall because of logistics, funding and space, and is aiming for fall 2028 instead. He says district enrollment is down slightly, about 50 students, spread across grade levels. He says Kingswood has scheduled a schoolwide testing day on April 7 to give the PSAT 9, PSAT 10 and SAT at the same time. He announces that the district was awarded a Nellie Mae grant of $486,500, a community partnership with the Kingswood Youth Center and the Carroll County Coalition for Public Health focused on access and belonging, starting at the middle school.",
+      "speaker": "Superintendent Scott Laliberte; GWRSD School Board members",
+      "topic": "Superintendent's report; preschool, enrollment and grant",
+      "why_it_matters": "The district pushed back its preschool timeline and received a large grant for student belonging programs."
+    },
+    {
+      "number": 10,
+      "title": "Board approves budget transfers and a robotics club crowdfunding request",
+      "start_seconds": 7494,
+      "end_seconds": 7709,
+      "start_hms": "02:04:54",
+      "end_hms": "02:08:29",
+      "duration_seconds": 215,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=7494&end=7709",
+      "summary": "The Board approves three budget transfer requests together, 8-0-1. It then considers a crowdfunding request from the robotics group through DonorsChoose to raise $1,046 for new 3D printers. A member asks whether the fundraiser already happened, and staff say it did and that administrators have been given deadlines for submitting such requests. Members note they do not like approving fundraisers after the fact, and the Board approves the request 9-0.",
+      "speaker": "Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Superintendent's report; budget transfers and crowdfunding",
+      "why_it_matters": "The Board approved budget transfers and a robotics fundraiser that had already taken place."
+    },
+    {
+      "number": 11,
+      "title": "Board approves the interim superintendent's annual goals",
+      "start_seconds": 7740,
+      "end_seconds": 8082,
+      "start_hms": "02:09:00",
+      "end_hms": "02:14:42",
+      "duration_seconds": 342,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=7740&end=8082",
+      "summary": "Superintendent Laliberte presents his goals for the year. The first is to keep current initiatives and the strategic plan moving without a hiccup as interim superintendent. The second is student wellness, which he says the district has prioritized even though voters did not approve standalone wellness positions, with a focus on adults modeling well-being. The third is to support the search for the next superintendent. The Board approves the goals as written.",
+      "speaker": "Superintendent Scott Laliberte; Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Superintendent's report; annual goals",
+      "why_it_matters": "The goals set the interim superintendent's priorities for the transition year."
+    },
+    {
+      "number": 12,
+      "title": "Board votes 8-1 to take part in the youth risk behavior survey",
+      "start_seconds": 8082,
+      "end_seconds": 8643,
+      "start_hms": "02:14:42",
+      "end_hms": "02:24:03",
+      "duration_seconds": 561,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=8082&end=8643",
+      "summary": "Superintendent Laliberte says the state has asked the district to confirm participation in the youth risk behavior survey, given every other year to grades 9 through 12, and asks for the Board's support. Members discuss how the data is used, including for grants and student wellness planning. One member raises concerns that some questions are worded in ways that could be triggering and asks whether there are other ways to gather the data, while others say the results have informed health curriculum changes. The Board approves participation 8-1.",
+      "speaker": "Superintendent Scott Laliberte; Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Superintendent's report; youth risk behavior survey",
+      "why_it_matters": "The vote lets the district take part in the state survey, despite concerns about how some questions are worded."
+    },
+    {
+      "number": 13,
+      "title": "Chair reports on sympathy wishes and the NHSBA delegate assembly",
+      "start_seconds": 8643,
+      "end_seconds": 8827,
+      "start_hms": "02:24:03",
+      "end_hms": "02:27:07",
+      "duration_seconds": 184,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=8643&end=8827",
+      "summary": "The chair says the Board sent sympathy wishes to the family of Patty Austin, a longtime Kingswood Regional Middle School paraeducator who passed away unexpectedly. He reports that at the NHSBA delegate assembly, all of the NHSBA board's recommended actions were approved except one, and that the membership voted for NHSBA to oppose state mandated tax caps. He says a proposal from GWRSD did not pass, and that the bylaw changes were approved.",
+      "speaker": "Board Chair Brodie Deshaies",
+      "topic": "Chairman's report; correspondence and delegate assembly",
+      "why_it_matters": "The report covered a loss in the school community and statewide school board positions on tax caps."
+    },
+    {
+      "number": 14,
+      "title": "Board approves a draft SAU 13 tuition agreement with conditions",
+      "start_seconds": 8827,
+      "end_seconds": 9938,
+      "start_hms": "02:27:07",
+      "end_hms": "02:45:38",
+      "duration_seconds": 1111,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=8827&end=9938",
+      "summary": "The chair says the Madison, Tamworth and Freedom school districts in SAU 13 have been exploring a long-term tuition agreement with GWRSD, and that the draft agreement was vetted by legal counsel. Superintendent Laliberte says the three towns together have roughly 46 to 48 students per grade level, and that staff will look at capacity at the high school. The business administrator raises concerns about the tuition due date, since the state's cost figures are often not approved until after September 15, and about special education invoicing. Members discuss capacity, noting the high school was built for 1,150 students, and the revenue from tuition students. A Freedom school board member says a small number of Freedom students already attend Kingswood and are doing well. The Board votes unanimously to approve and present the SAU 13 tuition agreement, contingent on the changes requested by the business administrator.",
+      "speaker": "Board Chair Brodie Deshaies; Superintendent Scott Laliberte; business administrator; Tracy Watson, Freedom school board; GWRSD School Board members",
+      "topic": "SAU 13 tuition agreement; discussion and vote",
+      "why_it_matters": "The vote moves forward a possible long-term agreement to tuition high school students from three neighboring towns."
+    },
+    {
+      "number": 15,
+      "title": "Health insurance update and policy votes",
+      "start_seconds": 9938,
+      "end_seconds": 10617,
+      "start_hms": "02:45:38",
+      "end_hms": "02:56:57",
+      "duration_seconds": 679,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=9938&end=10617",
+      "summary": "The chair says SchoolCare has told the district to plan for a health insurance increase of 17 to 20 percent, and that he is leaning toward considering leaving the risk pool or self insurance, with a working group to bring a recommendation to the finance committee. Under academic affairs, the Board adopts policies BDFA and BDA as presented, keeping four voting members on the committee. It revises a list of other policies, sending policy DFA back to committee because it does not match how the district handles investments, and withdraws policy EAA.",
+      "speaker": "Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Academic affairs; health insurance and policies",
+      "why_it_matters": "Rising health insurance costs may lead the district to reconsider its insurance pool, and the Board updated several policies."
+    },
+    {
+      "number": 16,
+      "title": "Committee reports on a land encroachment, the audit and negotiations",
+      "start_seconds": 10617,
+      "end_seconds": 10992,
+      "start_hms": "02:56:57",
+      "end_hms": "03:03:12",
+      "duration_seconds": 375,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=10617&end=10992",
+      "summary": "The buildings and maintenance committee reports on a land encroachment discussed at New Durham School, says survey services have been arranged, and says the committee wants legal advice on adverse possession. The community relations committee has not met, and members plan to find a date. The finance committee notes meetings on November 17, 18 and 19. The business office reports that auditors were on site the previous week, with 78 of 106 requested items received and accepted, 11 pending review and 17 still required. Negotiations with the support staff union are ongoing.",
+      "speaker": "Buildings and maintenance committee; business office; GWRSD School Board members",
+      "topic": "Committee reports; buildings, audit and negotiations",
+      "why_it_matters": "The reports gave updates on a property boundary issue, the annual audit and union negotiations."
+    },
+    {
+      "number": 17,
+      "title": "WACM update and upcoming dates",
+      "start_seconds": 10992,
+      "end_seconds": 11086,
+      "start_hms": "03:03:12",
+      "end_hms": "03:04:46",
+      "duration_seconds": 94,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=10992&end=11086",
+      "summary": "Mary reports that Wolfeboro Area Community Media is doing well after its name change, with strong community support, and has started a four-part public health series with the Carroll County Coalition for Public Health. Under advanced planning, upcoming dates include parent teacher conferences, Veterans Day on November 11, finance committee meetings on November 17, 18 and 19, Thanksgiving break November 25 through 27, and the next school board meeting on December 7. Members mention voting the next day.",
+      "speaker": "Mary; GWRSD School Board members",
+      "topic": "Committee reports; WACM and advanced planning",
+      "why_it_matters": "The Board reviewed upcoming school and meeting dates."
+    },
+    {
+      "number": 18,
+      "title": "Closing public input on the warrant, tuition agreement and bullying",
+      "start_seconds": 11086,
+      "end_seconds": 11520,
+      "start_hms": "03:04:46",
+      "end_hms": "03:12:00",
+      "duration_seconds": 434,
+      "embed_url": "https://www.youtube.com/embed/5tf3GUdq50w?start=11086&end=11520",
+      "summary": "Effingham Selectman Christopher Seamans suggests working to change the state requirement to print assessment results on the warrant if possible, asks that a new superintendent be briefed on town agreements such as Effingham's emergency shelter MOU, and urges attention to the feelings of students from towns that have long attended another high school if the tuition agreement goes ahead. Robin Mosher of Ossipee describes her family's experience with bullying and asks whether the bullying policy is being followed and what consequences students face. The chair points to the bullying policy and encourages families to meet with the superintendent or send questions in writing, noting the Board acts as an appeals board. The Board then votes to adjourn.",
+      "speaker": "Christopher Seamans, Effingham selectman; Robin Mosher, Ossipee; Board Chair Brodie Deshaies; GWRSD School Board members",
+      "topic": "Closing; public input and adjournment",
+      "why_it_matters": "Residents raised concerns about assessment reporting, the tuition agreement and how bullying is handled."
+    }
+  ],
+  "page": {
+    "slug": "gwrsd-2026-11-02",
+    "title": "GWRSD School Board highlights, Nov 2, 2026",
+    "description": "Short clips from the Nov 2, 2026 Governor Wentworth Regional School District School Board meeting, grouped by topic, with speakers and timestamps in the full WACM recording.",
+    "h1": "GWRSD School Board highlights, Nov 2",
+    "heading": "GWRSD School Board meeting",
+    "sub": "Monday, November 2, 2026, 7:10 PM, Ossipee Central School. Short clips from the WACM recording, grouped by topic.",
+    "topics": [
+      {
+        "key": "students",
+        "label": "Ossipee Central School and student representative reports",
+        "prefixes": [
+          "Ossipee Central School",
+          "Student representative report"
+        ]
+      },
+      {
+        "key": "opening",
+        "label": "Minutes, manifest and public input",
+        "prefixes": [
+          "Opening",
+          "Public input"
+        ]
+      },
+      {
+        "key": "search",
+        "label": "Superintendent search",
+        "prefixes": [
+          "Superintendent search"
+        ]
+      },
+      {
+        "key": "assessment",
+        "label": "Assessment data presentation",
+        "prefixes": [
+          "Assessment data"
+        ]
+      },
+      {
+        "key": "superintendent",
+        "label": "Superintendent's report, goals and survey",
+        "prefixes": [
+          "Superintendent's report"
+        ]
+      },
+      {
+        "key": "tuition",
+        "label": "SAU 13 tuition agreement",
+        "prefixes": [
+          "SAU 13 tuition agreement"
+        ]
+      },
+      {
+        "key": "committees",
+        "label": "Chair's report, policies, committees and closing",
+        "prefixes": [
+          "Chairman's report",
+          "Academic affairs",
+          "Committee reports",
+          "Closing"
+        ]
+      }
+    ]
+  }
+}
