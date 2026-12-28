@@ -771,7 +771,7 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
-   "major": true,
+   "in_feed": false,
    "watch_url": "https://wacm-nh.org/",
    "board": "budget-committee"
   },
@@ -792,7 +792,7 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Governor Wentworth Regional School District",
-   "major": true,
+   "in_feed": false,
    "board": "gwrsd"
   },
   {
@@ -812,7 +812,7 @@
    "status": "confirmed",
    "verified_on": "2026-12-04",
    "organizer": "Town of Wolfeboro",
-   "major": true,
+   "in_feed": false,
    "board": "town"
   },
   {
