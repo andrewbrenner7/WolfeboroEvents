@@ -776,6 +776,8 @@ def build(cfg, today, stamp):
                 tags.append('<span class="ev-status">Tentative</span>')
             if status == "canceled":
                 tags.append('<span class="ev-status ev-cxl">Canceled</span>')
+            if ev.get("sold_out") is True:
+                tags.append('<span class="ev-status ev-soldout">Sold Out</span>')
             if tier in (1, 2):
                 tags.append('<span class="ev-annualtag">Annual</span>')
             # disclosure
