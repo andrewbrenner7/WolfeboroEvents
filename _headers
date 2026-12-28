@@ -178,3 +178,21 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /around-town/past-meetings/zba-2026-11-09
   X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted Select Board Nov 4 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/select-board-2026-11-04/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/select-board-2026-11-04
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted Select Board Nov 2 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/select-board-2026-11-02/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/select-board-2026-11-02
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+# Unlisted GWRSD Nov 2 highlights page: keep it out of search engines (no robots.txt Disallow, so crawlers can see this).
+/around-town/past-meetings/gwrsd-2026-11-02/
+  X-Robots-Tag: noindex, nofollow, noarchive
+/around-town/past-meetings/gwrsd-2026-11-02
+  X-Robots-Tag: noindex, nofollow, noarchive
