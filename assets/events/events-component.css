@@ -52,6 +52,7 @@ html{scroll-behavior:auto;scroll-padding-top:calc(var(--ev-top) + var(--ev-bar) 
 .ev-cat,.ev-status,.ev-annualtag{font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:10px;color:var(--cat);background:var(--catbg)}
 .ev-status{color:#7A4B00;background:#FFF1D6;border:1px solid #7A4B00}
 .ev-annualtag{color:var(--ev-ink);background:#fff;border:1px solid var(--ev-line)}
+.ev-soldout{color:#fff;background:#8E1B1B;border-color:#8E1B1B;font-weight:700;white-space:nowrap;letter-spacing:.01em}
 .ev-add{margin-top:6px;font-size:.95rem}
 .ev-sec summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--ev-link);font-weight:600}
 .ev-cal{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}

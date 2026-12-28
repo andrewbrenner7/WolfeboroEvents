@@ -3,6 +3,7 @@
 Classes live on the Around Town page (/around-town/), with All classes, Adults and Kids and teens
 chips. They are off the Events page (no Classes chip there) and out of calendar.ics.
 Run after the build: python3 scripts/events_component.py && python3 scripts/site_nav.py && python3 scripts/build_calendar_feed.py && python3 scripts/test_classes.py"""
+import datetime as dt
 import json
 import os
 import pathlib
@@ -66,6 +67,29 @@ for mid, n in re.findall(r'data-m="(m-\d{4}-\d{2})">[^<]*<span class="ev-n">(\d+
 
 # Kept out of the subscribed calendar feed
 assert "makers-mill" not in feed and "Makers Mill" not in feed, "a Makers Mill class is in calendar.ics"
+
+# Sold Out: a reusable "sold_out": true flag shows a visible "Sold Out" label on the class card
+# (Around Town classes, and the Around Town hub "This week" list) while the class stays listed.
+sold = {e["id"] for e in data["events"] if e.get("sold_out") is True}
+assert all(isinstance(e.get("sold_out", False), bool) for e in data["events"]), "sold_out must be true or false"
+hub = (ROOT / "around-town" / "index.html").read_text(encoding="utf-8")
+week = re.search(r'<section class="ev-sec at-sec[^"]*" id="this-week".*?</section>', hub, re.S)
+week = week.group(0) if week else ""
+week_end = (dt.date.fromisoformat(today) + dt.timedelta(days=6)).isoformat()
+for e in classes:
+    if e["end"] < today:
+        continue
+    li = [l for l in cards if 'data-id="%s"' % e["id"] in l][0]
+    if e["id"] in sold:
+        assert e.get("status", "confirmed") == "confirmed", "sold out class must stay confirmed: %s" % e["id"]
+        assert '<span class="ev-status ev-soldout">Sold Out</span>' in li, "Sold Out label missing: %s" % e["id"]
+    else:
+        assert "Sold Out" not in li, "Sold Out label on a class that is not sold out: %s" % e["id"]
+    if e["start"] <= week_end and e["end"] >= today:
+        rows = [w for w in re.findall(r"<li data-end=[^>]*>.*?</li>", week, re.S) if e["url"] in w]
+        for w in rows:
+            assert ("Sold Out" in w) == (e["id"] in sold), "This week Sold Out label mismatch: %s" % e["id"]
+assert ".ev-soldout{" in css, "Sold Out label style missing"
 
 text = json.dumps(classes, ensure_ascii=False)
 assert "\u2014" not in text and "\u2013" not in text, "dash in classes copy"
