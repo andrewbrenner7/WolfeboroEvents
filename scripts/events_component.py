@@ -28,6 +28,7 @@ Never renders note, watch_list, source_url text or comments.
 Config: scripts/events_component_config.json. Rebuild after each monthly data update and weekly so past events drop off.
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -644,6 +645,16 @@ def latest_checked_date(data):
     return max(dates)
 
 
+def search_attr(ev, title, g, place):
+    """Public fields only: title, description, place and category."""
+    fields = [title, plain(ev.get("summary")), place, GROUP_LABEL[g], ev.get("category")]
+    return ' data-search="%s"' % E(" ".join(str(x) for x in fields if x), quote=True)
+
+
+SEARCH_HTML = '<div class="ev-search" id="ev-search" role="search" aria-label="Search upcoming events" hidden><label for="ev-search-input">Search events</label><div class="ev-search-field"><input id="ev-search-input" type="search" name="q" enterkeyhint="search" autocomplete="off" placeholder="Event, place or category" /><button type="button" class="ev-search-x" id="ev-search-x" data-search-clear aria-label="Clear search" hidden><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ev-search-month" id="ev-search-month" hidden><span id="ev-search-month-text"></span><button type="button" class="ev-linkbtn" id="ev-search-all">Show all months</button></div></div>'
+SEARCH_EMPTY_HTML = '<div class="ev-search-empty" id="ev-search-empty" hidden><p>No events match your search. Try another search or change the filters.</p><button type="button" class="ev-chip" data-search-clear>Clear</button></div>'
+
+
 def build(cfg, today, stamp):
     data, site = load(cfg)
     tz = tzinfo(site["timezone"])
@@ -815,9 +826,10 @@ def build(cfg, today, stamp):
                               % (E(ev["youtube_live_url"]), E(title)))
             if wlinks:
                 watch = '<p class="ev-watch">%s</p>' % "".join(wlinks)
-            row = ('<li class="%s" data-cat="%s" data-end="%s"%s>%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
+            row = ('<li class="%s" data-cat="%s" data-end="%s"%s%s>%s<div class="ev-body"><h4><a href="%s">%s</a></h4>'
                    '<p class="ev-meta">%s</p><p class="ev-sum">%s</p><div class="ev-tags">%s</div>%s%s</div></li>'
-                   % (cls, g, (mo[-1][0] if mo else show_e).isoformat(), " data-routine" if routine else "", dblock,
+                   % (cls, g, (mo[-1][0] if mo else show_e).isoformat(), " data-routine" if routine else "",
+                      search_attr(ev, title, g, place), dblock,
                       E(ev["url"]), E(title), meta, md(ev["summary"]), "".join(tags), watch, disc))
             rows.setdefault(ym, []).append(((show_s, tier, title), row, routine))
             if g == "civic" and status != "canceled" and ym == month_key(today):
@@ -829,7 +841,8 @@ def build(cfg, today, stamp):
                 rec = ev.get("recurrence") or ""
                 rec = re.split(r"\s*[;(]|:\s", rec)[0].strip().rstrip(",") if rec else ""
                 bits = '<a href="%s">%s</a>%s (through %s)' % (E(ev["url"]), E(short_title(ev["title"])), (", " + E(rec)) if rec else "", mon_d(e))
-                still.setdefault(ym, []).append((s, bits, g))
+                still.setdefault(ym, []).append((s, bits, g, search_attr(ev, title, g, ", ".join(
+                    x for x in [ev.get("venue"), ev.get("town")] if x))))
                 ym = next_month(ym)
         # JSON-LD
         entries = [(o[0], o[0], o[1], o[2]) for o in occ][:12] if ev.get("occurrences") else [(s, e, ptime(ev.get("start_time"), ev["id"], "x"), ptime(ev.get("end_time"), ev["id"], "x"))]
@@ -878,7 +891,7 @@ def build(cfg, today, stamp):
         st_items = sorted(still.get((y, m), []))
         if st_items:
             sec.append('<p class="ev-still"><strong>Still running:</strong> %s</p>'
-                       % " · ".join('<span data-cat="%s">%s</span>' % (g, b) for _, b, g in st_items))
+                       % " · ".join('<span data-cat="%s"%s>%s</span>' % (g, sa, b) for _, b, g, sa in st_items))
         empty_msg = ('<p class="ev-empty">Nothing on our list for %s yet. We add events on the first Monday of each month. '
                      'In the meantime, see <a href="#plan-ahead">Plan ahead</a> for the big annual events.</p>'
                      % MONTHS[m - 1])
@@ -909,7 +922,8 @@ def build(cfg, today, stamp):
                       '<a href="%s">Town of Wolfeboro calendar</a>.</p></noscript>'
                       % (E(lbl), E(cfg.get("civic_calendar_url", "https://www.wolfeboronh.us/Calendar.aspx"))))
     if visible:
-        body = ('<nav class="ev-bar" aria-label="Jump to month"><ul class="ev-row">%s</ul></nav>'
+        secs.insert(0, SEARCH_EMPTY_HTML)
+        body = SEARCH_HTML + ('<nav class="ev-bar" aria-label="Jump to month"><ul class="ev-row">%s</ul></nav>'
                 '<div class="ev-filters ev-row" role="group" aria-label="Show events by type" hidden>%s</div>'
                 '%s<p class="ev-sr" aria-live="polite" id="ev-count"></p>%s'
                 % ("".join(chips), "".join(filt), civic_line, "".join(secs)))
@@ -935,6 +949,12 @@ def build(cfg, today, stamp):
         raise DataError("template %s still has an unfilled {{placeholder}}" % cfg["template"])
     if "\u2014" in out:
         raise DataError("an em dash slipped into the page; please reword the data")
+    for ext in ("css", "js"):
+        asset = ROOT / "assets" / "events" / ("events-component." + ext)
+        if asset.is_file():
+            version = hashlib.sha256(asset.read_bytes()).hexdigest()[:10]
+            ref = "/assets/events/events-component." + ext + '"'
+            out = out.replace(ref, "/assets/events/events-component." + ext + "?v=" + version + '"')
     dest = ROOT / cfg["out"]
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
