@@ -13,11 +13,25 @@ function nowNY(){
 function mins(t){var a=t.split(':');return +a[0]*60+ +a[1]}
 function fmt(t){var a=t.split(':'),h=+a[0],m=a[1],s=h>=12?'p.m.':'a.m.';h=h%12||12;return h+(m==='00'?'':':'+m)+' '+s}
 function rng(r){return fmt(r[0])+' to '+fmt(r[1])}
+function isDate(s){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if(!m) return false;
+  var y=+m[1],mo=+m[2],day=+m[3],dt=new Date(Date.UTC(y,mo-1,day));
+  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===mo-1&&dt.getUTCDate()===day;
+}
 function state(c,n){
   var st=c.dataset.status,h=JSON.parse(c.dataset.hours),re=c.dataset.reopens||'';
   if(st==='closed_for_season') return {k:'closed',t:'Closed for the season'+(re?' (back '+re+')':'')};
   if(st==='preorder_only') return {k:'unknown',t:'Pre-order only right now'};
-  if(st==='temporarily_closed'&&/^\d{4}-/.test(re)&&n.date<re) return {k:'closed',t:'Closed for a break until '+c.dataset.reopensText};
+  if(st==='temporarily_closed'){
+    if(isDate(re)){
+      if(n.date<re) return {k:'closed',t:'Closed for a break until '+c.dataset.reopensText};
+    }else{
+      var back=re.trim();
+      if(back) back=back.replace(/^(Early|Mid|Late)\b/i,function(w){return w.toLowerCase();});
+      return {k:'closed',t:'Temporarily closed'+(back?' (back '+back+')':'')};
+    }
+  }
   var td=h[DAYS[n.day]];
   if(td===null||td===undefined) return {k:'unknown',t:'Hours not confirmed, call ahead'};
   if(!td.length) return {k:'closed',t:'Closed today'};
