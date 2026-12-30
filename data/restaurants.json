@@ -1,4 +1,2807 @@
-[... earlier output omitted: 2804 lines, 75457 characters dropped from the start ...]
+{
+ "description": "Wolfeboro NH restaurant directory for wolfeboroevents.com. Weekly hours recheck: edit this file only, update hours_checked, hours_confidence and last_checked.",
+ "last_checked": "2026-12-30",
+ "next_review": "2027-01-06",
+ "timezone": "America/New_York",
+ "hours_format": "hours.<day> is a list of [open, close] 24-hour pairs in local time. [] means closed that day. null means not confirmed (show 'Hours not confirmed, call ahead').",
+ "status_values": [
+  "open",
+  "closed_for_season",
+  "temporarily_closed",
+  "preorder_only"
+ ],
+ "categories": [
+  {
+   "id": "pizza",
+   "label": "Pizza"
+  },
+  {
+   "id": "burgers",
+   "label": "Burgers"
+  },
+  {
+   "id": "american-pub",
+   "label": "American & Pub"
+  },
+  {
+   "id": "seafood",
+   "label": "Seafood"
+  },
+  {
+   "id": "breakfast",
+   "label": "Breakfast & Brunch"
+  },
+  {
+   "id": "cafe",
+   "label": "Cafe & Coffee"
+  },
+  {
+   "id": "bakery",
+   "label": "Bakery"
+  },
+  {
+   "id": "sweets",
+   "label": "Ice Cream & Sweets"
+  },
+  {
+   "id": "asian",
+   "label": "Asian"
+  },
+  {
+   "id": "mexican-latin",
+   "label": "Mexican & Latin"
+  },
+  {
+   "id": "deli",
+   "label": "Deli & Takeout"
+  },
+  {
+   "id": "fine-dining",
+   "label": "Fine Dining"
+  },
+  {
+   "id": "groceries",
+   "label": "Groceries"
+  }
+ ],
+ "restaurants": [
+  {
+   "id": "wolfes-tavern",
+   "name": "Wolfe's Tavern at the Wolfeboro Inn",
+   "categories": [
+    "american-pub",
+    "breakfast",
+    "burgers"
+   ],
+   "phone": "603-569-3016",
+   "website": "https://www.wolfeboroinn.com/wolfes-tavern",
+   "tags": [
+    "historic",
+    "bar",
+    "reservations"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "07:30",
+      "10:00"
+     ]
+    ],
+    "tue": [],
+    "wed": [
+     [
+      "10:30",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:30",
+      "10:00"
+     ],
+     [
+      "10:30",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:30",
+      "10:00"
+     ],
+     [
+      "10:30",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:30",
+      "10:00"
+     ],
+     [
+      "10:30",
+      "22:00"
+     ]
+    ],
+    "sun": [
+     [
+      "07:30",
+      "10:00"
+     ],
+     [
+      "10:30",
+      "19:00"
+     ]
+    ]
+   },
+   "hours_text": "Breakfast 7:30 to 10 a.m. Thu to Mon. Lunch and dinner Wed to Sun from 10:30 a.m. Closed Tuesday.",
+   "hours_note": "Kitchen closes an hour before the bar (Wed and Thu kitchen until 8, bar until 9; Fri and Sat kitchen until 9, bar until 10). Sunday closes at 7.",
+   "hours_confidence": "high",
+   "confidence_note": "Official page and Google agree. The Chamber listing still has an April 2025 note about a renovation; ignore it.",
+   "check_urls": [
+    "https://www.wolfeboroinn.com/wolfes-tavern"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfe%27s+Tavern+at+the+Wolfeboro+Inn+90+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "17084228232769069629",
+   "lat": 43.5849469,
+   "lng": -71.216575,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "90 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.wolfeboroinn.com/wolfes-tavern"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Wolfe's+Tavern/@43.5849469,-71.2191499,17z/data=!4m6!3m5!1s0x4cb3258b6516377f:0xed175f0fc3e6623d!8m2!3d43.5849469!4d-71.216575!16s%2Fg%2F1tdpfsvw",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d544381-Reviews-Wolfe_s_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/wolfes-tavern-wolfeboro"
+   }
+  },
+  {
+   "id": "samuel-averys-tavern",
+   "name": "Samuel Avery's Tavern",
+   "categories": [
+    "fine-dining"
+   ],
+   "phone": "603-619-8272",
+   "website": "https://www.pickeringhousewolfeboro.com/samuel-averys-tavern",
+   "menu_url": "https://www.pickeringhousewolfeboro.com/_files/ugd/727e9a_6768004bdcab458a9b5e45f9f49fa7b5.pdf",
+   "tags": [
+    "reservations"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "17:00",
+      "20:30"
+     ]
+    ],
+    "thu": [
+     [
+      "17:00",
+      "20:30"
+     ]
+    ],
+    "fri": [
+     [
+      "17:00",
+      "20:30"
+     ]
+    ],
+    "sat": [
+     [
+      "17:00",
+      "20:30"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Winter hours: dinner Wed to Sat, 5 to 8:30 p.m. Closed Sun to Tue. Sunday dinner returns in spring 2027.",
+   "hours_confidence": "high",
+   "confidence_note": "2026-12-16: official page says winter hours are Wed to Sat, dinner 5:00 to 8:30 p.m., and Sunday dinner returns in spring 2027. Opened spring 2026 in the space that was Pavilion. Some directories still list Pavilion with the old phone number.",
+   "check_urls": [
+    "https://www.pickeringhousewolfeboro.com/samuel-averys-tavern"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": "Winter hours (Wed to Sat). Sunday dinner returns in spring 2027.",
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Samuel+Avery%27s+Tavern+126+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "16232156198641164820",
+   "lat": 43.5846422,
+   "lng": -71.2085685,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "126 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.pickeringhousewolfeboro.com/samuel-averys-tavern"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Samuel+Avery's+Tavern/@43.5846422,-71.2111434,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325b2cf7253c3:0xe144340f9ea96214!8m2!3d43.5846422!4d-71.2085685!16s%2Fg%2F11z3yhhmkt",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d34388169-Reviews-Samuel_Avery_s_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/samuel-avery-s-tavern-wolfeboro"
+   }
+  },
+  {
+   "id": "the-barn-at-pickering-house",
+   "name": "The Barn at Pickering House",
+   "categories": [
+    "breakfast"
+   ],
+   "phone": "603-569-6948",
+   "website": "https://www.pickeringhousewolfeboro.com/dining",
+   "menu_url": "https://www.pickeringhousewolfeboro.com/_files/ugd/727e9a_dc16d4fe056243d79607d92a5bc3f5e5.pdf",
+   "reservation_url": "https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro",
+   "tags": [
+    "reservations",
+    "brunch"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "tue": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "wed": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "thu": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "fri": [
+     [
+      "07:30",
+      "10:30"
+     ]
+    ],
+    "sat": [
+     [
+      "07:30",
+      "13:00"
+     ]
+    ],
+    "sun": [
+     [
+      "07:30",
+      "13:00"
+     ]
+    ]
+   },
+   "hours_text": "Breakfast Mon to Fri, 7:30 to 10:30 a.m. Weekend brunch Sat and Sun, 7:30 a.m. to 1 p.m. Those hours are from the official dining page. The homepage and Resy currently list different hours, so call or book ahead.",
+   "hours_note": "Open to the public for breakfast in the Barn, not just for inn guests. Reservations are strongly recommended: book on Resy or call. Dinner is next door at Samuel Avery's Tavern.",
+   "hours_confidence": "low",
+   "confidence_note": "Three official-or-booking sources disagree as of 2026-12-06. Dining page (https://www.pickeringhousewolfeboro.com/dining): open to the public Mon-Fri 7:30-10:30 a.m., Sat-Sun 7:30 a.m.-1 p.m., reservations strongly recommended. Homepage (https://www.pickeringhousewolfeboro.com/): Breakfast in The Barn 7:30-10:30 a.m. Mon-Sat and 9 a.m.-1 p.m. Sunday, reservations required. Resy venue Pickering House Wolfeboro (https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro): open to the public daily 8-10 a.m., reservations strongly encouraged, walk-ins welcome. Used the dining page (the page Andrew sent, and it matches an October 2026 note that weekend brunch now runs Sat and Sun 7:30 a.m.-1 p.m.). Confidence is low until the hours are confirmed. No winter closure stated; treated as open year-round for now.",
+   "check_urls": [
+    "https://www.pickeringhousewolfeboro.com/dining",
+    "https://www.pickeringhousewolfeboro.com/",
+    "https://resy.com/cities/wolfeboro-nh/venues/pickering-house-wolfeboro"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "sources_disagree": true,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Barn+at+Pickering+House+116+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "384112297676271010",
+   "lat": 43.5847224,
+   "lng": -71.2089718,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "116 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.pickeringhousewolfeboro.com/dining"
+   },
+   "reviews": {}
+  },
+  {
+   "id": "o-bistro",
+   "name": "O Bistro at the Inn on Main",
+   "categories": [
+    "fine-dining",
+    "burgers"
+   ],
+   "phone": "603-515-1003",
+   "website": "https://obistronh.com/",
+   "menu_url": "https://obistronh.com/food-menu",
+   "tags": [
+    "reservations"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Dinner Wed to Sat, 4 to 9 p.m. Closed Sun to Tue.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site shows Wed to Sat. The Chamber listing says Tue to Sat; the official site wins.",
+   "check_urls": [
+    "https://obistronh.com/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": "Holiday hours from their site: New Year's Eve (Thu Dec 31) 4 to 10:30 p.m.; New Year's Day (Fri Jan 1) 4 to 9 p.m.",
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=O+Bistro+at+the+Inn+on+Main+200+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "8940784657082831711",
+   "lat": 43.5890511,
+   "lng": -71.2246387,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "200 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://obistronh.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/O+Bistro+at+The+Inn+On+Main/@43.5890511,-71.2272136,17z/data=!4m6!3m5!1s0x4cb3258ec2540893:0x7c140c467aaf535f!8m2!3d43.5890511!4d-71.2246387!16s%2Fg%2F11c0r2rxzn",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3323835-Reviews-O_Bistro-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/o-bistro-wolfeboro"
+   }
+  },
+  {
+   "id": "trenta",
+   "name": "Trenta",
+   "categories": [
+    "fine-dining"
+   ],
+   "phone": "603-515-1068",
+   "website": "https://www.trentanh.com/",
+   "menu_url": "https://www.trentanh.com/menu/",
+   "tags": [
+    "reservations",
+    "farm-to-table"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "16:00",
+      "21:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Dinner Tue to Sat, 4 to 9 p.m. Closed Sun and Mon.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site lists Tue to Sat 4 to 9 p.m., Sun and Mon closed (checked 2026-12-02); matches the earlier Google-based hours.",
+   "check_urls": [
+    "https://www.trentanh.com/",
+    "https://www.trentanh.com/contact/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Trenta+30+Middleton+Rd+Wolfeboro+NH",
+   "maps_cid": "2517574270304674561",
+   "lat": 43.5605547,
+   "lng": -71.1737302,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "Loads; the host sometimes returns a 502 or robot check to automated tools.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "30 Middleton Rd",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.trentanh.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Trenta/@43.5605547,-71.1763051,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3295026c0aa21:0x22f03875cd2c6301!8m2!3d43.5605547!4d-71.1737302!16s%2Fg%2F11k57k902s",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d25329511-Reviews-Trenta-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/trenta-wolfeboro"
+   }
+  },
+  {
+   "id": "nolans",
+   "name": "Nolan's Brick Oven Bistro & Pub",
+   "categories": [
+    "pizza",
+    "american-pub",
+    "burgers"
+   ],
+   "phone": "603-515-1028",
+   "website": "https://www.nolansbistro.com/",
+   "menu_url": "https://www.nolansbistro.com/menus/",
+   "tags": [
+    "wood-fired",
+    "takeout",
+    "kid-friendly"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ]
+   },
+   "hours_text": "Open daily, 11:30 a.m. to 9 p.m., year round.",
+   "hours_confidence": "high",
+   "check_urls": [
+    "https://www.nolansbistro.com/location/nolans-bistro/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "confidence_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Nolan%27s+Brick+Oven+Bistro+%26+Pub+39+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "14301350758242888628",
+   "lat": 43.5846431,
+   "lng": -71.2148422,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "39 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.nolansbistro.com/location/nolans-bistro/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Nolans+Brick+Oven+Bistro/@43.5846431,-71.2174171,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f4c660280f:0xc6789abe2954abb4!8m2!3d43.5846431!4d-71.2148422!16s%2Fg%2F11b7grzstc",
+    "yelp": "https://www.yelp.com/biz/nolans-brick-oven-bistro-wolfeboro",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5551830-Reviews-Nolan_s_Brick_Oven_Bistro-Wolfeboro_New_Hampshire.html"
+   }
+  },
+  {
+   "id": "garwoods",
+   "name": "Garwoods Restaurant & Pub",
+   "categories": [
+    "american-pub",
+    "seafood"
+   ],
+   "phone": "603-569-7788",
+   "website": null,
+   "tags": [
+    "waterfront",
+    "takeout"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "20:00"
+     ]
+    ]
+   },
+   "hours_text": "Open daily, 11 a.m. to 8 p.m.",
+   "hours_confidence": "medium",
+   "confidence_note": "Hours come from Google-based listings only. The old website domain is parked, so confirm hours by phone or Facebook.",
+   "facebook": "https://www.facebook.com/103125269776578",
+   "check_urls": [
+    "https://www.facebook.com/103125269776578"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "none",
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Garwoods+Restaurant+%26+Pub+6+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "2037829079038643899",
+   "lat": 43.5842735,
+   "lng": -71.213799,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "none",
+    "note": "garwoodsrestaurant.com is a parked GoDaddy page, so the website link was removed. A Facebook page from search results could not be confirmed without a login.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "6 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "Google / Restaurantji (updated Nov 14, 2026)",
+    "url": "https://www.restaurantji.com/nh/wolfeboro/garwoods-restaurant-/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Garwoods+Restaurant/@43.5842735,-71.213799,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb328aa2c60473f:0x1c47d2c0210f4ebb!8m2!3d43.5842735!4d-71.213799!16s%2Fg%2F1w4f7q2p",
+    "yelp": "https://www.yelp.com/biz/garwoods-restaurant-and-pub-wolfeboro",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d667593-Reviews-Garwoods_Restaurant-Wolfeboro_New_Hampshire.html"
+   }
+  },
+  {
+   "id": "wolfetrap",
+   "name": "Wolfetrap Grill & Rawbar",
+   "categories": [
+    "seafood",
+    "burgers"
+   ],
+   "phone": "603-569-1047",
+   "website": "https://wolfetrap.com/",
+   "menu_url": "https://wolfetrap.com/restaurant/menu/",
+   "tags": [
+    "waterfront",
+    "raw bar"
+   ],
+   "status": "closed_for_season",
+   "seasonal": true,
+   "season_note": "The grill is closed for the season. Usually reopens in spring.",
+   "reopens": "Spring 2027",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "hours_text": "Grill closed for the season. The Wolfetrap Fish Market (in front of the grill) is open Tue to Sat, 11 a.m. to 6 p.m.",
+   "hours_note": "Fish Market only: Tue to Sat 11 a.m. to 6 p.m. Not a restaurant, so not counted for Open now.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site says closed for the season. Google still shows Tue to Sat 11 to 8, which is out of date.",
+   "check_urls": [
+    "https://wolfetrap.com/hours-and-location"
+   ],
+   "chain": false,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfetrap+Grill+%26+Rawbar+19+Bay+St+Wolfeboro+NH",
+   "maps_cid": "18002490826247137908",
+   "lat": 43.588619,
+   "lng": -71.2135928,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "19 Bay St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://wolfetrap.com/hours-and-location"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Wolfetrap+Grill+%26+Rawbar/@43.588619,-71.2161677,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f2e0cc2f57:0xf9d5b20672b06a74!8m2!3d43.588619!4d-71.2135928!16s%2Fg%2F1tgg9kql",
+    "yelp": "https://www.yelp.com/biz/wolfetrap-grill-and-rawbar-wolfeboro",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119738-Reviews-Wolfetrap_Grill_Rawbar-Wolfeboro_New_Hampshire.html"
+   }
+  },
+  {
+   "id": "marker-21",
+   "name": "Marker 21",
+   "categories": [
+    "american-pub",
+    "burgers"
+   ],
+   "phone": "603-569-8668",
+   "website": "https://www.marker21nh.com/",
+   "menu_url": "https://www.marker21nh.com/menu",
+   "tags": [
+    "waterfront",
+    "bar",
+    "live music"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ]
+   },
+   "hours_text": "Kitchen 11:30 a.m. to 8 p.m. Tue to Sun. Closed Monday.",
+   "hours_note": "Bar stays open until 9 p.m. Tue to Sun. Hours change for holidays and private events.",
+   "hours_confidence": "high",
+   "check_urls": [
+    "https://www.marker21nh.com/info"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "sources_disagree": false,
+   "confidence_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Marker+21+33+Dockside+St+%282nd+and+3rd+floors%29+Wolfeboro+NH",
+   "maps_cid": "18045443116769101400",
+   "lat": 43.5843326,
+   "lng": -71.2123767,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "33 Dockside St (2nd and 3rd floors)",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.marker21nh.com/info"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Marker+21/@43.5843326,-71.2149516,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32545af3c686b:0xfa6e4ae7e58a4658!8m2!3d43.5843326!4d-71.2123767!16s%2Fg%2F11p09mcmf7",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24134663-Reviews-Marker_21-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/marker-21-wolfeboro"
+   }
+  },
+  {
+   "id": "wicked-loon",
+   "name": "The Wicked Loon",
+   "categories": [
+    "seafood",
+    "american-pub",
+    "burgers"
+   ],
+   "phone": "603-515-1005",
+   "website": "https://thewickedloon.com/",
+   "menu_url": "https://thewickedloon.com/dinner-menu",
+   "tags": [
+    "waterfront",
+    "bar",
+    "reservations"
+   ],
+   "hours": {
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null
+   },
+   "hours_text": "Hours not confirmed, call ahead (603-515-1005).",
+   "hours_confidence": "low",
+   "confidence_note": "2026-12-16: own site widgets still disagree (home page 11 a.m. to 8 p.m. today, /visit-us 11 to 9). The restaurant is open this winter: it is hosting a ticketed Paint Your Spouse night on Thu Dec 17, 2026 (Eventbrite, LocalTopia Hospitality Group). localtopia.co (same group and phone) says \"closed for the season\" but advertises sushi and poke, so it may be a separate seasonal concept. Google/Apple list 11 to 8 (9 Fri/Sat). Weekly hours still need a call (Andrew to decide). 2026-12-30: their site's structured data says daily 11 a.m. to 9 p.m., but the hours widget showed 11 to 9 on the Visit Us page and 11 to 8 on the home page for the same day. Still not confirmed.",
+   "check_urls": [
+    "https://thewickedloon.com/visit-us"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": "Previous hours (Google-based): daily 11 a.m. to 8 p.m., 9 p.m. Fri and Sat. Removed until confirmed.",
+   "sources_disagree": true,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Wicked+Loon+27+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "2610442375336325580",
+   "lat": 43.5842142,
+   "lng": -71.2124036,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "27 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site (today only) + Google",
+    "url": "https://thewickedloon.com/visit-us"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/The+Wicked+Loon/@43.5842142,-71.2149785,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325fd508f2d8d:0x243a2782788c71cc!8m2!3d43.5842142!4d-71.2124036!16s%2Fg%2F11rzfxf6r3",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26264859-Reviews-The_Wicked_Loon-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/the-wicked-loon-wolfeboro-2"
+   }
+  },
+  {
+   "id": "downtown-grill",
+   "name": "Downtown Grill",
+   "categories": [
+    "american-pub",
+    "breakfast",
+    "burgers"
+   ],
+   "phone": "603-569-4504",
+   "website": "https://dtgnh.com/",
+   "menu_url": "https://dtgnh.com/lunch-%26-dinner-menu",
+   "tags": [
+    "bar",
+    "live music",
+    "breakfast"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "tue": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "wed": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "sun": [
+     [
+      "08:00",
+      "20:00"
+     ]
+    ]
+   },
+   "hours_text": "Open daily. 8 a.m. to 8 p.m., until 9 p.m. Fri and Sat.",
+   "hours_confidence": "low",
+   "confidence_note": "2026-12-16 (Wed): own home page widget shows 8 a.m. to 8 p.m. today; /visit-us widget shows 11 a.m. to 9 p.m. today; Restaurantji (Google, updated Nov 14, 2026) shows 8 to 8 (9 Fri/Sat). Same conflict as Dec 2. Needs a call if Andrew wants it confirmed. 2026-12-30: their site's hours widget showed 11 a.m. to 9 p.m. for Wednesday (listing has 8 a.m. to 8 p.m.); the site also posts a breakfast menu. Opening time still unconfirmed.",
+   "check_urls": [
+    "https://dtgnh.com/visit-us"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": true,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Downtown+Grill+33+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "14997478136973679328",
+   "lat": 43.5844123,
+   "lng": -71.2122027,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "33 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site (today only) + Google",
+    "url": "https://dtgnh.com/visit-us"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Downtown+Grill/@43.5844123,-71.2147776,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f69ced427b:0xd021bee7d100dae0!8m2!3d43.5844123!4d-71.2122027!16s%2Fg%2F1tnsrjhd",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d30547554-Reviews-Downtown_Grill-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/downtown-grill-wolfeboro"
+   }
+  },
+  {
+   "id": "back-bay-boathouse",
+   "name": "Back Bay Boathouse",
+   "categories": [
+    "american-pub",
+    "burgers"
+   ],
+   "phone": "603-515-1002",
+   "website": "https://backbayboathouse.com/",
+   "menu_url": "https://backbayboathouse.com/menu",
+   "tags": [
+    "waterfront",
+    "kid-friendly",
+    "takeout"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "21:00"
+     ]
+    ]
+   },
+   "hours_text": "Open daily, 11 a.m. to 9 p.m.",
+   "hours_confidence": "high",
+   "confidence_note": "Site says open 7 days a week and shows 11 to 9 today; Google agrees. An older Google/Explore Wolfeboro listing called Bayside Grill & Tavern is the same address and phone (old name, stale hours).",
+   "check_urls": [
+    "https://backbayboathouse.com/contact-us"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Back+Bay+Boathouse+51+Mill+St+Wolfeboro+NH",
+   "maps_cid": "15777240216241237180",
+   "lat": 43.5865097,
+   "lng": -71.2141876,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "51 Mill St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://backbayboathouse.com/contact-us"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Back+Bay+Boathouse/@43.5865097,-71.2167625,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32511fda4842f:0xdaf40462a110ecbc!8m2!3d43.5865097!4d-71.2141876!16s%2Fg%2F11q433n387",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1854115-Reviews-Back_Bay_Boathouse-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/back-bay-boathouse-wolfeboro"
+   }
+  },
+  {
+   "id": "el-centenario",
+   "name": "El Centenario",
+   "categories": [
+    "mexican-latin"
+   ],
+   "phone": "603-569-3445",
+   "website": "https://www.elcentenarionh.com/",
+   "menu_url": "https://www.elcentenarionh.com/_files/ugd/266bb9_bad61bec2d75432b8db3e56e14507bca.pdf",
+   "tags": [
+    "takeout",
+    "patio"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:00",
+      "22:00"
+     ]
+    ]
+   },
+   "hours_text": "Open daily, 11 a.m. to 10 p.m.",
+   "hours_confidence": "high",
+   "check_urls": [
+    "https://www.elcentenarionh.com/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "confidence_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=El+Centenario+14+Union+St+Wolfeboro+NH",
+   "maps_cid": "12630056975673075300",
+   "lat": 43.5849226,
+   "lng": -71.2107643,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "14 Union St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.elcentenarionh.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/El+Centenario/@43.5849226,-71.2133392,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f6c03b7cfb:0xaf46f9e707f02664!8m2!3d43.5849226!4d-71.2107643!16s%2Fg%2F1vm_xgw_",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119737-Reviews-El_Centenario-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/el-centenario-wolfeboro"
+   }
+  },
+  {
+   "id": "la-boca",
+   "name": "La Boca Restaurant & Market",
+   "categories": [
+    "mexican-latin",
+    "deli"
+   ],
+   "phone": "603-569-5595",
+   "website": "https://labocallc.com/",
+   "menu_url": "https://labocallc.com/",
+   "tags": [
+    "takeout",
+    "local ingredients"
+   ],
+   "status": "preorder_only",
+   "season_note": "Off-season weekly pre-order model, not walk-in dining.",
+   "hours": {
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null
+   },
+   "hours_text": "No regular walk-in hours. Weekly pre-order meal share: order by Wednesday noon, pick up Saturday. Call or email for this week's order window.",
+   "hours_note": "Order by phone 603-569-5595 or email info@labocallc.com.",
+   "hours_confidence": "medium",
+   "confidence_note": "Order-window dates are posted weekly (newsletter, social); the site page did not show this week's window on 2026-12-02, so no dates are listed. Model confirmed by listing updates through Nov 1.",
+   "check_urls": [
+    "https://labocallc.com/"
+   ],
+   "seasonal": false,
+   "reopens": null,
+   "chain": false,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=La+Boca+Restaurant+%26+Market+50+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "10060156146275176513",
+   "lat": 43.5842948,
+   "lng": -71.2154857,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "50 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://labocallc.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/La+Boca+Restaurant+%26+Market+Wolfeboro/@43.5842948,-71.2180606,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f35a2b7e11:0x8b9cdab6cbb1d041!8m2!3d43.5842948!4d-71.2154857!16s%2Fg%2F11b7gs8fj3",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12708142-Reviews-La_Boca_Restaurant_Market-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/la-boca-restaurant-and-market-wolfeboro"
+   }
+  },
+  {
+   "id": "burnt-timber",
+   "name": "Burnt Timber Brewing & Tavern",
+   "categories": [
+    "american-pub",
+    "burgers"
+   ],
+   "phone": "603-515-1079",
+   "website": "https://www.burnttimbertavern.com/",
+   "menu_url": "https://www.burnttimbertavern.com/menu1",
+   "tags": [
+    "brewery",
+    "BBQ",
+    "kid-friendly",
+    "dog-friendly patio"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "16:00",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "16:00",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "sat": [
+     [
+      "12:00",
+      "20:00"
+     ]
+    ],
+    "sun": [
+     [
+      "12:00",
+      "17:00"
+     ]
+    ]
+   },
+   "hours_text": "Wed and Thu 4 to 8 p.m., Fri and Sat noon to 8, Sun noon to 5. Closed Mon and Tue.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site and Google agree.",
+   "check_urls": [
+    "https://www.burnttimbertavern.com/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Burnt+Timber+Brewing+%26+Tavern+96+Lehner+St+Wolfeboro+NH",
+   "maps_cid": "2113573430300617005",
+   "lat": 43.5861991,
+   "lng": -71.2079919,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "96 Lehner St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.burnttimbertavern.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Burnt+Timber+Brewing+%26+Tavern/@43.5861991,-71.2105668,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f12760a279:0x1d54ebd62fc5a92d!8m2!3d43.5861991!4d-71.2079919!16s%2Fg%2F11h9y804w_",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d15138577-Reviews-Burnt_Timber_Brewing_Tavern-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/burnt-timber-brewing-and-tavern-wolfeboro"
+   }
+  },
+  {
+   "id": "morrisseys-porch",
+   "name": "Morrisseys' Porch & Irish Pub",
+   "categories": [
+    "seafood",
+    "american-pub",
+    "sweets",
+    "burgers"
+   ],
+   "phone": "603-569-3662",
+   "website": "https://morrisseysfrontporch.com/",
+   "menu_url": "https://morrisseysfrontporch.com/lunch.html",
+   "tags": [
+    "ice cream",
+    "takeout",
+    "kid-friendly"
+   ],
+   "status": "open",
+   "reopens": null,
+   "season_note": null,
+   "hours": {
+    "mon": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "tue": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "wed": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "thu": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ],
+    "fri": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "sat": [
+     [
+      "11:30",
+      "21:00"
+     ]
+    ],
+    "sun": [
+     [
+      "11:30",
+      "20:00"
+     ]
+    ]
+   },
+   "hours_text": "Open year round, 11:30 a.m. to 8 p.m., until 9 p.m. Fri and Sat.",
+   "hours_confidence": "high",
+   "confidence_note": "2026-12-23: official hours page confirms regular year-round hours (11:30 a.m. to 8 p.m., until 9 p.m. Fri and Sat) and posts Christmas hours (closed Christmas Eve at 4 p.m. and Christmas Day).",
+   "check_urls": [
+    "https://morrisseysfrontporch.com/hours.html"
+   ],
+   "seasonal": false,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Morrisseys%27+Porch+%26+Irish+Pub+286+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "7268812539662256165",
+   "lat": 43.5792972,
+   "lng": -71.1979875,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "286 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://morrisseysfrontporch.com/hours.html"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Morrisseys'+Porch+%26+Pub/@43.5861991,-71.2105668,17z/data=!4m6!3m5!1s0x4cb32f5552ddfbd1:0x64e0027e35794825!8m2!3d43.5792972!4d-71.1979875!16s%2Fg%2F1thr6s69",
+    "yelp": "https://www.yelp.com/biz/morrisseys-front-porch-wolfeboro",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119739-Reviews-Morrisseys_Front_Porch-Wolfeboro_New_Hampshire.html"
+   }
+  },
+  {
+   "id": "sand-trap",
+   "name": "The Sand Trap at Kingswood Golf Club",
+   "categories": [
+    "american-pub"
+   ],
+   "phone": "603-569-9869",
+   "website": "https://kingswoodgolfclub.com/",
+   "menu_url": "https://kingswoodgolfclub.com/wp-content/uploads/2026/04/2026-Lunch-Menu.pdf",
+   "tags": [
+    "golf club"
+   ],
+   "status": "closed_for_season",
+   "seasonal": true,
+   "season_note": "Closed for the season with the golf course.",
+   "reopens": "Spring 2027",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "hours_text": "Closed for the season. The club office is open all winter at 603-569-3524.",
+   "hours_confidence": "high",
+   "confidence_note": "Official club site says the course and restaurant are closed for the season. The Chamber listing links to thesandtrap.com, which is an unrelated golf forum; do not use that link.",
+   "check_urls": [
+    "https://kingswoodgolfclub.com/"
+   ],
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Sand+Trap+at+Kingswood+Golf+Club+24+Kingswood+Rd+Wolfeboro+NH",
+   "maps_cid": "11028760631185632817",
+   "lat": 43.575076,
+   "lng": -71.195129,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "24 Kingswood Rd",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://kingswoodgolfclub.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/The+Sand+Trap+at+Kingswood+Golf+Club/@43.575076,-71.1977039,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3291ce283262d:0x990e075c76a1ee31!8m2!3d43.575076!4d-71.195129!16s%2Fg%2F11x1ctvm0b",
+    "yelp": "https://www.yelp.com/biz/the-sand-trap-wolfeboro"
+   }
+  },
+  {
+   "id": "bay-diner",
+   "name": "The Bay Diner",
+   "categories": [
+    "breakfast"
+   ],
+   "phone": "603-515-1006",
+   "website": "https://www.facebook.com/TheBayDiner22",
+   "website_type": "facebook",
+   "tags": [
+    "takeout"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "tue": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "wed": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "thu": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "fri": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "sat": [
+     [
+      "05:00",
+      "14:00"
+     ]
+    ],
+    "sun": [
+     [
+      "05:00",
+      "12:00"
+     ]
+    ]
+   },
+   "hours_text": "Mon to Sat 5 a.m. to 2 p.m., Sun 5 a.m. to noon.",
+   "hours_confidence": "medium",
+   "confidence_note": "Facebook page needs a login to read the hours (it does show Open now). Google hours not cross-checked with the restaurant. No separate website found.",
+   "check_urls": [
+    "https://www.facebook.com/TheBayDiner22"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=The+Bay+Diner+5+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "15861392237913863691",
+   "lat": 43.5844873,
+   "lng": -71.2136214,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "login_wall",
+    "note": "Facebook page loads; hours need a login.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "5 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "Google (Exa Places mirror)",
+    "url": "https://exa.ai/library/places?ids=h243l4bt4m6%2C30gyq7bvr75%2Cp3nvkgzm872%2C90ycvh6y2sj%2C5xt01lldg1p%2Cqpzx8pbwqlk%2C0t0q59yrdg1%2Cyjvpgsj6xfz%2Cbhp6jx098br%2Cv7f8d4hr57n"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/The+Bay+Diner/@43.5844873,-71.2161963,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325e0722f1b49:0xdc1efc33fffe760b!8m2!3d43.5844873!4d-71.2136214!16s%2Fg%2F11t4102rvs",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d26963651-Reviews-The_Bay_Diner-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/the-bay-diner-wolfeboro"
+   }
+  },
+  {
+   "id": "katies-kitchen",
+   "name": "Katie's Kitchen",
+   "categories": [
+    "breakfast"
+   ],
+   "phone": "603-569-1406",
+   "website": "https://www.facebook.com/102764181503600",
+   "website_type": "facebook",
+   "tags": [
+    "takeout"
+   ],
+   "hours": {
+    "mon": null,
+    "tue": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ],
+    "wed": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ],
+    "thu": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ],
+    "fri": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ],
+    "sat": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ],
+    "sun": [
+     [
+      "06:00",
+      "12:00"
+     ]
+    ]
+   },
+   "hours_text": "Tue to Sun 6 a.m. to noon. Monday: call ahead.",
+   "hours_confidence": "medium",
+   "confidence_note": "Google-based only. 2026-12-16: Restaurantji (updated Nov 24, 2026) and Apple Maps show Monday closed, Tue to Sun 6 a.m. to noon; older mirrors (Zmenu Oct 17, Checkle) show daily 6 to noon. Monday set to not confirmed. The katieskitchenwolfeboro.com site is an unfinished placeholder, so we link Facebook. A second Facebook page, facebook.com/katieskitchennh, says to follow it for hours (login needed). Phone is from the Chamber and Explore Wolfeboro.",
+   "check_urls": [
+    "https://www.facebook.com/102764181503600"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": true,
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Katie%27s+Kitchen+35+Center+St+%28Clark%27s+Plaza%29+Wolfeboro+NH",
+   "maps_cid": "13568783339669550368",
+   "lat": 43.5868977,
+   "lng": -71.205564,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "login_wall",
+    "note": "Facebook page loads behind a login prompt.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "35 Center St (Clark's Plaza)",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "Google (Restaurantji mirror, updated Nov 24, 2026)",
+    "url": "https://www.restaurantji.com/nh/wolfeboro/katies-kitchen-/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Katie's+Kitchen/@43.5868977,-71.2081389,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32f56c3906581:0xbc4e008e933df520!8m2!3d43.5868977!4d-71.205564!16s%2Fg%2F1tltlzlc",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d5020533-Reviews-Katie_s_Kitchen-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/katies-kitchen-wolfeboro"
+   }
+  },
+  {
+   "id": "lydias-cafe",
+   "name": "Lydia's Cafe",
+   "categories": [
+    "breakfast",
+    "cafe"
+   ],
+   "phone": "603-569-3991",
+   "website": "https://www.facebook.com/Lydias-Cafe-of-Wolfeboro-358070004312069/",
+   "website_type": "facebook",
+   "tags": [
+    "takeout",
+    "dogs allowed"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "tue": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "wed": [],
+    "thu": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Mon, Tue and Thu to Sat 7 a.m. to 2 p.m. Closed Wed and Sun.",
+   "hours_confidence": "medium",
+   "confidence_note": "2026-12-16: their own Facebook post of Sep 11, 2026 (\"fall hours\", read via a public mirror) says Mon and Tue 7 to 2, Wed closed, Thu to Sat 7 to 2, Sun closed; NetWaiter agrees. Restaurantji (Google, updated Nov 30, 2026) shows Tue closed and Sat from 7:30. Own post wins. Facebook itself needs a login to read. 2026-12-30: NetWaiter listing shows Mon, Tue, Thu, Fri, Sat 7 a.m. to 2 p.m., Wed and Sun closed, matching these hours.",
+   "check_urls": [
+    "https://www.facebook.com/Lydias-Cafe-of-Wolfeboro-358070004312069/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": true,
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Lydia%27s+Cafe+33+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "10134071104756455987",
+   "lat": 43.5845645,
+   "lng": -71.2147168,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "login_wall",
+    "note": "Facebook page loads behind a login prompt.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "33 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official Facebook post (Sep 11, 2026, via foodyas.com mirror)",
+    "url": "https://www.foodyas.com/US/Wolfeboro/358070004312069/Lydia%27s-Cafe-of-Wolfeboro"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Lydia's+Cafe/@43.5845645,-71.2172917,17z/data=!3m2!4b1!5s0x4cb325f44e6173c3:0x252ee8243b01e7a9!4m6!3m5!1s0x4cb325f4c6badf0f:0x8ca373fa278f1a33!8m2!3d43.5845645!4d-71.2147168!16s%2Fg%2F1vhkk4h8",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d3960992-Reviews-Lydia_s_Cafe-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/lydias-cafe-of-wolfeboro-wolfeboro"
+   }
+  },
+  {
+   "id": "north-main-cafe",
+   "name": "North Main Café",
+   "categories": [
+    "cafe",
+    "breakfast"
+   ],
+   "phone": "603-515-1033",
+   "website": "https://www.northmaincafe.com/",
+   "menu_url": "https://www.northmaincafe.com/menu",
+   "tags": [
+    "takeout",
+    "outdoor seating"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": null,
+    "wed": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "sun": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ]
+   },
+   "hours_text": "Wed to Fri 7 a.m. to 3 p.m., Sat and Sun 7 a.m. to 2 p.m. Closed Monday. Tuesday: call ahead.",
+   "hours_note": "Kitchen closes 30 minutes before closing (2:30 weekdays, 1:30 weekends). May close for snow; check their social media.",
+   "hours_confidence": "low",
+   "sources_disagree": true,
+   "confidence_note": "Official page is headed 'Spring 2026 Hours' (closed Mon and Tue). Google says open Tuesday 7 to 3. Tuesday is left unconfirmed. Ask the cafe which is current.",
+   "check_urls": [
+    "https://www.northmaincafe.com/hours"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=North+Main+Caf%C3%A9+15+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "16111243565086430748",
+   "lat": 43.5844866,
+   "lng": -71.2140654,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "15 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site (labeled Spring 2026) + Google",
+    "url": "https://www.northmaincafe.com/hours"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/North+Main+Caf%C3%A9/@43.5845645,-71.2172917,17z/data=!4m6!3m5!1s0x4cb325f7e9473e1b:0xdf96a2a952c6561c!8m2!3d43.5844866!4d-71.2140654!16s%2Fg%2F11h3mddtl4",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d17728410-Reviews-North_Main_Cafe-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/north-main-cafe-wolfeboro-2"
+   }
+  },
+  {
+   "id": "seven-suns",
+   "name": "Seven Suns Cafe",
+   "categories": [
+    "cafe",
+    "breakfast"
+   ],
+   "phone": "603-515-1010",
+   "website": "https://sevensunscafe.com/",
+   "menu_url": "https://sevensunscafe.com/menu/menu-1/",
+   "tags": [
+    "crepes",
+    "takeout"
+   ],
+   "seasonal": true,
+   "season_note": "Winter hours in effect (Tue to Sat only). Summer hours add Monday and Sunday.",
+   "hours": {
+    "mon": [],
+    "tue": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "wed": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "14:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Winter hours: Tue to Sat, 7 a.m. to 2 p.m. Closed Sun and Mon.",
+   "hours_confidence": "high",
+   "sources_disagree": true,
+   "confidence_note": "Official site lists summer and winter hours; winter applies now. Google still shows the summer schedule (Mon to Sat, plus Sunday 8 to 1). Official wins. When winter hours end is not stated.",
+   "check_urls": [
+    "https://sevensunscafe.com/"
+   ],
+   "status": "open",
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Seven+Suns+Cafe+21+Railroad+Ave+Wolfeboro+NH",
+   "maps_cid": "3584961173736928810",
+   "lat": 43.5852277,
+   "lng": -71.2127983,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "21 Railroad Ave",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://sevensunscafe.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Seven+Suns+Cafe/@43.5844866,-71.2166403,17z/data=!4m6!3m5!1s0x4cb325f410d295b5:0x31c057318e28362a!8m2!3d43.5852277!4d-71.2127983!16s%2Fg%2F1pp2v3ndr",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4132768-Reviews-Seven_Suns-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/seven-suns-coffee-and-tea-wolfeboro"
+   }
+  },
+  {
+   "id": "harmony-coffee",
+   "name": "Harmony Coffee House",
+   "categories": [
+    "cafe",
+    "breakfast"
+   ],
+   "phone": "603-569-4646",
+   "website": "https://www.harmonycoffeehousenh.com/",
+   "menu_url": "https://www.harmonycoffeehousenh.com/menus",
+   "tags": [
+    "fireplace",
+    "light bites",
+    "brunch"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "tue": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "wed": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "thu": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "fri": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "sat": [
+     [
+      "06:00",
+      "16:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Mon to Sat 6 a.m. to 4 p.m. Closed Sunday.",
+   "hours_confidence": "high",
+   "confidence_note": "Official site and Google agree. The Chamber listing (Fri and Sat until 8 p.m.) is out of date.",
+   "check_urls": [
+    "https://www.harmonycoffeehousenh.com/contact-us"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Harmony+Coffee+House+21+Central+Ave+Wolfeboro+NH",
+   "maps_cid": "4212217328277064104",
+   "lat": 43.5852422,
+   "lng": -71.2123416,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "21 Central Ave",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.harmonycoffeehousenh.com/contact-us"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Harmony+Coffee+House/@43.5852422,-71.2149165,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3250ecadcf84f:0x3a74cd57c0b309a8!8m2!3d43.5852422!4d-71.2123416!16s%2Fg%2F11rcms_njx",
+    "yelp": "https://www.yelp.com/biz/harmony-coffee-house-wolfeboro"
+   }
+  },
+  {
+   "id": "lucas-roasting",
+   "name": "Lucas Roasting Company",
+   "categories": [
+    "cafe",
+    "bakery"
+   ],
+   "phone": "603-605-5484",
+   "website": "https://www.lucasroasting.com/",
+   "tags": [
+    "coffee roaster",
+    "cinnamon rolls"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Wed to Sat 7 a.m. to 3 p.m. Closed Sun to Tue.",
+   "hours_confidence": "high",
+   "confidence_note": "2026-12-23: official site confirms regular hours (Wed to Sat 7 a.m. to 3 p.m.) and posts a Christmas/New Year closure from Dec 25, 2026 through Jan 3, 2027, with the cafe reopening Wed Jan 6, 2027 at 7 a.m.",
+   "check_urls": [
+    "https://www.lucasroasting.com/"
+   ],
+   "status": "temporarily_closed",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": "2027-01-06",
+   "chain": false,
+   "hours_note": "Holiday closure posted on their site: closed Dec 25, 2026 through Jan 3, 2027. The roastery resumes Mon Jan 4 and the cafe reopens Wed Jan 6, 2027 at 7 a.m.",
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Lucas+Roasting+Company+7+King+St+%28lower+level%29+Wolfeboro+NH",
+   "maps_cid": "5948424163165024786",
+   "lat": 43.5892136,
+   "lng": -71.2154271,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "Loads; the host sometimes shows a browser check to automated tools.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "7 King St (lower level)",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.lucasroasting.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Lucas+Roasting+Company,+LLC/@43.5892136,-71.218002,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb325f326d330c7:0x528d0c42a2cd3212!8m2!3d43.5892136!4d-71.2154271!16s%2Fg%2F1td1wb2s",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d24039237-Reviews-Lucas_Roasting_Company-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/lucas-roasting-company-wolfeboro"
+   }
+  },
+  {
+   "id": "bayberry",
+   "name": "Bayberry Juice Bar",
+   "categories": [
+    "cafe",
+    "deli"
+   ],
+   "phone": "603-569-9956",
+   "website": "https://bayberryjuicebar.com/",
+   "menu_url": "https://bayberryjuicebar.com/menu/",
+   "tags": [
+    "vegetarian",
+    "vegan options",
+    "gluten-free options",
+    "takeout"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "tue": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "wed": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "thu": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "fri": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "sat": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ],
+    "sun": [
+     [
+      "07:00",
+      "15:00"
+     ]
+    ]
+   },
+   "hours_text": "Open every day, 7 a.m. to 3 p.m.",
+   "hours_confidence": "high",
+   "check_urls": [
+    "https://bayberryjuicebar.com/"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "confidence_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Bayberry+Juice+Bar+19+South+Main+St+Wolfeboro+NH",
+   "maps_cid": "13755207859682500118",
+   "lat": 43.5843895,
+   "lng": -71.2126784,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "19 South Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://bayberryjuicebar.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Bayberry+Juice+Bar/@43.5843895,-71.2152533,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb3254e31207d0b:0xbee450ab90095e16!8m2!3d43.5843895!4d-71.2126784!16s%2Fg%2F11h_zg9hyc",
+    "yelp": "https://www.yelp.com/biz/bayberry-juice-bar-wolfeboro"
+   }
+  },
+  {
+   "id": "yum-yum-shop",
+   "name": "Yum Yum Shop",
+   "categories": [
+    "bakery",
+    "sweets",
+    "cafe"
+   ],
+   "phone": "603-569-1919",
+   "website": "https://www.yumyumshop.com/",
+   "menu_url": "https://www.yumyumshop.com/pages/menu",
+   "tags": [
+    "ice cream",
+    "since 1948",
+    "takeout"
+   ],
+   "hours": {
+    "mon": null,
+    "tue": null,
+    "wed": null,
+    "thu": null,
+    "fri": null,
+    "sat": null,
+    "sun": null
+   },
+   "hours_text": "Open every day year round, from 7 a.m. Closing time changes with the season, so call ahead for today's close.",
+   "hours_confidence": "low",
+   "sources_disagree": true,
+   "confidence_note": "Official site says they open at 7 a.m. daily and close at varying times, and points to Google and Facebook for current hours. Google shows 8:30 a.m. to 4:30 p.m. The opening times disagree, so no exact hours are shown.",
+   "hours_note": "Google lists 8:30 a.m. to 4:30 p.m. daily (Restaurantji, updated Oct 15, 2026, shows 7 a.m. to 5 p.m.); their site says they open at 7. Closed Thanksgiving, Christmas and New Year's Day.",
+   "check_urls": [
+    "https://www.yumyumshop.com/pages/contact",
+    "https://www.facebook.com/191208414596"
+   ],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Yum+Yum+Shop+16+North+Main+St+Wolfeboro+NH",
+   "maps_cid": "10876852987067670527",
+   "lat": 43.5841426,
+   "lng": -71.2140276,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "16 North Main St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.yumyumshop.com/pages/contact"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Yum+Yum+Shop/@43.5843895,-71.2152533,17z/data=!4m6!3m5!1s0x4cb325c68332507f:0x96f25829e8509fff!8m2!3d43.5841426!4d-71.2140276!16s%2Fg%2F11g0vxym6w",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d572493-Reviews-Yum_Yum_Shop-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/yum-yum-shop-wolfeboro"
+   }
+  },
+  {
+   "id": "baked-by-the-lake",
+   "name": "Baked by the Lake Bread Company",
+   "categories": [
+    "bakery"
+   ],
+   "phone": "603-515-1008",
+   "website": null,
+   "website_type": "none",
+   "tags": [
+    "sourdough",
+    "pastries"
+   ],
+   "hours": {
+    "mon": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "tue": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "wed": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "thu": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "fri": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "sat": [
+     [
+      "08:00",
+      "15:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Mon to Sat 8 a.m. to 3 p.m. Closed Sunday.",
+   "hours_confidence": "medium",
+   "confidence_note": "2026-12-16: Google hours match the bakery's own public Facebook posts (Baked By The Lake Bread Company, facebook.com/61586833705696), which repeatedly say open Monday through Saturday 8 to 3. Holiday weekends can close (they closed Columbus Day weekend). No official website found.",
+   "check_urls": [],
+   "status": "open",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": null,
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Baked+by+the+Lake+Bread+Company+83+Center+St+Wolfeboro+NH",
+   "maps_cid": "5750199894588970314",
+   "lat": 43.589657,
+   "lng": -71.2052773,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "none",
+    "note": "No official website or Facebook page found.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "83 Center St",
+    "city": "Wolfeboro Falls",
+    "state": "NH",
+    "zip": "03896"
+   },
+   "hours_source": {
+    "type": "Google (Exa Places mirror)",
+    "url": "https://exa.ai/library/place/yjvpgsj6xfz"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Baked+by+the+Lake+Bread+Company/@43.589657,-71.2078522,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32500739f0205:0x4fccd0569876d54a!8m2!3d43.589657!4d-71.2052773!16s%2Fg%2F11n40fxz32"
+   }
+  },
+  {
+   "id": "from-scratch-baking",
+   "name": "From Scratch Baking Co.",
+   "categories": [
+    "bakery"
+   ],
+   "phone": "603-515-1049",
+   "website": "https://www.fromscratchbakingcompany.com/",
+   "menu_url": "https://www.fromscratchbakingcompany.com/menu",
+   "tags": [
+    "cakes",
+    "gluten-free options",
+    "takeout only"
+   ],
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [
+     [
+      "08:00",
+      "13:00"
+     ]
+    ],
+    "thu": [
+     [
+      "08:00",
+      "13:00"
+     ]
+    ],
+    "fri": [
+     [
+      "08:00",
+      "13:00"
+     ]
+    ],
+    "sat": [
+     [
+      "08:00",
+      "12:00"
+     ]
+    ],
+    "sun": []
+   },
+   "hours_text": "Wed to Fri 8 a.m. to 1 p.m., Sat 8 a.m. to noon. Closed Sun to Tue.",
+   "hours_note": "Closed for their annual winter break from Christmas Day through the end of January. No orders or walk-ins until the last week of January 2027; exact reopening day not posted. No seating and no coffee. Same-day orders are not accepted.",
+   "hours_confidence": "high",
+   "sources_disagree": true,
+   "confidence_note": "Official site says Wed to Fri and Sat. Google shows only Fri and Sat, which is out of date.",
+   "check_urls": [
+    "https://www.fromscratchbakingcompany.com/about"
+   ],
+   "status": "temporarily_closed",
+   "seasonal": false,
+   "season_note": null,
+   "reopens": "Late January 2027",
+   "chain": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=From+Scratch+Baking+Co.+36+Center+St+Wolfeboro+NH",
+   "maps_cid": "16623391787866089249",
+   "lat": 43.5870409,
+   "lng": -71.2068421,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "36 Center St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.fromscratchbakingcompany.com/about"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/From+Scratch+Baking+Co./@43.589657,-71.2078522,17z/data=!4m6!3m5!1s0x4cb325f0e6e9846d:0xe6b226c1ade76721!8m2!3d43.5870409!4d-71.2068421!16s%2Fg%2F11cm82gr22",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d12913205-Reviews-From_Scratch_Baking_Co-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/from-scratch-baking-co-wolfeboro"
+   }
+  },
+  {
+   "id": "baileys-bubble",
+   "name": "Bailey's Bubble",
+   "categories": [
+    "sweets"
+   ],
+   "phone": "603-569-3612",
+   "website": "https://baileysbubble.com/",
+   "menu_url": "https://baileysbubble.com/menu/",
+   "tags": [
+    "ice cream",
+    "homemade sauces"
+   ],
+   "status": "closed_for_season",
+   "seasonal": true,
+   "season_note": "Closed for the season. Reopens May 2027.",
+   "reopens": "May 2027",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "hours_text": "Closed for the season. See you in May 2027.",
+   "hours_confidence": "high",
+   "sources_disagree": true,
+   "confidence_note": "Official site says closed for the season. Google still shows noon to 8 p.m. daily, which is out of date.",
+   "check_urls": [
+    "https://baileysbubble.com/"
+   ],
+   "chain": false,
+   "hours_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Bailey%27s+Bubble+5+Railroad+Ave+Wolfeboro+NH",
+   "maps_cid": "17527947795776782249",
+   "lat": 43.584753,
+   "lng": -71.2127661,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "Loads in a browser-like fetch; the host shows a robot check to some tools.",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "5 Railroad Ave",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://baileysbubble.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Bailey's+Bubble/@43.584753,-71.215341,17z/data=!3m1!4b1!4m6!3m5!1s0x4cb32e2ed845e695:0xf33fc7a738ddbfa9!8m2!3d43.584753!4d-71.2127661!16s%2Fg%2F1thq9g4t",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d1119952-Reviews-Bailey_s_Bubble-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/baileys-bubble-wolfeboro"
+   }
+  },
+  {
+   "id": "dockside-grille",
+   "name": "Wolfeboro Dockside Grille & Dairy Bar",
+   "categories": [
+    "american-pub",
+    "seafood",
+    "sweets",
+    "burgers"
+   ],
+   "phone": "603-569-3456",
+   "website": "https://wolfeborodockside.com/",
+   "tags": [
+    "waterfront",
+    "ice cream",
+    "kid-friendly"
+   ],
+   "status": "closed_for_season",
+   "seasonal": true,
+   "season_note": "Summer-only spot. Open 7 days in summer.",
+   "reopens": "Summer 2027 (date not posted)",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "hours_text": "Closed for the season. Open 7 days in summer.",
+   "hours_confidence": "medium",
+   "confidence_note": "Site says 'Open in the Summer 7 Days' (the page itself looks unchanged since 2017), and Google lists it as closed. Opening date is not posted.",
+   "check_urls": [
+    "https://wolfeborodockside.com/"
+   ],
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Wolfeboro+Dockside+Grille+%26+Dairy+Bar+11+Dockside+St+Wolfeboro+NH",
+   "maps_cid": "12839040467528013494",
+   "lat": 43.583891,
+   "lng": -71.2130599,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "11 Dockside St",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://wolfeborodockside.com/"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Wolfeboro+Dockside+Grille+%26+Dairy+Bar/@43.584753,-71.215341,17z/data=!4m6!3m5!1s0x89e29a455281ce0d:0xb22d6f47f3df56b6!8m2!3d43.583891!4d-71.2130599!16s%2Fg%2F1tg5w1lc",
+    "tripadvisor": "https://www.tripadvisor.com/Restaurant_Review-g46278-d4298038-Reviews-Wolfeboro_Dockside_Grille-Wolfeboro_New_Hampshire.html",
+    "yelp": "https://www.yelp.com/biz/wolfeboro-dockside-grille-and-dairy-bar-wolfeboro"
+   }
+  },
+  {
+   "id": "seacoast-pretzel",
+   "name": "Seacoast Pretzel Company (Wolfeboro shop)",
+   "categories": [
+    "bakery"
+   ],
+   "phone": "603-684-2417",
+   "website": "https://www.seacoastpretzelcompany.com/wolfeboro-shop",
+   "tags": [
+    "pretzels",
+    "walk-up window"
+   ],
+   "status": "closed_for_season",
+   "seasonal": true,
+   "season_note": "Closed for the season. May open on select dates and at events.",
+   "reopens": "Summer 2027 (date not posted)",
+   "hours": {
+    "mon": [],
+    "tue": [],
+    "wed": [],
+    "thu": [],
+    "fri": [],
+    "sat": [],
+    "sun": []
+   },
+   "hours_text": "Closed for the season. Opens on select dates and events; follow their socials.",
+   "hours_confidence": "high",
+   "check_urls": [
+    "https://www.seacoastpretzelcompany.com/wolfeboro-shop"
+   ],
+   "chain": false,
+   "hours_note": null,
+   "sources_disagree": false,
+   "confidence_note": null,
+   "website_type": "official",
+   "facebook": null,
+   "hours_checked": "2026-12-30",
+   "maps_url": "https://www.google.com/maps/search/?api=1&query=Seacoast+Pretzel+Company+%28Wolfeboro+shop%29+6+Central+Ave+Wolfeboro+NH",
+   "maps_cid": "4521328615514034309",
+   "lat": 43.5850072,
+   "lng": -71.2126463,
+   "lat_lng_source": "google_place",
+   "website_check": {
+    "status": "ok",
+    "note": "",
+    "date": "2026-12-30"
+   },
+   "address": {
+    "street": "6 Central Ave",
+    "city": "Wolfeboro",
+    "state": "NH",
+    "zip": "03894"
+   },
+   "hours_source": {
+    "type": "official site",
+    "url": "https://www.seacoastpretzelcompany.com/wolfeboro-shop"
+   },
+   "reviews": {
+    "google": "https://www.google.com/maps/place/Seacoast+Pretzel+Company/@43.5850072,-71.2152212,17z/data=!3m1!4b1!4m6!3m5!1s0x89e299d0633cd833:0x3ebefc6bb885d085!8m2!3d43.5850072!4d-71.2126463!16s%2Fg%2F11rg2_y_h4",
+    "yelp": "https://www.yelp.com/biz/seacoast-pretzel-company-wolfeboro"
+   }
+  },
+  {
+   "id": "dunkin",
+   "name": "Dunkin'",
+   "categories": [
+    "cafe",
+    "breakfast"
+   ],
+   "phone": "603-569-9050",
+   "website": "https://www.dunkindonuts.com/locations/us/nh/wolfeboro/23-center-st/store-307849/",
+   "menu_url": "https://www.dunkindonuts.com/menu/",
+   "tags": [
+    "drive-thru",
+    "chain"
+   ],
+   "chain": true,
+   "hours": {
+    "mon": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "tue": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "wed": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "thu": [
+     [
+      "04:00",
+      "19:00"
+     ]
+    ],
+    "fri": [
+     [
+      "04:00",
+      "19:00"
      ]
     ],
     "sat": [
