@@ -474,8 +474,139 @@ def recur_weekdays(text):
     return {i for i, n in enumerate(_WDN) if re.search(r"\b%ss\b" % n, t)}
 
 
+_M_ORD = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "last": -1,
+          "1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5}
+_M_ORD_RE = r"(?:first|second|third|fourth|fifth|last|1st|2nd|3rd|4th|5th)"
+_M_DAY_RE = r"(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+_M_PATTERN = re.compile(
+    r"\b(%s(?:\s*(?:,\s*(?:and\s+)?|and\s+|&\s*|/)\s*%s)*)\s+(%s)s?\b"
+    % (_M_ORD_RE, _M_ORD_RE, _M_DAY_RE))
+_M_NAMES = (r"(?:january|february|march|april|may|june|july|august|september|october|november|december|"
+            r"jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)")
+_M_DAYNUM = r"\d{1,2}(?![\d:]|\.\d)(?:st|nd|rd|th)?\b(?!\s*(?:a\.m\.|p\.m\.|am\b|pm\b|to\b))"
+_M_DATE = re.compile(
+    r"\b(%s)\.?\s+(%s)((?:\s*(?:,\s*(?:and\s+)?|and\s+|&\s*)%s)*)(?:,?\s+(20\d{2})\b)?"
+    % (_M_NAMES, _M_DAYNUM, _M_DAYNUM))
+_M_TIME = re.compile(
+    r"\b(?:\d{1,2}(?::\d{2})?\s*(?:a\.m\.|p\.m\.|am\b|pm\b)?\s*(?:to|-)\s*)?"
+    r"\d{1,2}(?::\d{2})?\s*(?:a\.m\.|p\.m\.|am\b|pm\b)")
+
+
+def is_monthly(text):
+    """Whether a recurrence describes a monthly series rather than a weekly one."""
+    t = (text or "").lower()
+    return bool(_M_PATTERN.search(t) or re.search(
+        r"\b(?:monthly|bimonthly|bi-monthly|(?:each|every|of the|other|once a)\s+months?)\b", t))
+
+
+def _monthly_dates(part, s, e):
+    """Read a complete list of written dates; return None if any part is unclear."""
+    part = ' '.join(part.split())
+    while ' ,' in part:
+        part = part.replace(' ,', ',')
+    part = part.strip(' .,;')
+    if not part:
+        return None
+    dates = set()
+    pos = 0
+    while pos < len(part):
+        sep = re.match(r"\s*(?:,\s*(?:and\s+)?|;\s*|and\s+|&\s*)?\s*", part[pos:])
+        if pos and (not sep.group(0).strip()):
+            return None
+        if not pos and sep.group(0).strip():
+            return None
+        pos += len(sep.group(0))
+        # An optional written weekday may precede a date.
+        wd = re.match(r"(?:mon|tue|wed|thu|fri|sat|sun)(?:day|sday|nesday|rsday|urday)?\.?,?\s+", part[pos:])
+        weekday = None
+        if wd:
+            weekday = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].index(wd.group(0)[:3])
+            pos += len(wd.group(0))
+        m = _M_DATE.match(part, pos)
+        if not m:
+            return None
+        month = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"].index(m.group(1)[:3]) + 1
+        days = [int(re.match(r"\d+", m.group(2)).group(0))]
+        days += [int(x) for x in re.findall(r"\d{1,2}", m.group(3) or "")]
+        if weekday is not None and len(days) > 1:
+            return None
+        for j, day in enumerate(days):
+            year = m.group(4) if j == 0 else None
+            candidates = []
+            for y in ([int(year)] if year else range(s.year, e.year + 1)):
+                try:
+                    d = dt.date(y, month, day)
+                except ValueError:
+                    continue
+                if s <= d <= e:
+                    candidates.append(d)
+            if len(candidates) != 1:
+                return None
+            d = candidates[0]
+            if weekday is not None and d.weekday() != weekday:
+                return None
+            dates.add(d)
+        pos = m.end()
+    return dates or None
+
+
+def next_monthly(ev, today):
+    """Next monthly meeting from the listing itself; None when it cannot be read reliably."""
+    t = (ev.get("recurrence") or "").lower().strip()
+    s, e = dt.date.fromisoformat(str(ev["start"])), dt.date.fromisoformat(str(ev["end"]))
+    excluded = {str(x) for x in (ev.get("exdates") or [])}
+    t = _M_TIME.sub(" ", t)
+
+    # Split off a written date list, ignoring colons within times such as 19:00.
+    parts = re.split(r"(?<!\d):|:(?!\d)", t, maxsplit=1)
+    prefix = parts[0]
+    dates = None
+    if len(parts) == 2:
+        dates = _monthly_dates(parts[1], s, e)
+        if dates is None:
+            return None
+    else:
+        first = re.search(r"\b%s\.?\s+\d" % _M_NAMES, t)
+        if first:
+            dates = _monthly_dates(t[first.start():], s, e)
+            if dates is None:
+                return None
+            prefix = t[:first.start()]
+
+    patterns = []
+    for m in _M_PATTERN.finditer(prefix):
+        for ordinal in re.findall(r"\b%s\b" % _M_ORD_RE, m.group(1)):
+            patterns.append((_M_ORD[ordinal], _WDN.index(m.group(2))))
+    rest = _M_PATTERN.sub(" ", prefix)
+    rest = re.sub(r"\b(?:every|each|of|the|on|at|meets|meeting|monthly|once|a|month|and|from|noon)\b", " ", rest)
+    rest = re.sub(r"\b(?:\d{1,2}:\d{2})(?:\s*(?:to|-)\s*\d{1,2}:\d{2})?\b", " ", rest)
+    rest = re.sub(r"[\s,;.&()/-]+", "", rest)
+    if rest:
+        return None
+
+    if dates is not None:
+        return next((d for d in sorted(dates) if d >= today and d.isoformat() not in excluded), None)
+    if not patterns:
+        return None
+
+    candidates = set()
+    y, mth = max(s, today).year, max(s, today).month
+    while (y, mth) <= (e.year, e.month):
+        for n, wd in patterns:
+            if n == 5:
+                d = _nth_wd(y, mth, wd, 1) + dt.timedelta(weeks=4)
+            else:
+                d = _nth_wd(y, mth, wd, n)
+            if d.month == mth and max(s, today) <= d <= e and d.isoformat() not in excluded:
+                candidates.add(d)
+        y, mth = (y + 1, 1) if mth == 12 else (y, mth + 1)
+    return min(candidates) if candidates else None
+
+
 def next_recurring(ev, today):
-    """Next meeting date of an ongoing weekly event (start..end), else None."""
+    """Next meeting date of an ongoing weekly or monthly event (start..end), else None."""
+    if is_monthly(ev.get("recurrence")):
+        return next_monthly(ev, today)
     wds = recur_weekdays(ev.get("recurrence"))
     if not wds:
         return None
@@ -781,7 +912,8 @@ def build(cfg, today, stamp):
                           '<span class="ev-d">%d</span><span class="ev-wd">%s</span></time>%s</div>'
                           % (show_s.isoformat(), ABBR[show_s.month - 1], show_s.day, WD[show_s.weekday()], to))
             tags = ['<span class="ev-cat">%s</span>' % GROUP_LABEL[g]]
-            if s < today and not mo:
+            monthly_next = nxt if not ev.get("occurrences") and s < today and is_monthly(ev.get("recurrence")) else None
+            if s < today and not mo and not monthly_next:
                 tags.append('<span class="ev-status">Running now</span>')
             if status == "tentative":
                 tags.append('<span class="ev-status">Tentative</span>')
