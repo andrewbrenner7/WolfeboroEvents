@@ -4,7 +4,7 @@
 data/restaurants.json is the source of truth: weekly hours updates are JSON-only edits
 (update hours, hours_checked, hours_confidence and the top-level last_checked).
 Run before site_nav.py and apply_turnstile_pages.py (see netlify.toml)."""
-import html, json, pathlib, re, datetime as dt
+import html, json, pathlib, re, datetime as dt, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data" / "restaurants.json").read_text(encoding="utf-8"))
@@ -187,6 +187,8 @@ def card(r):
     note = r.get("hours_text") or ""
     if r["status"] != "open" or low: body = '<p class="rs-note%s">%s</p>%s' % (" rs-low" if low else "", E(note), body if any(r["hours"][d] for d in DAYS) or any(v is None for v in r["hours"].values()) else "")
     if r.get("hours_note") and r["status"] == "open": body += '<p class="rs-note">%s</p>' % E(r["hours_note"])
+    if r.get("hours_note") and r["status"] == "temporarily_closed":
+        parts.append('<p class="rs-note">%s</p>' % E(r["hours_note"]))
     parts.append('<details><summary>%s</summary>%s</details>' % (summ, body))
     parts.append('<p class="rs-checked">Hours checked %s. Source: %s.</p>' % (E(dshort(r["hours_checked"])), E(r["hours_source"]["type"].split(" (")[0].split(" +")[0])))
     parts.append('</li>')
@@ -252,6 +254,10 @@ tpl = (ROOT / "scripts" / "restaurants_template.html").read_text(encoding="utf-8
 page = (tpl.replace("{{TITLE_H}}", E(TITLE)).replace("{{DESC_H}}", E(DESC))
            .replace("{{LD}}", json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
            .replace("{{MAIN}}", main))
+js_path = ROOT / "assets" / "restaurants" / "restaurants.js"
+if js_path.is_file():
+    version = hashlib.sha256(js_path.read_bytes()).hexdigest()[:10]
+    page = page.replace('src="/assets/restaurants/restaurants.js"', 'src="/assets/restaurants/restaurants.js?v=%s"' % version)
 assert "{{" not in page
 assert "\u2014" not in page and "\u2013" not in page, "em or en dash found"
 assert not any(b in page for b in BANNED)
