@@ -791,7 +791,7 @@ def build(cfg, today, stamp, ec=None):
         if slug == "planning-board-2026-12-15":
             pb = next((e for e in data["events"] if e["id"] == "planning-board-hearing-wolfeboro-2026-12-15"), None)
             agenda = pb["url"] if pb else None
-            body = highlights_html(hl, agenda)
+            body = highlights_html(hl, agenda, minutes=hl.get("minutes_url"))
             title = "Wolfeboro Planning Board Highlights, Dec 15, 2026"
             desc = "Short clips from the Dec 15, 2026 Wolfeboro Planning Board meeting and public hearings, grouped by topic, with speakers and timestamps in the full WACM recording."
             h1 = "Planning Board highlights, Dec 15"
