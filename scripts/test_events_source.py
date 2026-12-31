@@ -6,6 +6,8 @@ with it. Run: python3 scripts/test_events_source.py
 """
 import importlib.util
 import json
+import html
+import re
 import os
 import pathlib
 import tempfile
@@ -86,5 +88,48 @@ for e in data["events"]:
 if any(e.get("youtube_live_url") and e["end"] >= today for e in data["events"]):
     assert "Watch live on WACM" in page
 assert "Watch live on YouTube" not in page
+
+# Andrew approved following the town's newer agenda for Jan 4, 2027 (Dec 31, 2026).
+# The town calendar (EID=1153) still lists the old Great Hall location; do not revert to it.
+jan4_id = "town-budget-public-hearing-wolfeboro-2027-01-04"
+jan4_agenda = "https://www.wolfeboronh.us/AgendaCenter/ViewFile/Agenda/_01042027-483"
+jan4_place = "Bradley Room, Wolfeboro Public Library, 259 S. Main St"
+jan4_matches = [e for e in data["events"] if e["id"] == jan4_id]
+assert len(jan4_matches) == 1, "Jan 4 Budget Committee card missing or duplicated"
+jan4 = jan4_matches[0]
+for field, expected in {
+    "title": "Budget Committee budget review",
+    "board": "budget-committee",
+    "start": "2027-01-04",
+    "end": "2027-01-04",
+    "start_time": "18:00",
+    "time": "6 p.m.",
+    "venue": jan4_place,
+    "url": jan4_agenda,
+    "source_url": jan4_agenda,
+    "category": "civic",
+}.items():
+    assert jan4.get(field) == expected, "Jan 4 Budget Committee changed unexpectedly: %s" % field
+assert not jan4.get("major") and not jan4.get("also_on_events"), "Jan 4 Budget Committee must stay on Around Town only"
+assert not any("EID=1153" in json.dumps(e) for e in data["events"]), "Jan 4 town calendar entry was reintroduced"
+for folder, name in [(ROOT / "data", "events.json"), (ROOT / "events", "events-wolfeboro-v2.json")]:
+    saved = json.loads((folder / name).read_text(encoding="utf-8"))
+    assert [e for e in saved["events"] if e["id"] == jan4_id] == jan4_matches, "Jan 4 data copies differ"
+if today <= "2027-01-04":
+    meetings = (ROOT / "around-town/meetings/index.html").read_text(encoding="utf-8")
+    jan4_cards = [li for li in re.findall(r'<li class="ev k-civic[^"]*"[^>]*>.*?</li>', meetings, re.S)
+                  if 'data-id="%s"' % jan4_id in li]
+    if testlib.is_live(jan4) and not testlib.has_started(jan4):
+        assert len(jan4_cards) == 1, "Jan 4 Budget Committee missing from Around Town"
+        card = html.unescape(jan4_cards[0])
+        for value in ("Budget Committee budget review", jan4_place, "6 p.m.", jan4_agenda):
+            assert value in card, value
+        assert "Great Hall" not in card and "public hearing" not in card.lower()
+    main = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert jan4_agenda not in main and jan4_id not in main and "Town budget public hearing" not in main and "Budget Committee budget review" not in main, "Jan 4 Budget Committee is on the main Events list"
+    jan4_ics = ROOT / "cal" / (jan4_id + ".ics")
+    if jan4_ics.exists():
+        ics = jan4_ics.read_text(encoding="utf-8").replace("\r\n ", "").replace("\r\n", "\n")
+        assert "Bradley Room" in ics and "Great Hall" not in ics, "Jan 4 calendar file shows the old location"
 
 print("ok: data/events.json is the source of truth; built page keeps current events")
