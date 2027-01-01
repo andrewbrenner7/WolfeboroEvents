@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make the sized home-banner images from a source photo.
 
-Writes 800, 1600 and 2400-wide WebP and JPEG files into assets/home/
+Writes 640, 1024, 1600 and 2400-wide WebP and JPEG files into assets/home/
 with no extra metadata, plus a 1200x630 JPEG share crop named
 {stem}-og.jpg (used for Open Graph and Twitter link previews). After
 running this, update data/home-banner.json (stem, caption, alt, width,
@@ -18,10 +18,10 @@ photo path for a local swap:
 import argparse, base64, io, json, sys, tempfile
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-WIDTHS = (800, 1600, 2400)
+WIDTHS = (640, 1024, 1600, 2400)
 OG_SIZE = (1200, 630)
 OG_MAX_BYTES = 300 * 1024
 DEFAULT_B64 = ROOT / "data" / "home-banner-source.b64"
@@ -70,6 +70,29 @@ def cover_crop(im, tw, th):
     return im.crop(box).resize((tw, th), Image.Resampling.LANCZOS)
 
 
+# Size limits per width keep smaller responsive images smaller.
+SIZE_LIMITS = {640: 90 * 1024, 1024: 160 * 1024, 1600: 260 * 1024, 2400: 380 * 1024}
+MAX_BYTES = 380 * 1024
+
+
+def save_limited(im, path, fmt, quality):
+    """Save a responsive image, lowering quality if needed to meet its size limit."""
+    limit = SIZE_LIMITS.get(im.width, MAX_BYTES)
+    q = quality
+    while True:
+        buf = io.BytesIO()
+        if fmt == "WEBP":
+            im.save(buf, format="WEBP", quality=q, method=6)
+        else:
+            im.save(buf, format="JPEG", quality=q, optimize=True, progressive=True)
+        if buf.tell() <= limit or q <= 40:
+            break
+        q -= 4
+    if buf.tell() > limit:
+        sys.exit("%s is over its size limit" % path.name)
+    path.write_bytes(buf.getvalue())
+
+
 def write_og(im, outdir, stem):
     tw, th = OG_SIZE
     cropped = cover_crop(im, tw, th)
@@ -108,7 +131,8 @@ def main():
     src, cleanup = open_source(args.source)
     try:
         im = Image.open(src)
-        im = im.convert("RGB")
+        im = ImageOps.exif_transpose(im).convert("RGB")
+        im = Image.frombytes("RGB", im.size, im.tobytes())
         ow, oh = im.size
         outdir = Path(args.outdir)
         outdir.mkdir(parents=True, exist_ok=True)
@@ -118,8 +142,8 @@ def main():
             resized = im.resize((w, h), Image.Resampling.LANCZOS)
             webp = outdir / ("%s-%d.webp" % (stem, w))
             jpg = outdir / ("%s-%d.jpg" % (stem, w))
-            resized.save(webp, format="WEBP", quality=82, method=6)
-            resized.save(jpg, format="JPEG", quality=85, optimize=True, progressive=True)
+            save_limited(resized, webp, "WEBP", 82)
+            save_limited(resized, jpg, "JPEG", 85)
             for f in (webp, jpg):
                 assert_clean(f)
             print("  wrote %s and %s (%dx%d)" % (webp.name, jpg.name, w, h))
